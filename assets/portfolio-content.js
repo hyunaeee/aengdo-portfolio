@@ -116,7 +116,7 @@
       },
       {
         id: 'meeting', number: '03', title: 'Meeting Assistant', nextCase: 'med-rag',
-        summary: L('라이크 코퍼레이션(약 32명)의 교육사업본부·개발사업본부에서 쓰는 사내 회의 어시스턴트. 기획부터 개발·배포·운영·유지보수까지 혼자 맡고 있으며 RTX 4090 서버에서 운영합니다.', 'An internal meeting assistant used by the education and development departments of LIKE Corporation (about 32 people). I own planning, development, deployment, operations, and maintenance on an RTX 4090 server.'),
+        summary: L('라이크 코퍼레이션(29명, 국민연금 가입자 기준)의 교육사업본부·개발사업본부에서 쓰는 사내 회의 어시스턴트. 기획부터 개발·배포·운영·유지보수까지 혼자 맡고 있으며 RTX 4090 서버에서 운영합니다.', 'An internal meeting assistant used by the education and development departments of LIKE Corporation (29 employees by national pension enrollment). I own planning, development, deployment, operations, and maintenance on an RTX 4090 server.'),
         status: L('사내 운영 · 공개 UI 데모', 'Internal operation · public UI demo'),
         role: L('단독 담당 · 기획 / 개발 / 배포 / 운영 / 유지보수', 'Sole owner · planning / development / deployment / operations / maintenance'), period: '2026.06–',
         stack: ['Python', 'faster-whisper', 'pyannote', 'Claude API', 'Docker', 'Google SSO'],
