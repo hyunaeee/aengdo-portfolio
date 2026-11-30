@@ -82,6 +82,7 @@ const brief = {
  terracotta: {ko:'대화, 모델 선택, 개인 가든이 있는 AI 작업실.', en:'An AI workspace with chat, model choice and a personal garden.'},
  meeting: {ko:'혼자 만들어 운영하는 사내 회의 어시스턴트. 녹음부터 회의록까지 이어집니다.', en:'The internal meeting assistant I built and run on my own, from recording to minutes.'},
  anatomy: {ko:'계통별로 분리해 보는 한국어 3D 해부학 탐색기.', en:'A Korean 3D anatomy explorer with body systems you can pull apart.'},
+ visioneye: {ko:'사람의 이동과 선 통과를 추적하고, 검출기 4개와 추적 설정 3개를 같은 영상으로 비교했습니다.', en:'People tracking and line-crossing counts, comparing four detectors and three tracker settings on the same clips.'},
  'serving-lab': {ko:'LLM 변경을 검사하고 배포 후보를 준비하는 MLOps 실험.', en:'An MLOps experiment that checks LLM changes and prepares release candidates.'},
  'robo-skill': {ko:'말로 지시한 블록 밀기를 MuJoCo 물리 접촉으로 실행합니다.', en:'Spoken block-pushing tasks carried out with MuJoCo contact physics.'}
 };
@@ -107,6 +108,7 @@ const REEL = {
  terracotta: {video:'assets/videos/demo-terracotta.mp4'},
  meeting: {video:'assets/videos/demo-meeting.mp4', live:()=>'meeting/index.html'},
  'serving-lab': {video:'assets/videos/demo-serving-lab.mp4', live:lang=>casePath('serving-lab',lang)},
+ visioneye: {video:'assets/videos/demo-visioneye.mp4', live:()=>'https://visioneye-lab.vercel.app/'},
  'robo-skill': {video:'assets/videos/demo-robo-skill.mp4', live:()=>'robo-skill-lab/viewer/index.html'}
 };
 function reelItem(p,i,lang) {

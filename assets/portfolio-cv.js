@@ -9,17 +9,17 @@ module.exports = {
     {title:'LIKE Corporation',role:'AI Engineer · Development Division',date:'Sep 2025 — Present',
       items:[
         {title:'Meeting Assistant',url:'../work/meeting/en.html',points:[
-          'Own product planning, development, deployment, operations, and maintenance of an internal meeting assistant.',
+          'Sole owner of an internal meeting assistant, from product planning and development to deployment, operations, and maintenance. 54 meetings and 1,852 minutes of recordings logged as of Nov 5, 2026 (53 with a recorded duration).',
           'Built a FastAPI and React workflow for transcription, speaker diarization, structured minutes, and Notion/email delivery using faster-whisper, pyannote, Claude, and an RTX 4090.',
           'Separated long-running jobs from HTTP requests, added reconnection after lost upload responses, and preserved transcripts and minutes when downstream steps failed.'
         ]},
         {title:'MED-RAG · client installation',url:'../work/med-rag/en.html',points:[
-          'Installed a local RAG assistant on the personal PC of a professor treating breast cancer at Korea University Anam Hospital, and continue to provide remote updates.',
+          'Built on my own and installed a local RAG assistant on the personal PC of a professor treating breast cancer at Korea University Anam Hospital, and continue to provide remote updates.',
           'Connected case and guideline retrieval with visible source evidence. The installation is scoped to the professor’s PC; public evaluations use a separate synthetic dataset.'
         ]}
       ]},
-    {title:'NC AI',role:'AI Research Engineer · Contract',date:'Sep 2025',note:'AI Data Division.'},
-    {title:'SolverX',role:'Software Development',date:'Apr — Jun 2024',note:'Startup development work; the company operated as VoltWin during my employment.'},
+    {title:'NC AI',role:'AI Research Engineer · Contract',date:'Sep 2025',note:'AI Data Division. Cleaned and preprocessed training data, reviewed data and model outputs against evaluation criteria, and analyzed error cases.'},
+    {title:'SolverX',role:'Software Development',date:'Apr — Jun 2024',note:'Researched AI-based automation features for CAD/CAE engineering software and analyzed user requirements. The company operated as VoltWin during my employment.'},
     {title:'LightMomentus',role:'Software Development · Early Team Member',date:'Oct 2023 — Feb 2024',note:'Contributed to software development as an early member of the startup.'}
   ],
   projects:[
