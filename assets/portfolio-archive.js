@@ -563,6 +563,20 @@
     "links": [
       {
         "label": {
+          "ko": "산책하러 가기 ↗",
+          "en": "PLAY THE WALK ↗"
+        },
+        "url": "https://golden-drive-kappa.vercel.app/walk.html"
+      },
+      {
+        "label": {
+          "ko": "드라이브하기 ↗",
+          "en": "PLAY THE DRIVE ↗"
+        },
+        "url": "https://golden-drive-kappa.vercel.app/"
+      },
+      {
+        "label": {
           "ko": "화면 이미지 출처 ↗",
           "en": "IMAGE CREDITS ↗"
         },
