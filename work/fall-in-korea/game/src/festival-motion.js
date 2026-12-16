@@ -12,7 +12,7 @@ const allowed = () => !reduced?.matches && typeof document !== 'undefined' && !d
   typeof globalThis.Element?.prototype?.animate === 'function';
 const easeOut = 'cubic-bezier(.17,.68,.26,1)';
 const easeInOut = 'cubic-bezier(.42,0,.35,1)';
-const gold = '#ffd466', ivory = '#fffbd0', peach = '#ff9bb6';
+const gold = '#ffd466', ivory = '#fffbd0', lime = '#a9de56', jade = '#50c794';
 
 function stop() {
   for (const animation of running) animation.cancel();
@@ -70,7 +70,9 @@ function effect(point, size, art, frames, duration, delay = 0, style = '') {
 
 const star = '<path fill="currentColor" stroke="#fff7cf" stroke-width="3" d="M50 2Q55 45 98 50Q55 55 50 98Q45 55 2 50Q45 45 50 2Z"/>';
 const sparkle = '<g transform="rotate(45 50 50) translate(18 18) scale(.64)">'+star+'</g>'+star;
-const petal = '<path fill="currentColor" stroke="#fff1d2" stroke-width="3" d="M49 94Q5 60 23 22Q34 4 50 22Q69 0 80 23Q94 59 49 94Z"/><path fill="#fff6d8" d="M49 92L43 35L54 75Z"/>';
+const leaf = '<path fill="currentColor" stroke="#e4f798" stroke-width="3" d="M50 4C80 28 88 66 46 89C6 65 26 28 50 4Z"/>' +
+  '<path fill="#136e55" opacity=".38" d="M50 4C63 38 58 65 46 89C6 65 26 28 50 4Z"/>' +
+  '<path fill="none" stroke="#ebfa9b" stroke-width="4" stroke-linecap="round" d="M42 96Q61 58 52 24M53 63L36 48M56 49L68 38"/>';
 const heart = '<path fill="#ff597a" stroke="#fff6d1" stroke-width="6" d="M50 90L13 53C-11 17 28-3 50 22C72-3 111 17 87 53Z"/><path fill="none" stroke="white" stroke-width="6" stroke-linecap="round" d="M18 34Q19 23 30 23"/>';
 const rosette = '<g fill="none" stroke="#ffe494" stroke-width="1.8"><circle cx="50" cy="50" r="33"/>' +
   Array.from({length:8}, (_,i) => '<path transform="rotate('+i*45+' 50 50)" d="M50 16Q34 10 50 2Q66 10 50 16Z"/>').join('') +
@@ -91,12 +93,22 @@ function burst(p, radius, delay = 0, count = 8) {
   }
   for (let i=0; i<count; i++) {
     const angle = 2*Math.PI*i/count-.46;
-    const isPetal = i%3===1;
+    const isLeaf = i%5===1;
     const r = radius*(i%2 ? 1 : .82);
     const dx = Math.sin(angle)*r, dy = Math.cos(angle)*r;
     const size = Math.max(9, Math.min(24, r*.34));
-    const tint = isPetal ? peach : i%2 ? ivory : gold;
-    effect(p,size,svg(isPetal ? petal : i%4===0 ? sparkle : star),[
+    if (isLeaf) {
+      const side=i%2 ? 1 : -1;
+      effect(p,Math.min(17,size),svg(leaf),[
+        {transform:pose(dx*.2,dy*.2,.2),opacity:0},
+        {transform:pose(dx*.79,dy*.77,1,60*side),opacity:1,offset:.29},
+        {transform:pose(dx,dy+.14*r,.86,20*side),opacity:.9,offset:.62},
+        {transform:pose(dx+9,dy+.55*r,.58,65*side),opacity:0}
+      ],590,delay+i%3*27,'color:'+(i%2 ? jade : lime));
+      continue;
+    }
+    const tint = i%2 ? ivory : gold;
+    effect(p,size,svg(i%4===0 ? sparkle : star),[
       {transform:pose(dx*.2,dy*.2,.18),opacity:0},
       {transform:pose(dx*.74,dy*.74,1.1,i*30),opacity:1,offset:.29},
       {transform:pose(dx,dy+.08*r,.92,i*47),opacity:.96,offset:.58},
@@ -122,11 +134,12 @@ function fly(from, to, art, {duration=275, delay=0, size=to.size, lift=size*.8, 
   for (let i=0; i<trail; i++) {
     const t=(i+1)/(trail+1), {x,y}=at(t);
     const side=i%2?1:-1;
-    effect(offset(from,x,y),Math.max(9,size*.24),svg(i%2 ? star : petal),[
+    const isLeaf=i===0;
+    effect(offset(from,x,y),Math.max(9,size*.24),svg(isLeaf ? leaf : star),[
       {transform:pose(0,0,.2),opacity:0},
       {transform:pose(4*side,2,1.1,40),opacity:1,offset:.24},
-      {transform:pose(11*side,20,.18,160),opacity:0}
-    ],280,delay+t*duration,'color:'+(i%2 ? gold : peach)+';'+light);
+      {transform:pose(11*side,20,.18,isLeaf ? -14 : 160),opacity:0}
+    ],280,delay+t*duration,'color:'+(isLeaf ? lime : gold+';'+light));
   }
   effect(from,size,art,path,duration,delay,shadow);
 }

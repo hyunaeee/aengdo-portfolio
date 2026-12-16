@@ -1,3 +1,4 @@
+import {mountRound,getGame} from './arcade.js';
 import {createInitialState,hydrateState,applyAction,refreshEnergy,refreshTravel,getEra,getLevel,ITEM_CHAINS} from './game.js';
 import {ERAS,BUILDINGS} from './travel-content.js';
 import {language,setLanguage,tx,localized,itemName,resultMessage,esc} from './i18n.js';
@@ -29,7 +30,8 @@ try{
  state=hydrateState(progress.raw);
 }catch{state=createInitialState();}
 try{sound=storage?.getItem('morning-merge-sound')==='true';}catch{}
-let welcome=window.self===window.top;
+const arcadeLaunch=window.self===window.top&&new URLSearchParams(location.search).get('arcade')==='1';
+let round=null,welcome=window.self===window.top&&!arcadeLaunch;
 try{welcome=welcome&&storage?.getItem('festival-welcome')!=='seen';}catch{}
 let beforeTitle='home';
 const ui={temporary:progress.temporary,trail:[],sale:null,screen:welcome?'cover':'home',panel:null,selected:null,detail:null,collectionChain:'maedeup',character:0,building:'gate',eraView:ERAS.indexOf(getEra(state)),sound,purchase:null,scrollTo:true};
@@ -94,10 +96,17 @@ function render(){
  if(focus){const root=wasInModal?$('.modal'):$('#app');const target=root&&findButton(root,focus);if(target)target.focus({preventScroll:true});else if(wasInModal&&ui.panel)$('.modal-close')?.focus({preventScroll:true});}
 }
 function renderPanel(scroll=0){
+ if(round){round.stop();round=null;}
  if(!ui.panel){$('#modal-root').innerHTML='';return;}
  const {title,body}=panelView(state,ui);
  $('#modal-root').innerHTML=`<div class="modal-backdrop" data-action="backdrop-close"><section class="modal travel-modal panel-${ui.panel}" data-panel="${ui.panel}" role="dialog" aria-modal="true" aria-labelledby="modal-title"><header class="modal-header">${ui.trail.length?`<button class="panel-back" data-action="panel-back" aria-label="${tx('뒤로','Back')}">${icon('back')}</button>`:''}<h2 id="modal-title">${esc(title)}</h2><button class="modal-close" data-action="close" aria-label="${tx('닫기','Close')}">${icon('close')}</button></header><div class="modal-body">${body}</div></section></div>`;
  $('.modal-body').scrollTop=scroll;
+ if(ui.panel==='mini'&&ui.arcadePlaying){
+  const id=ui.arcadeId;
+  round=mountRound($('.arc-root'),getGame(id),soundEffect,(won,score)=>{
+   if(round&&ui.panel==='mini'&&id===ui.arcadeId)dispatch({type:'arcadeFinish',id,won,score});
+  });
+ }
 }
 function open(panel,options={}){
  const changed=ui.panel!==panel;
@@ -151,17 +160,22 @@ function dispatch(action){
  if(action.type==='move')ui.selected=action.to;
  else if(action.type==='generate')ui.selected=action.index??result.event?.index??null;
  else if(['store','sell','fulfill'].includes(action.type))ui.selected=null;
+ if(action.type==='arcadeFinish'){
+  ui.arcadePlaying=false;
+  ui.arcadeResult={...result.event,newBest:action.score>(previous.travel.arcade?.best[action.id]||0)};
+ }
  const leveledUp=getLevel(state)>getLevel(previous);
  if(leveledUp){ui.eraView=ERAS.indexOf(getEra(state));ui.scrollTo=true;}
  persist();render();const event=result.event;
  if(event){
-  soundEffect(event.type);
+  soundEffect(event.type==='arcadeFinish'&&event.won?'reward':event.type);
+  if(event.type==='arcadeFinish')$('.arc-start')?.focus({preventScroll:true});
   playAction(snapshot,action,event,previous,state);
   if(event.type==='merge'&&event.newDiscovery)toast(`${tx('새로운 발견','New Discovery')} · ${itemName(event.item)}`);
   else if(event.type==='generate'&&ui.panel)toast(`${itemName(event.item)} · ${tx('보드에 놓았어요','Added to Your Board')}`);
   else if(event.type==='memoryFlip'&&event.completed||event.type==='rollYut'&&event.completed)toast(resultMessage(result));
   else if(event.type==='fulfill')toast(`${tx('주문 완료','Order Complete')} · +${event.coins} · +${event.xp} XP`);
-  else if(!['move','swap','merge','generate','memoryStart','memoryHide','memoryFlip','rollYut'].includes(event.type))toast(resultMessage(result));
+  else if(!['move','swap','merge','generate','memoryStart','memoryHide','memoryFlip','rollYut','arcadeFinish','yutRestart'].includes(event.type))toast(resultMessage(result));
   if(event.type==='memoryFlip'&&state.travel.memory.flipped.length===2)waitForCards();
  }
  if(leveledUp){
@@ -248,7 +262,23 @@ document.addEventListener('click',event=>{
  const cell=event.target.closest('[data-cell]');if(cell&&event.detail===0){tap(Number(cell.dataset.cell));return;}
  const button=event.target.closest('[data-action]');if(!button||button.disabled)return;const d=button.dataset,a=d.action;
  if(a==='backdrop-close'&&event.target!==button)return;
+ if(a==='backdrop-close'&&round)return round.pause(true);
  if(a==='panel-back')return back();
+ if(a==='arcade'){ui.arcadeFilter='all';return open('arcade');}
+ if(a==='arc-filter'){
+  ui.arcadeFilter=d.group;renderPanel();
+  $('.arc-tabs [aria-pressed="true"]')?.focus({preventScroll:true});return;
+ }
+ if(a==='arc-pick'){
+  if(['yut','memory'].includes(d.game))return open(d.game);
+  if(!getGame(d.game))return;
+  ui.arcadeId=d.game;ui.arcadePlaying=false;ui.arcadeResult=null;
+  return open('mini');
+ }
+ if(a==='arc-start'){
+  ui.arcadePlaying=true;ui.arcadeResult=null;renderPanel();return;
+ }
+ if(a==='arc-pause'||a==='arc-resume')return round?.pause(a==='arc-pause');
  if(a==='hint'||a==='locate')return hint(a==='locate'?ui.detail:null);
  if(a==='undoSell'&&ui.sale)return dispatch({type:'undoSell',undo:ui.sale.undo});
  if(a==='passport-era'){ui.passportEra=Number(d.index);render();return;}
@@ -299,7 +329,7 @@ document.addEventListener('click',event=>{
  else if(a==='claimAlbum')dispatch({type:a,chain:d.chain});
  else if(a==='claimPass')dispatch({type:a,tier:Number(d.tier),premium:d.premium==='true'});
  else if(a==='memoryFlip')dispatch({type:a,index:Number(d.index)});
- else if(['refill','gemRefill','claimDaily','memoryStart','rollYut'].includes(a))dispatch({type:a});
+ else if(['refill','gemRefill','claimDaily','memoryStart','rollYut','yutRestart'].includes(a))dispatch({type:a});
 });
 document.addEventListener('pointerdown',event=>{const cell=event.target.closest('[data-cell]');if(!cell||event.button!==0||drag||ui.panel)return;drag={index:Number(cell.dataset.cell),x:event.clientX,y:event.clientY,pointerId:event.pointerId,moved:false};cell.setPointerCapture?.(event.pointerId);event.preventDefault();});
 document.addEventListener('pointermove',event=>{
@@ -311,17 +341,18 @@ function clearDrag(){drag=null;$('#drag-ghost').classList.remove('visible');docu
 document.addEventListener('pointerup',event=>{if(!drag||drag.pointerId!==event.pointerId)return;const cell=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-cell]'),{index,moved}=drag;clearDrag();if(moved){if(document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-action=inventory]')&&!state.board[index]?.generator){dispatch({type:'store',dragged:true,index});return;}if(cell&&Number(cell.dataset.cell)!==index)dispatch({type:'move',dragged:true,from:index,to:Number(cell.dataset.cell)});}else if(cell&&Number(cell.dataset.cell)===index)tap(index);});
 document.addEventListener('pointercancel',event=>{if(event.pointerId===drag?.pointerId)clearDrag();});
 document.addEventListener('lostpointercapture',event=>{if(event.pointerId===drag?.pointerId)clearDrag();});window.addEventListener('blur',clearDrag);
-document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(ui.panel)back();else if(ui.screen==='cover')navigate(beforeTitle);else if(ui.screen==='board'){ui.selected=null;updateSelection();}}if(ui.panel&&event.key==='Tab'){const buttons=[...document.querySelectorAll('.modal button:not(:disabled)')],first=buttons[0],last=buttons.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}}});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(round)return round.pause(!round.paused);if(ui.panel)back();else if(ui.screen==='cover')navigate(beforeTitle);else if(ui.screen==='board'){ui.selected=null;updateSelection();}}if(ui.panel&&event.key==='Tab'){const buttons=[...document.querySelectorAll('.modal button:not(:disabled)')].filter(b=>!b.closest('[hidden],[inert]')),first=buttons[0],last=buttons.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}}});
 function tick(){
  if(blocked||drag||mapDrag||document.hidden)return;
  const next=refreshTravel(refreshEnergy(state)),changed=next.energy!==state.energy||next.travel.day!==state.travel.day||next.travel.pass.week!==state.travel.pass.week;state=next;
- if(changed){persist();render();}
+ if(changed){persist();if(!round)render();}
  if($('#energy-timer'))$('#energy-timer').textContent=state.energy===100?'MAX':energyTime(state);
  document.querySelectorAll('[data-countdown]').forEach(element=>element.textContent=countdown(element.dataset.countdown));
 }
 setInterval(tick,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();else{clearDrag();endMapDrag();}});
 window.addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);fit();render();
+if(arcadeLaunch)open('arcade');
 if(progress.needsSave)persist();
 if(progress.recovered)toast(tx('이전 저장 기록으로 복구했어요.','Recovered your previous save.'));
 if(progress.temporary)toast(tx('임시 플레이 · 창을 닫으면 진행이 사라져요.','Temporary game. Progress is lost when you close this tab.'));
@@ -330,6 +361,6 @@ if(progress.temporary)toast(tx('임시 플레이 · 창을 닫으면 진행이 �
 window.addEventListener('message',event=>{
  if(event.source!==parent||event.origin!==location.origin||event.data?.type!=='fall-in-korea-command')return;
  if(['home','board'].includes(event.data.action))navigate(event.data.action);
- if(event.data.action==='language'&&['ko','en'].includes(event.data.value)){setLanguage(event.data.value);render();}
+ if(!round&&event.data.action==='language'&&['ko','en'].includes(event.data.value)){setLanguage(event.data.value);render();}
 });
 parent.postMessage({type:'fall-in-korea-ready'},location.origin);

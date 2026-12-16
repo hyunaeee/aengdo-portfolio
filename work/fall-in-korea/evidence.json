@@ -1,19 +1,51 @@
 {
   "schemaVersion": 1,
-  "executedAt": "2026-12-16T02:44:40.585Z",
-  "completedAt": "2026-12-16T02:44:40.970Z",
-  "sourceCommit": "02c4e9f05e13797aa16c3f99226275988816509b",
-  "sourceCommitRaw": "02c4e9f05e13797aa16c3f99226275988816509b\n",
+  "executedAt": "2026-12-16T03:13:28.531Z",
+  "completedAt": "2026-12-16T03:13:29.264Z",
+  "sourceCommit": "69b8876a1a89c74e5f18f1f8043a33661449759f",
+  "sourceCommitRaw": "69b8876a1a89c74e5f18f1f8043a33661449759f\n",
   "sourceCommitCommand": "git rev-parse HEAD",
   "sourceWorkingTreeChanges": "",
   "command": "node --test --test-reporter=tap tests/*.test.js",
   "nodeVersion": "v24.18.0",
   "exitCode": 0,
-  "total": 89,
-  "passed": 89,
+  "total": 116,
+  "passed": 116,
   "failed": 0,
   "skipped": 0,
   "groups": [
+    {
+      "id": "arcade-action",
+      "file": "tests/arcade-action.test.js",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "id": "arcade-mind",
+      "file": "tests/arcade-mind.test.js",
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "id": "arcade-puzzles",
+      "file": "tests/arcade-puzzles.test.js",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "id": "arcade",
+      "file": "tests/arcade.test.js",
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
     {
       "id": "game",
       "file": "tests/game.test.js",
@@ -66,6 +98,222 @@
   "tests": [
     {
       "number": 1,
+      "title": "all five timed arcade rounds terminate without input and cannot award a win",
+      "group": "arcade-action",
+      "file": "tests/arcade-action.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 2,
+      "title": "the rhythm pointer can hit the center on all twelve beats",
+      "group": "arcade-action",
+      "file": "tests/arcade-action.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 3,
+      "title": "a paddle that tracks the ball can clear the brick goal",
+      "group": "arcade-action",
+      "file": "tests/arcade-action.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 4,
+      "title": "the dragon can turn, wrap around a border and grow to seven sweets",
+      "group": "arcade-action",
+      "file": "tests/arcade-action.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 5,
+      "title": "a rotated sweets puzzle accepts four disjoint paths drawn by touch",
+      "group": "arcade-action",
+      "file": "tests/arcade-action.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 6,
+      "title": "mind games have unique IDs, localized instructions and real sprite artwork",
+      "group": "arcade-mind",
+      "file": "tests/arcade-mind.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 7,
+      "title": "both mazes connect every room without wrapping through walls and place the chest farthest away",
+      "group": "arcade-mind",
+      "file": "tests/arcade-mind.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 8,
+      "title": "every silk Sudoku puzzle has eight blanks and exactly one valid answer",
+      "group": "arcade-mind",
+      "file": "tests/arcade-mind.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 9,
+      "title": "tiger always uses a free tile, takes an immediate win and can be beaten with a fork",
+      "group": "arcade-mind",
+      "file": "tests/arcade-mind.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 10,
+      "title": "five rhythms extend the same melody, ignore early and late taps, and finish only once",
+      "group": "arcade-mind",
+      "file": "tests/arcade-mind.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 11,
+      "title": "a missed rhythm repeats exactly once before running out of hearts",
+      "group": "arcade-mind",
+      "file": "tests/arcade-mind.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 12,
+      "title": "odd one out has one different character per board and grows from 9 to 25 tiles",
+      "group": "arcade-mind",
+      "file": "tests/arcade-mind.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 13,
+      "title": "patches start settled, with at least one matching adjacent swap",
+      "group": "arcade-puzzles",
+      "file": "tests/arcade-puzzles.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 14,
+      "title": "seals slide in all directions, combine once per move and detect a stuck board",
+      "group": "arcade-puzzles",
+      "file": "tests/arcade-puzzles.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 15,
+      "title": "rice cake hints lead to four sorted stacks by legal moves",
+      "group": "arcade-puzzles",
+      "file": "tests/arcade-puzzles.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 16,
+      "title": "every shuffled hanok image has a reversible route using adjacent moves",
+      "group": "arcade-puzzles",
+      "file": "tests/arcade-puzzles.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 17,
+      "title": "lantern puzzles light completely with hints, including after an arbitrary press",
+      "group": "arcade-puzzles",
+      "file": "tests/arcade-puzzles.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 18,
+      "title": "all 18 arcade games pay once per day and retain personal bests on replays",
+      "group": "arcade",
+      "file": "tests/arcade.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 19,
+      "title": "arcade prize counters saturate and the recorded payment matches the actual increase",
+      "group": "arcade",
+      "file": "tests/arcade.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 20,
+      "title": "invalid arcade IDs, classic game submissions and malformed scores cannot pay out",
+      "group": "arcade",
+      "file": "tests/arcade.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 21,
+      "title": "pre-arcade v4 saves preserve completed Yut prizes and partial walks",
+      "group": "arcade",
+      "file": "tests/arcade.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 22,
+      "title": "classic replays can improve Yut scores without repeating coins or XP",
+      "group": "arcade",
+      "file": "tests/arcade.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 23,
+      "title": "UTC midnight renews arcade and classic prizes while retaining all records",
+      "group": "arcade",
+      "file": "tests/arcade.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 24,
+      "title": "ko arcade lists 20 distinct games, partitions categories and renders each playable screen",
+      "group": "arcade",
+      "file": "tests/arcade.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 25,
+      "title": "en arcade lists 20 distinct games, partitions categories and renders each playable screen",
+      "group": "arcade",
+      "file": "tests/arcade.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 26,
+      "title": "round pauses when hidden, freezes input and timers, resumes once and finishes exactly once",
+      "group": "arcade",
+      "file": "tests/arcade.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 27,
+      "title": "abandoning a paused round cancels future rewards and releases handlers",
+      "group": "arcade",
+      "file": "tests/arcade.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 28,
       "title": "initial state offers merge pairs and an immediately fulfillable first order",
       "group": "game",
       "file": "tests/game.test.js",
@@ -73,7 +321,7 @@
       "skipped": false
     },
     {
-      "number": 2,
+      "number": 29,
       "title": "merges matching items exactly once, records discoveries and leaves original state untouched",
       "group": "game",
       "file": "tests/game.test.js",
@@ -81,7 +329,7 @@
       "skipped": false
     },
     {
-      "number": 3,
+      "number": 30,
       "title": "different chains and different levels swap without merging",
       "group": "game",
       "file": "tests/game.test.js",
@@ -89,7 +337,7 @@
       "skipped": false
     },
     {
-      "number": 4,
+      "number": 31,
       "title": "moving to an empty cell preserves item count; identical max-level items stay intact",
       "group": "game",
       "file": "tests/game.test.js",
@@ -97,7 +345,7 @@
       "skipped": false
     },
     {
-      "number": 5,
+      "number": 32,
       "title": "fulfillment consumes exact items, awards rewards and replaces one order",
       "group": "game",
       "file": "tests/game.test.js",
@@ -105,7 +353,7 @@
       "skipped": false
     },
     {
-      "number": 6,
+      "number": 33,
       "title": "duplicate requirements cannot reuse items; fulfillment preserves surplus and unrelated items",
       "group": "game",
       "file": "tests/game.test.js",
@@ -113,7 +361,7 @@
       "skipped": false
     },
     {
-      "number": 7,
+      "number": 34,
       "title": "invalid actions fail safely without changing game resources",
       "group": "game",
       "file": "tests/game.test.js",
@@ -121,7 +369,7 @@
       "skipped": false
     },
     {
-      "number": 8,
+      "number": 35,
       "title": "generation requires both energy and a free cell and spends exactly one energy",
       "group": "game",
       "file": "tests/game.test.js",
@@ -129,7 +377,7 @@
       "skipped": false
     },
     {
-      "number": 9,
+      "number": 36,
       "title": "energy regenerates per elapsed minute and preserves fractional progress",
       "group": "game",
       "file": "tests/game.test.js",
@@ -137,7 +385,7 @@
       "skipped": false
     },
     {
-      "number": 10,
+      "number": 37,
       "title": "full energy discards idle-time credits and spending starts a fresh countdown",
       "group": "game",
       "file": "tests/game.test.js",
@@ -145,7 +393,7 @@
       "skipped": false
     },
     {
-      "number": 11,
+      "number": 38,
       "title": "offline regeneration is applied before actions and energy remains capped",
       "group": "game",
       "file": "tests/game.test.js",
@@ -153,7 +401,7 @@
       "skipped": false
     },
     {
-      "number": 12,
+      "number": 39,
       "title": "a backwards clock grants no energy and never makes the state timestamp invalid",
       "group": "game",
       "file": "tests/game.test.js",
@@ -161,7 +409,7 @@
       "skipped": false
     },
     {
-      "number": 13,
+      "number": 40,
       "title": "refill and selling charge or award only for valid actions",
       "group": "game",
       "file": "tests/game.test.js",
@@ -169,7 +417,7 @@
       "skipped": false
     },
     {
-      "number": 14,
+      "number": 41,
       "title": "undo restores the exact sale after a timer tick, preserving earned energy and actual capped coins",
       "group": "game",
       "file": "tests/game.test.js",
@@ -177,7 +425,7 @@
       "skipped": false
     },
     {
-      "number": 15,
+      "number": 42,
       "title": "forged sale receipts, other games, reloads and subsequent successful actions cannot restore a sold item",
       "group": "game",
       "file": "tests/game.test.js",
@@ -185,7 +433,7 @@
       "skipped": false
     },
     {
-      "number": 16,
+      "number": 43,
       "title": "hydration clones valid saves, removes unknown fields and restores offline energy",
       "group": "game",
       "file": "tests/game.test.js",
@@ -193,7 +441,7 @@
       "skipped": false
     },
     {
-      "number": 17,
+      "number": 44,
       "title": "malformed and corrupted saves fall back to a valid fresh state",
       "group": "game",
       "file": "tests/game.test.js",
@@ -201,7 +449,7 @@
       "skipped": false
     },
     {
-      "number": 18,
+      "number": 45,
       "title": "bounded counters never overflow and saved states remain hydratable after rewards",
       "group": "game",
       "file": "tests/game.test.js",
@@ -209,7 +457,7 @@
       "skipped": false
     },
     {
-      "number": 19,
+      "number": 46,
       "title": "reset returns fresh independent state and all chain definitions have six levels",
       "group": "game",
       "file": "tests/game.test.js",
@@ -217,7 +465,7 @@
       "skipped": false
     },
     {
-      "number": 20,
+      "number": 47,
       "title": "on-board generators spend one energy, stay intact and can move or swap without merging",
       "group": "game",
       "file": "tests/game.test.js",
@@ -225,7 +473,7 @@
       "skipped": false
     },
     {
-      "number": 21,
+      "number": 48,
       "title": "order progress and fulfillment never count or consume generators or stored items",
       "group": "game",
       "file": "tests/game.test.js",
@@ -233,7 +481,7 @@
       "skipped": false
     },
     {
-      "number": 22,
+      "number": 49,
       "title": "inventory stores and retrieves exact items without charging resources and enforces capacity",
       "group": "game",
       "file": "tests/game.test.js",
@@ -241,7 +489,7 @@
       "skipped": false
     },
     {
-      "number": 23,
+      "number": 50,
       "title": "gem energy refills cost exactly five gems, cap energy and reject unavailable purchases",
       "group": "game",
       "file": "tests/game.test.js",
@@ -249,7 +497,7 @@
       "skipped": false
     },
     {
-      "number": 24,
+      "number": 51,
       "title": "each quest is claimable only after its target and its reward cannot be collected twice",
       "group": "game",
       "file": "tests/game.test.js",
@@ -257,7 +505,7 @@
       "skipped": false
     },
     {
-      "number": 25,
+      "number": 52,
       "title": "real v1 cafe saves migrate every item by row and preserve resources, order rewards and discoveries",
       "group": "game",
       "file": "tests/game.test.js",
@@ -265,7 +513,7 @@
       "skipped": false
     },
     {
-      "number": 26,
+      "number": 53,
       "title": "migration accepts a completely full legacy board without losing items",
       "group": "game",
       "file": "tests/game.test.js",
@@ -273,7 +521,7 @@
       "skipped": false
     },
     {
-      "number": 27,
+      "number": 54,
       "title": "v2 cafe migration preserves item indices, generator flags, inventory, quantities, rewards and claimed quests",
       "group": "game",
       "file": "tests/game.test.js",
@@ -281,7 +529,7 @@
       "skipped": false
     },
     {
-      "number": 28,
+      "number": 55,
       "title": "a full v2 board never loses an item for a new generator and workshop-menu generation stays available",
       "group": "game",
       "file": "tests/game.test.js",
@@ -289,7 +537,7 @@
       "skipped": false
     },
     {
-      "number": 29,
+      "number": 56,
       "title": "every traditional workshop generates its own materials with exactly one energy",
       "group": "game",
       "file": "tests/game.test.js",
@@ -297,7 +545,7 @@
       "skipped": false
     },
     {
-      "number": 30,
+      "number": 57,
       "title": "replacement orders cycle through all 15 characters and all 10 craft chains",
       "group": "game",
       "file": "tests/game.test.js",
@@ -305,7 +553,7 @@
       "skipped": false
     },
     {
-      "number": 31,
+      "number": 58,
       "title": "matching tiles exclude crates, empty slots and the selection itself across all chains",
       "group": "guide",
       "file": "tests/guide.test.js",
@@ -313,7 +561,7 @@
       "skipped": false
     },
     {
-      "number": 32,
+      "number": 59,
       "title": "repeated targets are summed by chain and level without changing the order",
       "group": "guide",
       "file": "tests/guide.test.js",
@@ -321,7 +569,7 @@
       "skipped": false
     },
     {
-      "number": 33,
+      "number": 60,
       "title": "general hints prioritize delivery, while a specific order gets a playable merge without spending energy",
       "group": "guide",
       "file": "tests/guide.test.js",
@@ -329,7 +577,7 @@
       "skipped": false
     },
     {
-      "number": 34,
+      "number": 61,
       "title": "duplicate requirements need two pieces and show only their actual board locations",
       "group": "guide",
       "file": "tests/guide.test.js",
@@ -337,7 +585,7 @@
       "skipped": false
     },
     {
-      "number": 35,
+      "number": 62,
       "title": "the closest lower pair wins over extra levels, unrelated pairs and lower stages",
       "group": "guide",
       "file": "tests/guide.test.js",
@@ -345,7 +593,7 @@
       "skipped": false
     },
     {
-      "number": 36,
+      "number": 63,
       "title": "hints preserve requested pieces and permit a merge when enough extras exist",
       "group": "guide",
       "file": "tests/guide.test.js",
@@ -353,7 +601,7 @@
       "skipped": false
     },
     {
-      "number": 37,
+      "number": 64,
       "title": "an exact item in storage takes priority over merging or spending energy",
       "group": "guide",
       "file": "tests/guide.test.js",
@@ -361,7 +609,7 @@
       "skipped": false
     },
     {
-      "number": 38,
+      "number": 65,
       "title": "storage can supply one or both halves of a lower pair before an energy refill",
       "group": "guide",
       "file": "tests/guide.test.js",
@@ -369,7 +617,7 @@
       "skipped": false
     },
     {
-      "number": 39,
+      "number": 66,
       "title": "a full board favors a safe merge or delivery over a blocked retrieval",
       "group": "guide",
       "file": "tests/guide.test.js",
@@ -377,7 +625,7 @@
       "skipped": false
     },
     {
-      "number": 40,
+      "number": 67,
       "title": "the final slot stays free when both halves are stored until another pair frees room",
       "group": "guide",
       "file": "tests/guide.test.js",
@@ -385,7 +633,7 @@
       "skipped": false
     },
     {
-      "number": 41,
+      "number": 68,
       "title": "retrieving a pair must leave the pieces reserved for the current order",
       "group": "guide",
       "file": "tests/guide.test.js",
@@ -393,7 +641,7 @@
       "skipped": false
     },
     {
-      "number": 42,
+      "number": 69,
       "title": "modern items without a matching crate route to the workshop when energy is available",
       "group": "guide",
       "file": "tests/guide.test.js",
@@ -401,7 +649,7 @@
       "skipped": false
     },
     {
-      "number": 43,
+      "number": 70,
       "title": "native progress takes priority over stale web storage",
       "group": "progress-store",
       "file": "tests/progress-store.test.js",
@@ -409,7 +657,7 @@
       "skipped": false
     },
     {
-      "number": 44,
+      "number": 71,
       "title": "first native launch migrates old progress without deleting it",
       "group": "progress-store",
       "file": "tests/progress-store.test.js",
@@ -417,7 +665,7 @@
       "skipped": false
     },
     {
-      "number": 45,
+      "number": 72,
       "title": "native read failure stops startup instead of replacing the save",
       "group": "progress-store",
       "file": "tests/progress-store.test.js",
@@ -425,7 +673,7 @@
       "skipped": false
     },
     {
-      "number": 46,
+      "number": 73,
       "title": "rapid actions are written in order and flush awaits the latest action",
       "group": "progress-store",
       "file": "tests/progress-store.test.js",
@@ -433,7 +681,7 @@
       "skipped": false
     },
     {
-      "number": 47,
+      "number": 74,
       "title": "a failed native write is reported and later saves still work",
       "group": "progress-store",
       "file": "tests/progress-store.test.js",
@@ -441,7 +689,7 @@
       "skipped": false
     },
     {
-      "number": 48,
+      "number": 75,
       "title": "native saves work when browser storage is blocked",
       "group": "progress-store",
       "file": "tests/progress-store.test.js",
@@ -449,7 +697,7 @@
       "skipped": false
     },
     {
-      "number": 49,
+      "number": 76,
       "title": "a damaged save recovers only from the last valid backup, even after the repair write",
       "group": "progress-store",
       "file": "tests/progress-store.test.js",
@@ -457,7 +705,7 @@
       "skipped": false
     },
     {
-      "number": 50,
+      "number": 77,
       "title": "never overwrite invalid records, including a damaged record without a backup",
       "group": "progress-store",
       "file": "tests/progress-store.test.js",
@@ -465,7 +713,7 @@
       "skipped": false
     },
     {
-      "number": 51,
+      "number": 78,
       "title": "newer app versions and future clock readings cannot trigger automatic rollback",
       "group": "progress-store",
       "file": "tests/progress-store.test.js",
@@ -473,7 +721,7 @@
       "skipped": false
     },
     {
-      "number": 52,
+      "number": 79,
       "title": "stale tabs cannot replace progress from another tab, including an explicit clear",
       "group": "progress-store",
       "file": "tests/progress-store.test.js",
@@ -481,7 +729,7 @@
       "skipped": false
     },
     {
-      "number": 53,
+      "number": 80,
       "title": "browser read failure makes the session temporary, even when writes still work",
       "group": "progress-store",
       "file": "tests/progress-store.test.js",
@@ -489,7 +737,7 @@
       "skipped": false
     },
     {
-      "number": 54,
+      "number": 81,
       "title": "ko renders all menu panels, map stops, visitors and board controls",
       "group": "screens",
       "file": "tests/screens.test.js",
@@ -497,7 +745,7 @@
       "skipped": false
     },
     {
-      "number": 55,
+      "number": 82,
       "title": "ko shows every merge stage and respects era and shop locks for all 84 items",
       "group": "screens",
       "file": "tests/screens.test.js",
@@ -505,7 +753,7 @@
       "skipped": false
     },
     {
-      "number": 56,
+      "number": 83,
       "title": "en renders all menu panels, map stops, visitors and board controls",
       "group": "screens",
       "file": "tests/screens.test.js",
@@ -513,7 +761,7 @@
       "skipped": false
     },
     {
-      "number": 57,
+      "number": 84,
       "title": "en shows every merge stage and respects era and shop locks for all 84 items",
       "group": "screens",
       "file": "tests/screens.test.js",
@@ -521,7 +769,7 @@
       "skipped": false
     },
     {
-      "number": 58,
+      "number": 85,
       "title": "exchange controls block unavailable rewards, full boards and energy overflow",
       "group": "screens",
       "file": "tests/screens.test.js",
@@ -529,7 +777,7 @@
       "skipped": false
     },
     {
-      "number": 59,
+      "number": 86,
       "title": "English event countdown is consistent on both sides of the UTC weekly reset",
       "group": "screens",
       "file": "tests/screens.test.js",
@@ -537,7 +785,7 @@
       "skipped": false
     },
     {
-      "number": 60,
+      "number": 87,
       "title": "cached sprites respond immediately while a pending network request refreshes in the background",
       "group": "sw",
       "file": "tests/sw.test.js",
@@ -545,7 +793,7 @@
       "skipped": false
     },
     {
-      "number": 61,
+      "number": 88,
       "title": "an image cache miss returns the network response and saves it for subsequent loads",
       "group": "sw",
       "file": "tests/sw.test.js",
@@ -553,7 +801,7 @@
       "skipped": false
     },
     {
-      "number": 62,
+      "number": 89,
       "title": "unavailable cache storage does not prevent an image from loading over the network",
       "group": "sw",
       "file": "tests/sw.test.js",
@@ -561,7 +809,7 @@
       "skipped": false
     },
     {
-      "number": 63,
+      "number": 90,
       "title": "a failed image refresh keeps the cached sprite available while offline",
       "group": "sw",
       "file": "tests/sw.test.js",
@@ -569,7 +817,7 @@
       "skipped": false
     },
     {
-      "number": 64,
+      "number": 91,
       "title": "failed upgrades keep the working worker active; optional font failures do not block installation",
       "group": "sw",
       "file": "tests/sw.test.js",
@@ -577,15 +825,15 @@
       "skipped": false
     },
     {
-      "number": 65,
-      "title": "offline reload supports navigation parameters, gameplay, guide and passport assets",
+      "number": 92,
+      "title": "offline reload supports navigation parameters, gameplay, arcade, summer art, guide and passport",
       "group": "sw",
       "file": "tests/sw.test.js",
       "passed": true,
       "skipped": false
     },
     {
-      "number": 66,
+      "number": 93,
       "title": "game images and font files are not re-downloaded on each launch",
       "group": "sw",
       "file": "tests/sw.test.js",
@@ -593,7 +841,7 @@
       "skipped": false
     },
     {
-      "number": 67,
+      "number": 94,
       "title": "transient outages fall back to the installed version without hiding access errors",
       "group": "sw",
       "file": "tests/sw.test.js",
@@ -601,7 +849,7 @@
       "skipped": false
     },
     {
-      "number": 68,
+      "number": 95,
       "title": "v4 exposes 84 items and unlocks eras and modern workshops at exact level thresholds",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -609,7 +857,7 @@
       "skipped": false
     },
     {
-      "number": 69,
+      "number": 96,
       "title": "modern generators and exact-item purchases reject locked chains without spending resources",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -617,7 +865,7 @@
       "skipped": false
     },
     {
-      "number": 70,
+      "number": 97,
       "title": "replacement orders use only available eras and reach all 14 chains at level ten",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -625,7 +873,7 @@
       "skipped": false
     },
     {
-      "number": 71,
+      "number": 98,
       "title": "v3 saves keep all existing progress while travel and the current weekly pass start fresh",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -633,7 +881,7 @@
       "skipped": false
     },
     {
-      "number": 72,
+      "number": 99,
       "title": "building construction respects levels and coins, charges once and awards its one-time reward",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -641,7 +889,7 @@
       "skipped": false
     },
     {
-      "number": 73,
+      "number": 100,
       "title": "daily rewards persist through reload, use UTC midnight and do not reset on clock rollback",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -649,7 +897,7 @@
       "skipped": false
     },
     {
-      "number": 74,
+      "number": 101,
       "title": "memory cards persist while a mismatch blocks more flips until the pair is hidden",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -657,7 +905,7 @@
       "skipped": false
     },
     {
-      "number": 75,
+      "number": 102,
       "title": "completing memory pays only once per UTC day even after replay and reload",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -665,7 +913,7 @@
       "skipped": false
     },
     {
-      "number": 76,
+      "number": 103,
       "title": "yut rolls keep position through reload, cap the finish at 12 and award once daily",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -673,7 +921,7 @@
       "skipped": false
     },
     {
-      "number": 77,
+      "number": 104,
       "title": "album completion requires all six discoveries and rewards each chain only once",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -681,7 +929,7 @@
       "skipped": false
     },
     {
-      "number": 78,
+      "number": 105,
       "title": "pass order count changes on fulfillment only and resets at Monday UTC",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -689,7 +937,7 @@
       "skipped": false
     },
     {
-      "number": 79,
+      "number": 106,
       "title": "free and premium pass tracks enforce targets, spend 20 gems and award separate claims once",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -697,7 +945,7 @@
       "skipped": false
     },
     {
-      "number": 80,
+      "number": 107,
       "title": "offers reject energy overflow before charging and enforce once-only or UTC daily limits",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -705,7 +953,7 @@
       "skipped": false
     },
     {
-      "number": 81,
+      "number": 108,
       "title": "item purchases give one exact unlocked item, charge its level price and record discovery",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -713,7 +961,7 @@
       "skipped": false
     },
     {
-      "number": 82,
+      "number": 109,
       "title": "invalid purchase quantities, tiers, levels, empty wallets and full boards never charge",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -721,7 +969,7 @@
       "skipped": false
     },
     {
-      "number": 83,
+      "number": 110,
       "title": "invalid persisted travel state cannot inject duplicate claims, invalid decks or forged schemas",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -729,7 +977,7 @@
       "skipped": false
     },
     {
-      "number": 84,
+      "number": 111,
       "title": "travel hydration clones nested arrays and strips fields outside the persisted schema",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -737,7 +985,7 @@
       "skipped": false
     },
     {
-      "number": 85,
+      "number": 112,
       "title": "crossing an era boundary with an order reward unlocks the next era immediately",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -745,7 +993,7 @@
       "skipped": false
     },
     {
-      "number": 86,
+      "number": 113,
       "title": "daily challenges count successful actions only and pay each reward once even across reloads",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -753,7 +1001,7 @@
       "skipped": false
     },
     {
-      "number": 87,
+      "number": 114,
       "title": "daily progress rolls over at UTC midnight, preserves other travel records and never rewinds",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -761,7 +1009,7 @@
       "skipped": false
     },
     {
-      "number": 88,
+      "number": 115,
       "title": "saves predating daily missions remain valid and forged objective claims are rejected",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -769,7 +1017,7 @@
       "skipped": false
     },
     {
-      "number": 89,
+      "number": 116,
       "title": "late eras use final items, limit expensive requests and leave quick options while one is pending",
       "group": "travel",
       "file": "tests/travel.test.js",

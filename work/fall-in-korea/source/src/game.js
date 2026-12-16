@@ -9,6 +9,14 @@ export const COLS = 7;
 export const BOARD_SIZE = ROWS * COLS;
 export const ENERGY_INTERVAL_MS = 60_000;
 export const INVENTORY_CAPACITY = 8;
+export const ARCADE_IDS = Object.freeze([
+  'jump','catch','tap','stack','beat','bounce','dragon',
+  'match','slide','sort','picture','lights','connect',
+  'sequence','odd','maze','sudoku','trio',
+]);
+export const ARCADE_COINS = 15;
+export const ARCADE_XP = 5;
+const emptyArcade = () => ({best:{},wins:[]});
 
 const DAILY_TASKS = [
   { id: 'generate', goal: 5, coins: 15, gems: 0, xp: 0 },
@@ -69,7 +77,7 @@ function emptyMemory() {
 }
 
 function emptyYut() {
-  return { position: 0, lastRoll: 0, rolls: 0, completed: false };
+  return { position: 0, lastRoll: 0, rolls: 0, completed: false, rewarded:false };
 }
 
 function emptyPass(week) {
@@ -102,6 +110,7 @@ function createTravel(now) {
     offers: Object.fromEntries(OFFERS.map((offer) => [offer.id, null])),
     memory: emptyMemory(),
     yut: emptyYut(),
+    arcade: emptyArcade(),
     pass: emptyPass(utcWeek(day)),
   };
 }
@@ -113,6 +122,12 @@ function validUniqueList(value, predicate, maximum) {
 
 function validTravel(travel, state) {
   if (!travel || !validDateStamp(travel.day) || typeof travel.dailyClaimed !== 'boolean') return false;
+  if (travel.arcade !== undefined) {
+    const {best,wins} = travel.arcade || {};
+    if (!best || typeof best !== 'object' || Array.isArray(best) ||
+        !Object.entries(best).every(([id,n]) => [...ARCADE_IDS,'memory','yut'].includes(id) && validInteger(n,0,999999)) ||
+        !validUniqueList(wins, id => ARCADE_IDS.includes(id) && Object.hasOwn(best,id), ARCADE_IDS.length)) return false;
+  }
   // v4 saves made before the daily challenges shipped have no missions field.
   const { missions } = travel;
   if (missions !== undefined) {
@@ -144,6 +159,7 @@ function validTravel(travel, state) {
   }
   if (memory.completed !== (memory.matched.length === 8) || (memory.completed && !memory.rewarded)) return false;
   const yut = travel.yut;
+  if (yut?.rewarded !== undefined && (typeof yut.rewarded !== 'boolean' || (yut.completed && !yut.rewarded))) return false;
   if (!yut || !validInteger(yut.position, 0, 12) || !validInteger(yut.lastRoll, 0, 5) ||
     !validInteger(yut.rolls) || typeof yut.completed !== 'boolean' || yut.completed !== (yut.position === 12) ||
     (yut.rolls === 0 ? yut.position !== 0 || yut.lastRoll !== 0 : yut.lastRoll < 1) || yut.position > yut.rolls * 5) return false;
@@ -165,7 +181,8 @@ function cloneTravel(travel) {
     albumClaims: [...travel.albumClaims],
     offers: Object.fromEntries(OFFERS.map((offer) => [offer.id, travel.offers[offer.id]])),
     memory: { cards: [...travel.memory.cards], flipped: [...travel.memory.flipped], matched: [...travel.memory.matched], moves: travel.memory.moves, completed: travel.memory.completed, rewarded: travel.memory.rewarded },
-    yut: { position: travel.yut.position, lastRoll: travel.yut.lastRoll, rolls: travel.yut.rolls, completed: travel.yut.completed },
+    yut: { position: travel.yut.position, lastRoll: travel.yut.lastRoll, rolls: travel.yut.rolls, completed: travel.yut.completed, rewarded:travel.yut.rewarded ?? travel.yut.completed },
+    arcade: {best:{...travel.arcade?.best},wins:[...(travel.arcade?.wins ?? [])]},
     pass: { week: travel.pass.week, orders: travel.pass.orders, premium: travel.pass.premium, freeClaims: [...travel.pass.freeClaims], premiumClaims: [...travel.pass.premiumClaims] },
   };
 }
@@ -185,7 +202,7 @@ export function refreshTravel(state, now = Date.now()) {
   const day = utcDay(Math.max(safeNow(now), state.createdAt));
   if (day <= state.travel.day) return state;
   const week = utcWeek(day);
-  return clockUpdate(state, { travel: { ...state.travel, day, dailyClaimed: false, missions: emptyMissions(), memory: emptyMemory(), yut: emptyYut(), pass: week === state.travel.pass.week ? state.travel.pass : emptyPass(week) } });
+  return clockUpdate(state, { travel: { ...state.travel, day, dailyClaimed: false, missions: emptyMissions(), memory: emptyMemory(), yut: emptyYut(), arcade:{best:{...state.travel.arcade?.best},wins:[]}, pass: week === state.travel.pass.week ? state.travel.pass : emptyPass(week) } });
 }
 
 export function getTravelState(state, now = Date.now()) {
@@ -557,6 +574,11 @@ function replacementOrder(state, deliveredId) {
   return { ...characterOrderDetails(avatar, requirements), requirements, id: `order-${number}`, coins: effort * 5 + 5, xp: effort * 3 + 5 };
 }
 
+function recordScore(travel,id,score,dailyWin=false) {
+  const {best,wins}=travel.arcade ?? emptyArcade();
+  return {best:{...best,[id]:Math.max(best[id]??0,score)},wins:dailyWin?[...wins,id]:wins};
+}
+
 export function applyAction(originalState, action, now = Date.now()) {
   const timestamp = safeNow(now);
   if (action?.type === 'reset') return { state: createInitialState(timestamp), ok: true, message: '새로운 공방을 열었어요.', event: { type: 'reset' } };
@@ -565,6 +587,18 @@ export function applyAction(originalState, action, now = Date.now()) {
   const failure = (message) => ({ state, ok: false, message });
   if (!action || typeof action !== 'object') return failure('할 일을 선택해 주세요.');
 
+  if (action.type === 'arcadeFinish') {
+    const {id,score,won}=action;
+    if (!ARCADE_IDS.includes(id) || !validInteger(score,0,999999) || typeof won !== 'boolean') return failure('미니게임 기록을 확인해 주세요.');
+    const paid=won && !state.travel.arcade?.wins.includes(id);
+    const coins=paid?Math.min(MAX_COUNTER-state.coins,ARCADE_COINS):0;
+    const xp=paid?Math.min(MAX_COUNTER-state.xp,ARCADE_XP):0;
+    const arcade=recordScore(state.travel,id,score,paid);
+    return {
+      ok:true,state:{...state,coins:state.coins+coins,xp:state.xp+xp,travel:{...state.travel,arcade}},
+      event:{type:'arcadeFinish',id,score,won,paid,coins,xp}
+    };
+  }
   if (action.type === 'build') {
     const building = BUILDINGS.find((entry) => entry.id === action.buildingId);
     if (!building) return failure('건물을 찾을 수 없어요.');
@@ -631,7 +665,7 @@ export function applyAction(originalState, action, now = Date.now()) {
     const rewarded = completed && !memory.rewarded;
     const nextMemory = { ...memory, flipped: isPair ? [] : flipped, matched, moves: flipped.length === 2 ? addBounded(memory.moves, 1) : memory.moves, completed, rewarded: memory.rewarded || rewarded };
     return {
-      state: { ...state, coins: addBounded(state.coins, rewarded ? 60 : 0), xp: addBounded(state.xp, rewarded ? 25 : 0), travel: { ...state.travel, memory: nextMemory } },
+      state: { ...state, coins: addBounded(state.coins, rewarded ? 60 : 0), xp: addBounded(state.xp, rewarded ? 25 : 0), travel: { ...state.travel, memory: nextMemory, ...(completed?{arcade:recordScore(state.travel,'memory',Math.max(1,1200-nextMemory.moves*50))}:{}) } },
       ok: true, message: completed ? (rewarded ? '모든 짝을 찾았어요! 엽전 60개와 경험치 25를 받았어요.' : '모든 짝을 찾았어요! 오늘의 보상은 이미 받았어요.') : isPair ? '같은 친구를 찾았어요!' : '다음 카드를 골라주세요.',
       event: { type: 'memoryFlip', index: action.index, matched: isPair, completed, rewarded, coins: rewarded ? 60 : 0, xp: rewarded ? 25 : 0 },
     };
@@ -642,17 +676,25 @@ export function applyAction(originalState, action, now = Date.now()) {
     return { state: { ...state, travel: { ...state.travel, memory: { ...state.travel.memory, flipped: [] } } }, ok: true, message: '다시 같은 친구를 찾아보세요.', event: { type: 'memoryHide' } };
   }
 
+  if (action.type === 'yutRestart') {
+    if (!state.travel.yut.completed) return failure('먼저 완주해 주세요.');
+    return {ok:true,state:{...state,travel:{...state.travel,yut:{...emptyYut(),rewarded:true}}},event:{type:'yutRestart'}};
+  }
+
   if (action.type === 'rollYut') {
     const yut = state.travel.yut;
     if (yut.completed) return failure('오늘의 윷놀이를 완주했어요. 내일 다시 만나요!');
     const lastRoll = 1 + Math.floor(Math.random() * 5);
     const position = Math.min(12, yut.position + lastRoll);
     const completed = position === 12;
+    const rewarded=completed && !yut.rewarded;
+    const rolls=addBounded(yut.rolls,1);
     const name = ['도', '개', '걸', '윷', '모'][lastRoll - 1];
     return {
-      state: { ...state, coins: addBounded(state.coins, completed ? 80 : 0), xp: addBounded(state.xp, completed ? 35 : 0), travel: { ...state.travel, yut: { position, lastRoll, rolls: addBounded(yut.rolls, 1), completed } } },
-      ok: true, message: completed ? '윷놀이 완주! 엽전 80개와 경험치 35를 받았어요.' : `${name}! ${lastRoll}칸 앞으로 가요.`,
-      event: { type: 'rollYut', roll: lastRoll, name, position, completed, coins: completed ? 80 : 0, xp: completed ? 35 : 0 },
+      state: { ...state, coins: addBounded(state.coins, rewarded ? 80 : 0), xp: addBounded(state.xp, rewarded ? 35 : 0), travel: { ...state.travel, yut: {position,lastRoll,rolls,completed,rewarded:Boolean(yut.rewarded || rewarded)}, ...(completed?{arcade:recordScore(state.travel,'yut',Math.max(1,1150-rolls*50))}:{}) } },
+      ok: true, message: completed ? (rewarded?'윷놀이 완주! 엽전 80개와 경험치 35를 받았어요.':'윷놀이 완주! 오늘의 보상은 이미 받았어요.') : `${name}! ${lastRoll}칸 앞으로 가요.`,
+      messageEn:completed&&!rewarded?'Finished! Today’s prize is already yours.':undefined,
+      event: { type: 'rollYut', roll: lastRoll, name, position, completed, coins: rewarded ? 80 : 0, xp: rewarded ? 35 : 0 },
     };
   }
 

@@ -11,7 +11,7 @@
   background:#0c1634;
 }
 body::before {
- background:linear-gradient(#0b1039aa,#080c23ad),url('../assets/hanji-moon.webp') center / cover;
+ background:linear-gradient(#0b1039aa,#080c23ad),url('../assets/summer-moon.webp') center / cover;
  filter:blur(12px);transform:scale(1.05)
 }
 body::after { background:radial-gradient(ellipse,#0c193200 25%,#0a0d278f) }
@@ -23,13 +23,13 @@ body::after { background:radial-gradient(ellipse,#0c193200 25%,#0a0d278f) }
 .game-shell button:disabled { cursor:default }
 .air {position:absolute;pointer-events:none;inset:0 auto auto 0;width:100%;height:auto;z-index:7}
 .board-screen .air {z-index:1}
-.festival-intro {background:#101d4f url('../assets/hanji-cover.webp') center / cover}
+.festival-intro {background:#101d4f url('../assets/summer-cover.webp') center / cover}
 .festival-intro::before {
  content:'';position:absolute;inset:0;
  background:radial-gradient(ellipse 16% 10% at 79% 67%,#ffe3b128,transparent),linear-gradient(transparent 77%,#0b10368c);
 }
 .cover-emblem,.travel-wordmark .festival-logo {
- display:block;background:url('../assets/festival-logo.webp') center / contain no-repeat
+ display:block;background:url('../assets/summer-logo.webp') center / contain no-repeat
 }
 .cover-emblem { position:absolute;left:11%;top:6%;width:78%;height:18%;filter:drop-shadow(0 8px 10px #05082e88) }
 .game-shell .language-button,.game-shell .round-button {
@@ -113,7 +113,7 @@ body::after { background:radial-gradient(ellipse,#0c193200 25%,#0a0d278f) }
 .home-screen::after {height:185px;background:linear-gradient(transparent,#1015348a 35%,#101938ef 85%,#131736)}
 .home-screen .travel-world {
  height:2080px;min-height:2080px;
- background:#0e1a4b url('../assets/festival-village.webp') 50% 50% / 100% 100% no-repeat
+ background:#0e1a4b url('../assets/summer-village.webp') 50% 50% / 100% 100% no-repeat
 }
 .travel-world::before {
  height:100%;background:linear-gradient(180deg,#12185015,#21164b16 68%,#13204b12);

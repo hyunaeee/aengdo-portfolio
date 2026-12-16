@@ -24,7 +24,21 @@ export function coverView(){
  </main></div>`;
 }
 
-export function header(state){return `<header class="game-top"><button class="travel-wordmark" data-action="cover" aria-label="Fall in Korea"><span class="festival-logo" aria-hidden="true"></span></button><div class="top-actions"><button class="language-button" data-action="language" aria-label="${tx('Switch to English','한국어로 변경')}">${language()==='ko'?'EN':'한국어'}</button><button class="round-button" data-action="settings" aria-label="${tx('설정','Settings')}">${icon('settings')}</button><button class="round-button shop-orb" data-action="shop" aria-label="${tx('여행 상점','Travel Shop')}">${eventArt(7)}</button></div></header>
+function arcadeShortcut(board=false){
+ const title=tx('미니게임','Mini Games');
+ return `<button class="arc-shortcut ${board?'mini-event':'arc-home'}" data-action="arcade" aria-label="${title}">
+  <svg viewBox="0 0 68 54" aria-hidden="true">
+   <defs><linearGradient id="pad" x2="0" y2="1"><stop stop-color="#fffce4"/><stop offset=".52" stop-color="#ffdf76"/><stop offset="1" stop-color="#f6a335"/></linearGradient></defs>
+   <g stroke="#633a38" stroke-width="2.2" stroke-linejoin="round">
+    <path fill="#c87a2c" d="M22 8Q9 8 6 22L2 39C0 53 13 55 21 44L26 38H42L47 44C55 55 68 53 66 39L62 22Q59 8 46 8Z"/>
+    <path fill="url(#pad)" d="M22 6Q10 5 6 20L3 34C1 46 12 50 20 40L26 33H42L48 40C56 50 67 46 65 34L62 20Q58 5 46 6Z"/>
+    <path fill="#315b85" d="M16 14h6v6h6v6h-6v6h-6v-6h-6v-6h6z"/>
+    <circle cx="44" cy="25" r="5" fill="#29bf9b"/><circle cx="54" cy="17" r="5" fill="#f76957"/>
+   </g>
+   <path stroke="white" stroke-width="3" stroke-linecap="round" d="M14 11Q19 8 28 10M43 23h1M53 15h1"/>
+  </svg><small>${title}</small></button>`;
+}
+export function header(state,board=false){return `<header class="game-top"><button class="travel-wordmark" data-action="cover" aria-label="Fall in Korea"><span class="festival-logo" aria-hidden="true"></span></button>${board?'':arcadeShortcut()}<div class="top-actions"><button class="language-button" data-action="language" aria-label="${tx('Switch to English','한국어로 변경')}">${language()==='ko'?'EN':'한국어'}</button><button class="round-button" data-action="settings" aria-label="${tx('설정','Settings')}">${icon('settings')}</button><button class="round-button shop-orb" data-action="shop" aria-label="${tx('여행 상점','Travel Shop')}">${eventArt(7)}</button></div></header>
  <section class="game-hud" aria-label="${tx('게임 재화','Resources')}"><button class="profile-frame" data-action="characters" aria-label="${tx('마을 친구','Travel Friends')}">${characterArt(0)}<span class="level-star">${icon('star')}<b>${compact(getLevel(state))}</b></span></button><button class="resource energy-resource" data-action="energy" aria-label="${tx('에너지 충전','Recharge Energy')}">${uiSprite('energy')}<strong id="energy-value">${state.energy}</strong><span class="green-plus" aria-hidden="true"></span><small id="energy-timer">${state.energy===100?'MAX':energyTime(state)}</small></button><button class="resource coins-resource" data-action="quests" aria-label="${tx('엽전과 미션','Coins & Missions')}">${uiSprite('coin')}<strong id="coin-value">${compact(state.coins)}</strong>${missionBadge(state)}</button><button class="resource gems-resource" data-action="shop" aria-label="${tx('보석 상점','Gem Shop')}">${uiSprite('gem')}<strong id="gem-value">${compact(state.gems)}</strong><span class="green-plus" aria-hidden="true"></span></button></section>`;}
 export function energyTime(state){const seconds=Math.ceil(Math.max(0,60_000-(Date.now()-state.lastEnergyAt))/1000);return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;}
 function eventButton(action,art,ribbon,extra='',badge=''){return `<button class="travel-event ${extra}" data-action="${action}" aria-label="${({daily:tx('매일 여행 선물','Daily Gift'),memory:tx('짝꿍 카드','Memory Match'),album:tx('여행 앨범','Travel Album'),yut:tx('윷 산책','Yut Walk'),pass:tx('여행 패스','Journey Pass'),welcome:tx('첫 여행 꾸러미','First Journey Bundle')})[action]}"><span class="travel-event-art">${eventArt(art)}</span><span class="travel-event-ribbon">${ribbon}</span>${badge?`<b class="event-dot">${badge}</b>`:''}</button>`;}
@@ -58,9 +72,8 @@ export function homeView(state,ui){
  <div class="home-xp" aria-label="${tx('레벨 진행','Level Progress')}"><span style="width:${state.xp%100}%"></span><b>${state.xp%100} / 100</b></div></main></div>`;
 }
 export function boardView(state,ui){
- const missions=getDailyMissions(state);
- return `<div class="stage-slot"><main class="game-shell board-screen era-${getEra(state).id}" aria-label="${tx('합성 게임','Merge Game')}"><div class="scene-background" aria-hidden="true"></div><div class="scene-vignette" aria-hidden="true"></div><span class="sky-sparks" aria-hidden="true"></span>${header(state)}
- <div class="board-events"><button class="mini-event" data-action="quests" aria-label="${tx('미션','Missions')}">${uiSprite('medal')}<small>${missions.at(-1).have}/3</small>${missionBadge(state)}</button>
+ return `<div class="stage-slot"><main class="game-shell board-screen era-${getEra(state).id}" aria-label="${tx('합성 게임','Merge Game')}"><div class="scene-background" aria-hidden="true"></div><div class="scene-vignette" aria-hidden="true"></div><span class="sky-sparks" aria-hidden="true"></span>${header(state,true)}
+ <div class="board-events">${arcadeShortcut(true)}
  <button class="quick-tool" data-action="workshop" aria-label="${tx('생성함 보기','Material Crates')}">${icon('hammer')}</button>
  <span class="festival-halo" aria-hidden="true"></span>
  <button class="quick-tool hint-button" data-action="hint" aria-label="${tx('다음 수 힌트','Next Move Hint')}">${icon('bulb')}</button>

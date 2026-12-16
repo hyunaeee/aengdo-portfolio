@@ -1,0 +1,120 @@
+.ex-field {
+  position:relative;
+  width:100%;
+  aspect-ratio:1;
+  border:3px solid #624067;
+  border-radius:15px;
+  background:radial-gradient(ellipse at 50% 72%,#385576,#222545 90%);
+  overflow:hidden;
+  isolation:isolate;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+  box-shadow:inset 0 0 0 2px #f5c575,0 3px #b57d59;
+}
+.ex-field:focus-visible {outline:2px solid #237778}
+.ex-bounce {cursor:ew-resize}
+.ex-bounce::before {
+  content:"";
+  position:absolute;
+  inset:36% 24% 12%;
+  border-radius:50%;
+  background:repeating-radial-gradient(circle,#81bfd30f 0 2%,transparent 2% 6%);
+  outline:2px solid #a2e5ea1f;
+  pointer-events:none;
+}
+.ex-brick,.ex-paddle,.ex-ball {
+  position:absolute;
+  transform:translate(-50%,-50%);
+  box-sizing:border-box;
+  pointer-events:none;
+}
+.ex-brick {
+  display:grid;place-items:center;
+  width:14.5%;height:6.5%;
+  border-radius:6px 6px 41% 41%;
+  background:var(--tile);
+  border:1px solid #ffdc89;
+  box-shadow:inset 0 2px #fffa,0 2px #141638;
+  color:#fff2bb;
+  font-size:11px;
+  line-height:1;
+  text-shadow:0 1px #903046;
+}
+.ex-tone0 {--tile:linear-gradient(#fe9075,#c74457)}
+.ex-tone1 {--tile:linear-gradient(#71ddb4,#198478)}
+.ex-tone2 {--tile:linear-gradient(#edb557,#d0683e)}
+.ex-ball {
+  width:4.8%; aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,white 14%,#fff9ab 35%,#ffb237 70%,#eb711e);
+  border:1px solid #fffacd;
+  box-shadow:0 0 10px #ffc047;
+}
+.ex-paddle {
+  width:26%;height:5.2%; border:1px solid #ffe58e;
+  border-radius:50% 50% 5px 5px;
+  background:linear-gradient(90deg,#c95b53 0 11%,#fcd26c 11% 15%,#59d0ac 15% 85%,#fcd26c 85% 89%,#c95b53 89%);
+  box-shadow:inset 0 3px #fff6c485,inset 0 -3px #26545f40,0 3px #152345;
+}
+.ex-garden {
+  position:absolute;left:9%;top:1.6%;width:82%;aspect-ratio:1;
+  background-color:#185465;
+  background-image:linear-gradient(#a8fff323 1px,transparent 1px),linear-gradient(90deg,#a8fff323 1px,transparent 1px);
+  background-size:10% 10%;
+  box-shadow:0 0 0 1px #a3ded2;
+}
+.ex-garden > span {
+  position:absolute; display:grid; place-items:center;
+  width:10%;height:10%;
+}
+.ex-scale {
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ebf6aa,#42d9ad 48%,#248696);
+  box-shadow:inset 0 0 0 1px #ffd689;
+  transform:scale(.86);
+}
+.ex-face {transform:scale(1.4);z-index:1;filter:drop-shadow(0 2px 2px #111536)}
+.ex-meal {background:#fff1a0;border-radius:50%;box-shadow:0 0 9px #ffe082}
+.ex-arrows {position:absolute;inset:auto 10% 1% 10%;height:14%;display:flex;gap:5px}
+.ex-arrows button {
+  flex:1;display:grid;place-items:center;border-radius:9px;
+  background:linear-gradient(#89dec7,#267c77);
+  border:1px solid #ffdd8b;
+  color:#fff4cf;
+  touch-action:manipulation;
+  padding:0;
+}
+.ex-arrows button .icon {width:24px;height:24px;stroke-width:3.5}
+.ex-arrows button:nth-child(1) .icon {transform:rotate(-90deg)}
+.ex-arrows button:nth-child(3) .icon {transform:rotate(90deg)}
+.ex-arrows button:nth-child(4) .icon {transform:rotate(180deg)}
+.ex-arrows button:nth-child(4) {order:-1}
+.ex-arrows button:nth-child(2) {order:2}
+.ex-connect {display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr)}
+.ex-field .ex-cell {
+  display:grid;place-items:center;position:relative;
+  padding:0;
+  box-shadow:inset 0 0 0 .5px #bfd5ff36;
+  border:0;background:transparent;
+  touch-action:none;
+  min-width:0;
+  min-height:0;
+}
+.ex-cell::before {content:"";position:absolute;inset:46%;background:#b1d3fa6e;border-radius:50%}
+.ex-field .ex-cell.ex-tip {background:#fff7c530;box-shadow:inset 0 0 0 2px #fff2b5}
+.ex-sweet {
+  width:81%;
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  color:#222545;
+  box-shadow:inset 0 0 0 2px #fff7c3cf,0 2px 4px #101637a1;
+  z-index:2;
+  pointer-events:none;
+}
+.ex-sweet .item-sprite {width:87%;height:87%}
+.ex-ink {position:absolute;inset:0;z-index:1;pointer-events:none}
+.ex-ink svg {width:100%;height:100%}

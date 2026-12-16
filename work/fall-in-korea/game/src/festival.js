@@ -1,4 +1,4 @@
-// One canvas survives board re-renders. The falling blossoms, drifting lights
+// One canvas survives board re-renders. The windblown leaves, drifting lights
 // and twinkling pinpoints are independent of the game's random number stream.
 const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
 let screen, canvas, ctx, height, frame=0, last=0, time=0, enabled=true;
@@ -6,8 +6,38 @@ let seed=9001;
 function random(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
 const dust=Array.from({length:39},(_,i)=>({
  x:random()*450, y:random()*1040, phase:random()*6.28, z:.4+random()*.8,
- speed:12+random()*21, petal:i<12, star:i>29
+ speed:12+random()*21, leaf:i<12, star:i>29
 }));
+// Keep the existing stars in place. The board only has a thin band of sky.
+const leaves=[4,9,0,2,5].map((i,n)=>({...dust[i],x:42+86*n,near:n<2}));
+const lights=dust.filter(d=>!d.leaf);
+const villageAir=[...leaves,...lights], boardAir=[...leaves.slice(0,2),...lights];
+
+function paintLeaf(d,phase){
+ // A leaf turns edge-on with each gust. Light catches one half of the blade.
+ const turn=Math.cos(phase*1.35);
+ ctx.rotate(.73+.48*Math.sin(phase*1.07));
+ ctx.scale(d.z*(.48+.52*Math.abs(turn)),d.z);
+ ctx.globalAlpha=d.near ? .86 : .7;
+ ctx.fillStyle=d.near?'#5cb65d':'#2c9e78';
+ ctx.beginPath();
+ ctx.moveTo(0,-7);
+ ctx.bezierCurveTo(4,-3,5,3,0,6);
+ ctx.bezierCurveTo(-5,3,-3,-3,0,-7);
+ ctx.fill();
+ ctx.fillStyle=d.near?'#bde871':'#83d998';
+ ctx.beginPath();
+ ctx.moveTo(0,-7);
+ ctx.bezierCurveTo(4,-3,5,3,0,6);
+ ctx.quadraticCurveTo(2,0,0,-7);
+ ctx.fill();
+ ctx.strokeStyle='#ebf69c';
+ ctx.lineWidth=.72;
+ ctx.beginPath();
+ ctx.moveTo(-.5,7.5);
+ ctx.quadraticCurveTo(1.6,2,.25,-4.6);
+ ctx.stroke();
+}
 function paint(t){
  if(screen==='cover'){
   // Light from the lantern and the glints on the gold lettering.
@@ -31,25 +61,19 @@ function paint(t){
    ctx.fill();ctx.restore();
   }
  }
- for(const d of dust){
+ for(const d of screen==='board'?boardAir:villageAir){
   const phase=t*.78+d.phase;
-  const drift=d.petal?Math.sin(phase*.7)*30:Math.cos(phase)*8;
+  const drift=d.leaf?t*d.speed*.42+Math.sin(phase)*17:Math.cos(phase)*8;
   const span=height+50;
   const x=(d.x+drift+480)%480-15;
-  let y=(d.y+(d.petal?t*d.speed:-t*d.speed*.4))%span;
+  let y=(d.y+(d.leaf?t*d.speed*.74+4*Math.cos(phase*1.4):-t*d.speed*.4))%span;
   y=(y+span)%span-22;
-  const blink=(Math.sin(phase*2.6)+1)*.5;
   ctx.save();
   ctx.translate(x,y);
-  if(d.petal){
-   ctx.rotate(phase*1.6+Math.sin(phase));
-   ctx.scale(d.z*(.45+.5*Math.abs(Math.cos(phase))),d.z);
-   ctx.globalAlpha=.9;
-   ctx.fillStyle=d.z>.8?'#ffafbf':'#ffe3df';
-   ctx.beginPath();
-   ctx.moveTo(0,6);ctx.bezierCurveTo(-6,2,-4,-6,-1,-5);ctx.lineTo(0,-3);
-   ctx.bezierCurveTo(5,-10,6,2,0,6);ctx.fill();
+  if(d.leaf){
+   paintLeaf(d,phase);
   }else{
+   const blink=(Math.sin(phase*2.6)+1)*.5;
    ctx.globalAlpha=(.2+.8*blink)*Math.min(1,d.z);
    const r=d.z*(d.star?3.6:1.4);
    ctx.fillStyle='#fff7b9';

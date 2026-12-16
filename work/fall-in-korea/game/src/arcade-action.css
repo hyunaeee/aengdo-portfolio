@@ -1,0 +1,172 @@
+.act-stage {
+  --ink:#282b54;
+  --trim:#ffdf91;
+  position:relative;
+  width:100%;
+  aspect-ratio:1;
+  container-type:inline-size;
+  isolation:isolate;
+  overflow:hidden;
+  background:linear-gradient(165deg,#273b75 5%,#3076a1 37%,#ffd684 80%);
+  border:3px solid #704269;
+  border-radius:20px;
+  box-shadow:inset 0 0 0 2px #ffd68a,0 3px #bb845f;
+  touch-action:none;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.act-stage::after {
+  content:""; position:absolute; inset:0; border:2px solid var(--trim);
+  border-radius:17px; pointer-events:none; z-index:15;
+  box-shadow:inset 0 0 16px #1e2c5057;
+}
+.act-stage:focus-visible { outline:3px solid #377c75; outline-offset:2px }
+.act-stage .act-hills { position:absolute;inset:0; width:100%; height:100%; pointer-events:none }
+.act-piece {
+  position:absolute;
+  aspect-ratio:1;
+  pointer-events:none;
+  display:grid;
+  place-items:center;
+}
+.act-hero,.act-obstacle,.act-gift,.act-baker,.act-dough {
+  z-index:3;
+  filter:drop-shadow(0 2px 1px #14243c61);
+}
+.act-stage .act-positive,.act-stage .act-negative {
+  z-index:12;
+  color:#ffed98;
+  font-size:22px;
+  font-size:clamp(17px,7cqw,31px);
+  text-shadow:0 2px #145861,0 3px 6px #21163870;
+  -webkit-text-stroke:3px #145861;
+  paint-order:stroke fill;
+}
+.act-stage .act-negative {color:#fff2d6; -webkit-text-stroke-color:#a62e51; text-shadow:0 2px #a62e51}
+.act-road {
+  aspect-ratio:auto; height:9%; border-block:3px solid #763e36;
+  background:repeating-linear-gradient(90deg,#da8344 0 7cqw,#b46134 7cqw 9.5cqw,#713a34 9.5cqw 10cqw);
+  box-shadow:inset 0 3px #ffeab4,inset 0 -4px #9e503c,0 5px #1129427d;
+}
+.act-road::before {
+  content:""; position:absolute; width:100%; height:150%; bottom:-148%;
+  background:repeating-linear-gradient(90deg,transparent 0 15%,#6c3934 15% 19%,#ad563a 19% 21%,transparent 21% 25%);
+}
+.act-shadow { aspect-ratio:5; border-radius:50%; background:#0a2437; z-index:1 }
+.act-catch { cursor:ew-resize }
+.act-tray {
+  z-index:4;
+  height:4.8%;
+  border-radius:3px 3px 50% 50% / 3px 3px 100% 100%;
+  border:1px solid #8b431f;
+  background:repeating-linear-gradient(110deg,#f5a547 0 6%,#ffc66b 6% 11%);
+  box-shadow: inset 0 2px #ffdf97,0 2px #924830;
+}
+.act-catch .act-hero { top:89% }
+.act-catch .act-gift {filter:drop-shadow(0 1px 4px #ffe572b3)}
+.act-tap {
+  display:grid;
+  padding:4%;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:repeat(3,minmax(0,1fr));
+  gap:3%;
+  cursor:default;
+  background:linear-gradient(#22496d,#449377 68%,#72ae63);
+}
+.act-tap .act-hills {opacity:.42}
+.act-stage button.act-hole {
+  position:relative;
+  display:grid;
+  place-items:center;
+  border:2px solid #d99354;
+  background:radial-gradient(ellipse at 50% 66%,#485885 0,#252b54 75%);
+  border-radius:50% 50% 18% 18% / 45% 45% 18% 18%;
+  padding:5% 3% 7%;
+  min-height:0;
+  min-width:0;
+  overflow:hidden;
+  box-shadow:inset 0 2px #713d3e,inset 0 0 0 2px #ffdb92,0 3px #754137;
+  touch-action:manipulation;
+  opacity:1;
+}
+.act-hole::after {
+  content:""; position:absolute; left:0; right:0; bottom:0; height:9%;
+  background:linear-gradient(#ffd687,#ba6540);
+  border-top:1px solid #ffdd91;
+  pointer-events:none;
+}
+.act-stage button.act-found {background:#418d73; border-color:#d3ff97}
+.act-stage button.act-missed {background:#964064; border-color:#ffa989}
+.act-stage button.act-hole:focus-visible {outline-offset:0}
+.act-shelf {
+  height:5%;
+  border:2px solid #7d492a;
+  border-radius:6px;
+  background:linear-gradient(#ffe296 15%,#f1a245 45%,#bd6928);
+  box-shadow:0 5px #3f2634;
+}
+.act-bowl,.act-guide {
+  height:9.7%;
+  border-radius:7% 7% 37% 37% / 17% 17% 75% 75%;
+}
+.act-guide {
+  border:2px dashed #fff4ba;
+  background:#fee7a330;
+  box-shadow:0 0 8px #ffdb787d;
+}
+.act-bowl {
+  background:linear-gradient(99deg,#43988b,#80d7b5 26%,#cbf5d0 40%,#88cead 64%,#41978f 92%);
+  border:1px solid #275f61;
+  box-shadow:inset 0 -4px 5px #22696a6b,0 2px 4px #07132359;
+  color:#276e67;
+  z-index:2;
+}
+.act-bowl i {
+  position:absolute; top:-11%; width:100%; height:26%; border-radius:50%;
+  background:#357469;
+  border:1px solid #ffedaf;
+  box-shadow:0 1px #37827a;
+}
+.act-bowl b {font-weight:400; font-size:4.5cqw; margin-top:3%; line-height:1}
+.act-bowl::before,.act-bowl::after {
+  content:""; position:absolute; height:23%; width:16%; border-radius:80% 0;
+  background:#246859a1; left:22%; top:38%;
+}
+.act-bowl::after {left:auto;right:22%; transform:scaleX(-1)}
+.act-beat {background:linear-gradient(175deg,#415792 8%,#e49072 44%,#ffe683)}
+.act-mortar {
+  z-index:3; height:17%; border-radius:10% 10% 35% 35% / 16% 16% 64% 64%;
+  background:repeating-linear-gradient(90deg,#8b462c 0 2%,#cd7945 2% 13%);
+  border:2px solid #823f31;
+  box-shadow:inset 2px 3px #ffd27e, inset 0 -7px 11px #57273977,0 8px 6px #172d494d;
+}
+.act-mortar::before,.act-mortar::after {
+  content:""; position:absolute; top:19%; width:103%; height:13%;
+  background:linear-gradient(105deg,#e1a04e,#fff3a7,#be7f35);
+  border:1px solid #a3572e; border-radius:5px;
+}
+.act-mortar::after {top:73%; width:84%}
+.act-dough {z-index:4}
+.act-pestle {
+  z-index:5; height:30%; border-radius:6px;
+  border:2px solid #9c522d;
+  background:linear-gradient(90deg,#fac277,#ffe8a0,#d18840);
+  box-shadow:0 2px #6c352e;
+}
+.act-pestle::before {content:"";position:absolute;top:3%;width:75%;height:6%;background:#df784a;border-radius:50%}
+.act-track {
+  height:10%; border:2px solid #eebc63; border-radius:8px;
+  background:linear-gradient(90deg,#305776,#5aa9ab,#305776); box-shadow:0 4px #192547;
+}
+.act-track i {
+  width:29%; height:100%; border-inline:2px solid #fff4bd;
+  background:linear-gradient(#ffe683,#f29e29);box-shadow:0 0 9px #ffdf72;
+}
+.act-needle {
+  height:17%; border:2px solid #633154;
+  background:#fff8ed; box-shadow:0 3px #4624436e; border-radius:14px;
+}
+.act-needle::before {content:"";width:64%;aspect-ratio:1;border-radius:50%; background:#e95954}

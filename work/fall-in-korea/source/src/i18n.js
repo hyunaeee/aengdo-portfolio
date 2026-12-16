@@ -48,6 +48,7 @@ const resultEnglish={
  '덮을 카드가 없어요.':'There are no two revealed cards to turn over. Choose a face-down card.',
  '다시 같은 친구를 찾아보세요.':'Try again to find two matching friends.',
  '오늘의 윷놀이를 완주했어요. 내일 다시 만나요!':'You finished today’s yutnori game. Come back tomorrow for a new game.',
+ '윷놀이 완주! 오늘의 보상은 이미 받았어요.':'Yutnori complete! Today’s prize has already been collected.',
  '윷놀이 완주! 엽전 80개와 경험치 35를 받았어요.':'Yutnori complete! +80 coins and +35 XP.',
  '완성한 도감을 선택해 주세요.':'Choose a completed collection to claim its reward.',
  '이 도감의 완성 선물은 이미 받았어요.':'You already claimed this collection’s reward. Complete another collection for more gems.',

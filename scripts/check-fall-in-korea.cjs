@@ -4,7 +4,7 @@ const evidence=JSON.parse(fs.readFileSync(path.join(site,'evidence.json'),'utf8'
 assert.equal(evidence.failed,0);
 assert.equal(evidence.skipped,0);
 assert.equal(evidence.passed,evidence.total);
-assert.ok(evidence.total>=89);
+assert.ok(evidence.total>=116);
 assert.equal(evidence.tests.length,evidence.total);
 assert.ok(evidence.tests.every(t=>t.passed&&!t.skipped));
 assert.equal(evidence.simulation.playthroughs.length,4);
@@ -20,6 +20,7 @@ assert.equal(entry.live,true);assert.ok(entry.summary.ko&&entry.summary.en);
 for(const file of ['index.html','en.html','preview.webp','showcase.css','showcase.js','tests.tap','source/package.json'])assert.ok(fs.existsSync(path.join(site,file)),file);
 for(const lang of ['index.html','en.html']){
  const html=fs.readFileSync(path.join(site,lang),'utf8');
+ assert.ok(html.includes('?lang='+(lang==='en.html'?'en':'ko')+'&amp;arcade=1'), 'Arcade link missing');
  assert.ok(html.includes('<strong>'+evidence.total+'</strong>'));
  assert.ok(/<html lang="(ko|en)"/.test(html));
  for(const match of html.matchAll(/(?:href|src)="([^"#]+)"/g)){
@@ -29,7 +30,7 @@ for(const lang of ['index.html','en.html']){
  }
 }
 const game=path.join(site,'game');
-for (const file of ['game.js','guide.js','content.js','travel-content.js','progress-store.js','views-v4.js','panels-v4.js','passport.js']) {
+for (const file of ['game.js','guide.js','content.js','travel-content.js','progress-store.js','views-v4.js','panels-v4.js','passport.js','arcade.js','arcade-action.js','arcade-extra.js','arcade-mind.js','arcade-puzzles.js']) {
  const actual=fs.readFileSync(path.join(game,'src',file),'utf8');
  const tested=fs.readFileSync(path.join(site,'source/src',file),'utf8');
  assert.equal(actual.replaceAll('\r\n','\n'),tested.replaceAll('\r\n','\n'),file+' diverged from test inputs');
@@ -44,6 +45,12 @@ for(const name of fs.readdirSync(path.join(game,'src'))){
  assert.ok(!/['"]\/(assets|fonts|src)\//.test(text),`${name}: unscoped asset URL`);
  for(const match of text.matchAll(/url\(['"]?([^)'"\s]+)['"]?\)/g)){
   if(match[1].startsWith('data:')||match[1].includes('$'))continue;
+  // Inline SVG paint servers refer to an element in the same document.
+  if(match[1].startsWith('#')){
+   const id=match[1].slice(1);
+   assert.ok(id && (text.includes('id="'+id+'"') || text.includes("id='"+id+"'")),name+': missing SVG target '+match[1]);
+   continue;
+  }
   const base=name.endsWith('.css')?path.join(game,'src'):game;
   assert.ok(fs.existsSync(path.resolve(base,match[1])),`${name}: ${match[1]}`);
  }

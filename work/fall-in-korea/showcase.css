@@ -256,7 +256,7 @@ html.game-expanded { overflow:hidden; overscroll-behavior:none; }
 .game-cover { justify-content:flex-end; background:linear-gradient(transparent 76%,#0710356b); }
 .game-cover::before {
  content:""; position:absolute; top:6%; left:10%; width:80%; height:18%;
- background:url('./game/assets/festival-logo.webp') center / contain no-repeat;
+ background:url('./game/assets/summer-logo.webp') center / contain no-repeat;
  filter:drop-shadow(0 4px 4px #08124255); pointer-events:none;
 }
 .game-cover::after {
@@ -329,3 +329,7 @@ html.game-expanded { overflow:hidden; overscroll-behavior:none; }
 @media(max-width:1079px) {
  .showcase-player:not(.is-running):not(.is-loading):not(.is-waiting) :is(.player-controls,.player-message) { display:none; }
 }
+.game-links { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; grid-column:1; }
+.game-links .game-direct { margin:3px 0 0; min-height:40px; }
+.game-links .game-direct:last-child { color:#15635f; font-weight:700; text-decoration-color:#7cbdae; }
+.is-immersive .game-links { display:none; }

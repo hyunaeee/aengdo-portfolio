@@ -49,7 +49,7 @@ function workerHarness({ savedImage, fetchImage, cacheUnavailable = false, failC
       addEventListener(type, handler) { handlers.set(type, handler); },
     },
     caches: {
-      async keys() { return ['unrelated', 'morning-merge-v9', 'morning-merge-v10', lifecycle.name]; },
+      async keys() { return ['unrelated', 'morning-merge-v10', 'morning-merge-v11', lifecycle.name]; },
       async delete(name) { lifecycle.deleted.push(name); },
       async open(name) {
         lifecycle.name = name;
@@ -170,20 +170,24 @@ test('failed upgrades keep the working worker active; optional font failures do 
   assert.equal(game.entries.has('/fonts/missing.woff2'), false);
   await game.run('activate');
   assert.equal(game.lifecycle.claimed, true);
-  assert.deepEqual(game.lifecycle.deleted, ['morning-merge-v9', 'morning-merge-v10']);
+  assert.equal(game.lifecycle.name, 'morning-merge-v12');
+  assert.deepEqual(game.lifecycle.deleted, ['morning-merge-v10', 'morning-merge-v11']);
 });
 
-test('offline reload supports navigation parameters, gameplay, guide and passport assets', async () => {
+test('offline reload supports navigation parameters, gameplay, arcade, summer art, guide and passport', async () => {
   const game = workerHarness({fetchImage: async () => { throw Error('offline'); }});
   await game.run('install');
   const page = await game.load('/index.html?lang=en', 'document');
   assert.equal(await page.text(), '/');
-  for (const art of ['hanji-cover','festival-logo','festival-village','hanji-moon']) {
+  for (const art of ['summer-cover','summer-logo','summer-village','summer-moon']) {
     const path = '/assets/' + art + '.webp';
     assert.ok(game.lifecycle.added.includes(path), 'Missing offline artwork: '+path);
     assert.equal(await (await game.load(path+'?lang=ko','image')).text(), path);
   }
-  for (const file of ['app-v4.js', 'progress-store.js', 'game.js', 'guide.js', 'festival.js', 'festival-motion.js', 'festival.css', 'festival-board.css', 'festival-panels.css', 'passport.js', 'upgrade.css', 'passport.css']) {
+  const arcade = ['arcade', 'arcade-action', 'arcade-puzzles', 'arcade-mind', 'arcade-extra']
+    .flatMap(name => [name + '.js', name + '.css']);
+  for (const file of ['app-v4.js', 'progress-store.js', 'game.js', 'guide.js', 'festival.js', 'festival-motion.js', 'festival.css', 'festival-board.css', 'festival-panels.css', 'passport.js', 'upgrade.css', 'passport.css', ...arcade]) {
+    assert.ok(game.lifecycle.added.includes('/src/' + file), 'Missing offline module: ' + file);
     const resource = await game.load('/src/' + file + '?rev=4', file.endsWith('.css') ? 'style' : 'script');
     assert.equal(await resource.text(), '/src/' + file);
   }

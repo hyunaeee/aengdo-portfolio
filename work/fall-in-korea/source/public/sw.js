@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'morning-merge-';
 // Bump for each release that changes the offline snapshot, including artwork.
-const CACHE_NAME = `${CACHE_PREFIX}v11`;
+const CACHE_NAME = `${CACHE_PREFIX}v12`;
 importScripts('/fonts/offline.js');
 const APP_SHELL = [
   "/",
@@ -11,6 +11,16 @@ const APP_SHELL = [
   "/src/festival.css",
   "/src/festival-board.css",
   "/src/festival-panels.css",
+  "/src/arcade.js",
+  "/src/arcade.css",
+  "/src/arcade-action.js",
+  "/src/arcade-action.css",
+  "/src/arcade-puzzles.js",
+  "/src/arcade-puzzles.css",
+  "/src/arcade-mind.js",
+  "/src/arcade-mind.css",
+  "/src/arcade-extra.js",
+  "/src/arcade-extra.css",
   "/src/guide.js",
   "/src/passport.js",
   "/src/passport.css",
@@ -27,10 +37,10 @@ const APP_SHELL = [
   "/src/game-v4.css",
   "/src/game-v3.css",
   "/src/home-v4.css",
-  "/assets/hanji-cover.webp",
-  "/assets/festival-logo.webp",
-  "/assets/festival-village.webp",
-  "/assets/hanji-moon.webp",
+  "/assets/summer-cover.webp",
+  "/assets/summer-logo.webp",
+  "/assets/summer-village.webp",
+  "/assets/summer-moon.webp",
   "/assets/hanok-scene.png",
   "/assets/korean-items-a.png",
   "/assets/korean-items-b.png",
