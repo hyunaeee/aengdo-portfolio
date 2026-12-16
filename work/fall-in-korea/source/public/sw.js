@@ -1,10 +1,15 @@
 const CACHE_PREFIX = 'morning-merge-';
-const CACHE_NAME = `${CACHE_PREFIX}v8`;
+// Bump for each release that changes the offline snapshot, including artwork.
+const CACHE_NAME = `${CACHE_PREFIX}v9`;
 importScripts('/fonts/offline.js');
 const APP_SHELL = [
   "/",
   "/src/app-v4.js",
   "/src/progress-store.js",
+  "/src/guide.js",
+  "/src/passport.js",
+  "/src/passport.css",
+  "/src/upgrade.css",
   "/src/game.js",
   "/src/content.js",
   "/src/travel-content.js",
@@ -31,8 +36,10 @@ const APP_SHELL = [
   "/manifest.webmanifest",
   "/app-icon.png",
   "/fonts/offline.js",
-  ...self.FONT_FILES
+  "/fonts/fonts.css"
 ];
+const FONTS = self.FONT_FILES.filter(path => path.endsWith('.woff2'));
+const STATIC_FILES = new Set([...APP_SHELL, ...FONTS]);
 
 async function openCache() {
   try {
@@ -43,10 +50,22 @@ async function openCache() {
   }
 }
 
+async function installSnapshot() {
+  // Fail the upgrade if any of the game code/art is missing. The previous
+  // worker and its complete offline copy stay active until a successful retry.
+  const cache = await caches.open(CACHE_NAME);
+  const fresh = path => new Request(new URL(path, self.location.origin), {cache: 'reload'});
+  await cache.addAll(APP_SHELL.map(fresh));
+  // A missing glyph subset should not discard a playable game. Limit concurrent
+  // requests on mobile and fill any gaps on demand while the player is online.
+  for (let i = 0; i < FONTS.length; i += 12) {
+    await Promise.allSettled(FONTS.slice(i, i + 12).map(path => cache.add(fresh(path))));
+  }
+  await self.skipWaiting();
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(openCache()
-    .then((cache) => cache?.addAll(APP_SHELL))
-    .then(() => self.skipWaiting()));
+  event.waitUntil(installSnapshot());
 });
 
 self.addEventListener('activate', (event) => {
@@ -63,13 +82,11 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
   const isNavigation = request.mode === 'navigate';
-  const isStatic = APP_SHELL.includes(url.pathname)
-    || ['script', 'style', 'image', 'font'].includes(request.destination);
+  const isStatic = STATIC_FILES.has(url.pathname) || request.destination === 'image';
   if (!isNavigation && !isStatic) return;
 
-  // Large sprite sheets should paint from the installed cache immediately.
-  // Refresh the copy in the background so local art edits still reach the next load.
-  if (request.destination === 'image' || url.pathname.startsWith('/assets/')) {
+  // Extra images outside the installed snapshot can change independently.
+  if (request.destination === 'image' && !STATIC_FILES.has(url.pathname)) {
     const cachePromise = openCache();
     const networkPromise = fetch(request).then(async (response) => {
       if (response.ok && response.type === 'basic') {
@@ -90,37 +107,37 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith((async () => {
-    const cachePromise = openCache();
-    try {
-      const response = await fetch(request);
-      if (response.ok && response.type === 'basic') {
-        try {
-          const cache = await cachePromise;
-          await cache?.put(request, response.clone());
-          if (isNavigation && (url.pathname === '/' || url.pathname === '/index.html')) {
-            await cache?.put('/', response.clone());
-          }
-        } catch {
-          // A full or unavailable cache must not hide a successful network response.
-        }
-      }
-      return response;
-    } catch {
+    const cache = await openCache();
+    const key = isNavigation ? '/' : url.pathname;
+    const heavy = !isNavigation && (key.startsWith('/assets/') || key.startsWith('/fonts/') || key === '/app-icon.png');
+    // The versioned installer refreshes large assets. Avoid re-downloading
+    // every sprite sheet and Korean font subset on every launch.
+    if (heavy) {
       try {
-        const cache = await cachePromise;
-        const savedResponse = await cache?.match(request);
-        if (savedResponse) return savedResponse;
-        if (isNavigation) {
-          const shell = await cache?.match('/');
-          if (shell) return shell;
-        }
-      } catch {
-        // A blocked cache is equivalent to having no offline copy.
-      }
-      return new Response('오프라인 상태입니다. 연결 후 다시 시도해 주세요.', {
-        status: 503,
-        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-      });
+        const hit = await cache?.match(key);
+        if (hit) return hit;
+      } catch {}
     }
+    let response;
+    try {
+      response = await fetch(request);
+      if (response.ok) {
+        // Keep the installed HTML/script snapshot intact across incomplete
+        // online updates. Only repair a missing image or font on demand.
+        if (heavy && response.type === 'basic' && !response.redirected && response.status === 200) {
+          try { await cache?.put(key, response.clone()); } catch {}
+        }
+        return response;
+      }
+      if (response.status < 500) return response;
+    } catch {}
+    try {
+      const saved = await cache?.match(key);
+      if (saved) return saved;
+    } catch {}
+    return response || new Response('오프라인 상태입니다. 연결 후 다시 시도해 주세요.\nOffline. Reconnect and try again.', {
+      status: 503,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    });
   })());
 });

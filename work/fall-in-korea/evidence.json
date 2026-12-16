@@ -1,30 +1,46 @@
 {
   "schemaVersion": 1,
-  "executedAt": "2026-09-16T14:46:28.001Z",
-  "completedAt": "2026-09-16T14:46:28.220Z",
-  "sourceCommit": "d7136410ccb88d5b7be131f92997336f673dbdc4",
-  "sourceCommitRaw": "d7136410ccb88d5b7be131f92997336f673dbdc4\n",
+  "executedAt": "2026-12-16T01:22:55.914Z",
+  "completedAt": "2026-12-16T01:22:56.145Z",
+  "sourceCommit": "756697e294a0cabc01425b429b2a0e8cc3f5110d",
+  "sourceCommitRaw": "756697e294a0cabc01425b429b2a0e8cc3f5110d\n",
   "sourceCommitCommand": "git rev-parse HEAD",
   "sourceWorkingTreeChanges": "",
-  "command": "node --test --test-reporter=tap",
+  "command": "node --test --test-reporter=tap tests/*.test.js",
   "nodeVersion": "v24.18.0",
   "exitCode": 0,
-  "total": 56,
-  "passed": 56,
+  "total": 89,
+  "passed": 89,
   "failed": 0,
   "skipped": 0,
   "groups": [
     {
       "id": "game",
       "file": "tests/game.test.js",
-      "total": 28,
-      "passed": 28,
+      "total": 30,
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "id": "guide",
+      "file": "tests/guide.test.js",
+      "total": 12,
+      "passed": 12,
       "failed": 0,
       "skipped": 0
     },
     {
       "id": "progress-store",
       "file": "tests/progress-store.test.js",
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "id": "screens",
+      "file": "tests/screens.test.js",
       "total": 6,
       "passed": 6,
       "failed": 0,
@@ -33,16 +49,16 @@
     {
       "id": "sw",
       "file": "tests/sw.test.js",
-      "total": 4,
-      "passed": 4,
+      "total": 8,
+      "passed": 8,
       "failed": 0,
       "skipped": 0
     },
     {
       "id": "travel",
       "file": "tests/travel.test.js",
-      "total": 18,
-      "passed": 18,
+      "total": 22,
+      "passed": 22,
       "failed": 0,
       "skipped": 0
     }
@@ -154,7 +170,7 @@
     },
     {
       "number": 14,
-      "title": "hydration clones valid saves, removes unknown fields and restores offline energy",
+      "title": "undo restores the exact sale after a timer tick, preserving earned energy and actual capped coins",
       "group": "game",
       "file": "tests/game.test.js",
       "passed": true,
@@ -162,7 +178,7 @@
     },
     {
       "number": 15,
-      "title": "malformed and corrupted saves fall back to a valid fresh state",
+      "title": "forged sale receipts, other games, reloads and subsequent successful actions cannot restore a sold item",
       "group": "game",
       "file": "tests/game.test.js",
       "passed": true,
@@ -170,7 +186,7 @@
     },
     {
       "number": 16,
-      "title": "bounded counters never overflow and saved states remain hydratable after rewards",
+      "title": "hydration clones valid saves, removes unknown fields and restores offline energy",
       "group": "game",
       "file": "tests/game.test.js",
       "passed": true,
@@ -178,7 +194,7 @@
     },
     {
       "number": 17,
-      "title": "reset returns fresh independent state and all chain definitions have six levels",
+      "title": "malformed and corrupted saves fall back to a valid fresh state",
       "group": "game",
       "file": "tests/game.test.js",
       "passed": true,
@@ -186,7 +202,7 @@
     },
     {
       "number": 18,
-      "title": "on-board generators spend one energy, stay intact and can move or swap without merging",
+      "title": "bounded counters never overflow and saved states remain hydratable after rewards",
       "group": "game",
       "file": "tests/game.test.js",
       "passed": true,
@@ -194,7 +210,7 @@
     },
     {
       "number": 19,
-      "title": "order progress and fulfillment never count or consume generators or stored items",
+      "title": "reset returns fresh independent state and all chain definitions have six levels",
       "group": "game",
       "file": "tests/game.test.js",
       "passed": true,
@@ -202,7 +218,7 @@
     },
     {
       "number": 20,
-      "title": "inventory stores and retrieves exact items without charging resources and enforces capacity",
+      "title": "on-board generators spend one energy, stay intact and can move or swap without merging",
       "group": "game",
       "file": "tests/game.test.js",
       "passed": true,
@@ -210,7 +226,7 @@
     },
     {
       "number": 21,
-      "title": "gem energy refills cost exactly five gems, cap energy and reject unavailable purchases",
+      "title": "order progress and fulfillment never count or consume generators or stored items",
       "group": "game",
       "file": "tests/game.test.js",
       "passed": true,
@@ -218,7 +234,7 @@
     },
     {
       "number": 22,
-      "title": "each quest is claimable only after its target and its reward cannot be collected twice",
+      "title": "inventory stores and retrieves exact items without charging resources and enforces capacity",
       "group": "game",
       "file": "tests/game.test.js",
       "passed": true,
@@ -226,7 +242,7 @@
     },
     {
       "number": 23,
-      "title": "real v1 cafe saves migrate every item by row and preserve resources, order rewards and discoveries",
+      "title": "gem energy refills cost exactly five gems, cap energy and reject unavailable purchases",
       "group": "game",
       "file": "tests/game.test.js",
       "passed": true,
@@ -234,7 +250,7 @@
     },
     {
       "number": 24,
-      "title": "migration accepts a completely full legacy board without losing items",
+      "title": "each quest is claimable only after its target and its reward cannot be collected twice",
       "group": "game",
       "file": "tests/game.test.js",
       "passed": true,
@@ -242,7 +258,7 @@
     },
     {
       "number": 25,
-      "title": "v2 cafe migration preserves item indices, generator flags, inventory, quantities, rewards and claimed quests",
+      "title": "real v1 cafe saves migrate every item by row and preserve resources, order rewards and discoveries",
       "group": "game",
       "file": "tests/game.test.js",
       "passed": true,
@@ -250,7 +266,7 @@
     },
     {
       "number": 26,
-      "title": "a full v2 board never loses an item for a new generator and workshop-menu generation stays available",
+      "title": "migration accepts a completely full legacy board without losing items",
       "group": "game",
       "file": "tests/game.test.js",
       "passed": true,
@@ -258,7 +274,7 @@
     },
     {
       "number": 27,
-      "title": "every traditional workshop generates its own materials with exactly one energy",
+      "title": "v2 cafe migration preserves item indices, generator flags, inventory, quantities, rewards and claimed quests",
       "group": "game",
       "file": "tests/game.test.js",
       "passed": true,
@@ -266,7 +282,7 @@
     },
     {
       "number": 28,
-      "title": "replacement orders cycle through all 15 characters and all 10 craft chains",
+      "title": "a full v2 board never loses an item for a new generator and workshop-menu generation stays available",
       "group": "game",
       "file": "tests/game.test.js",
       "passed": true,
@@ -274,6 +290,118 @@
     },
     {
       "number": 29,
+      "title": "every traditional workshop generates its own materials with exactly one energy",
+      "group": "game",
+      "file": "tests/game.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 30,
+      "title": "replacement orders cycle through all 15 characters and all 10 craft chains",
+      "group": "game",
+      "file": "tests/game.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 31,
+      "title": "matching tiles exclude crates, empty slots and the selection itself across all chains",
+      "group": "guide",
+      "file": "tests/guide.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 32,
+      "title": "repeated targets are summed by chain and level without changing the order",
+      "group": "guide",
+      "file": "tests/guide.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 33,
+      "title": "general hints prioritize delivery, while a specific order gets a playable merge without spending energy",
+      "group": "guide",
+      "file": "tests/guide.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 34,
+      "title": "duplicate requirements need two pieces and show only their actual board locations",
+      "group": "guide",
+      "file": "tests/guide.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 35,
+      "title": "the closest lower pair wins over extra levels, unrelated pairs and lower stages",
+      "group": "guide",
+      "file": "tests/guide.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 36,
+      "title": "hints preserve requested pieces and permit a merge when enough extras exist",
+      "group": "guide",
+      "file": "tests/guide.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 37,
+      "title": "an exact item in storage takes priority over merging or spending energy",
+      "group": "guide",
+      "file": "tests/guide.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 38,
+      "title": "storage can supply one or both halves of a lower pair before an energy refill",
+      "group": "guide",
+      "file": "tests/guide.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 39,
+      "title": "a full board favors a safe merge or delivery over a blocked retrieval",
+      "group": "guide",
+      "file": "tests/guide.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 40,
+      "title": "the final slot stays free when both halves are stored until another pair frees room",
+      "group": "guide",
+      "file": "tests/guide.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 41,
+      "title": "retrieving a pair must leave the pieces reserved for the current order",
+      "group": "guide",
+      "file": "tests/guide.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 42,
+      "title": "modern items without a matching crate route to the workshop when energy is available",
+      "group": "guide",
+      "file": "tests/guide.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 43,
       "title": "native progress takes priority over stale web storage",
       "group": "progress-store",
       "file": "tests/progress-store.test.js",
@@ -281,7 +409,7 @@
       "skipped": false
     },
     {
-      "number": 30,
+      "number": 44,
       "title": "first native launch migrates old progress without deleting it",
       "group": "progress-store",
       "file": "tests/progress-store.test.js",
@@ -289,7 +417,7 @@
       "skipped": false
     },
     {
-      "number": 31,
+      "number": 45,
       "title": "native read failure stops startup instead of replacing the save",
       "group": "progress-store",
       "file": "tests/progress-store.test.js",
@@ -297,7 +425,7 @@
       "skipped": false
     },
     {
-      "number": 32,
+      "number": 46,
       "title": "rapid actions are written in order and flush awaits the latest action",
       "group": "progress-store",
       "file": "tests/progress-store.test.js",
@@ -305,7 +433,7 @@
       "skipped": false
     },
     {
-      "number": 33,
+      "number": 47,
       "title": "a failed native write is reported and later saves still work",
       "group": "progress-store",
       "file": "tests/progress-store.test.js",
@@ -313,7 +441,7 @@
       "skipped": false
     },
     {
-      "number": 34,
+      "number": 48,
       "title": "native saves work when browser storage is blocked",
       "group": "progress-store",
       "file": "tests/progress-store.test.js",
@@ -321,7 +449,95 @@
       "skipped": false
     },
     {
-      "number": 35,
+      "number": 49,
+      "title": "a damaged save recovers only from the last valid backup, even after the repair write",
+      "group": "progress-store",
+      "file": "tests/progress-store.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 50,
+      "title": "never overwrite invalid records, including a damaged record without a backup",
+      "group": "progress-store",
+      "file": "tests/progress-store.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 51,
+      "title": "newer app versions and future clock readings cannot trigger automatic rollback",
+      "group": "progress-store",
+      "file": "tests/progress-store.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 52,
+      "title": "stale tabs cannot replace progress from another tab, including an explicit clear",
+      "group": "progress-store",
+      "file": "tests/progress-store.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 53,
+      "title": "browser read failure makes the session temporary, even when writes still work",
+      "group": "progress-store",
+      "file": "tests/progress-store.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 54,
+      "title": "ko renders all menu panels, map stops, visitors and board controls",
+      "group": "screens",
+      "file": "tests/screens.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 55,
+      "title": "ko shows every merge stage and respects era and shop locks for all 84 items",
+      "group": "screens",
+      "file": "tests/screens.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 56,
+      "title": "en renders all menu panels, map stops, visitors and board controls",
+      "group": "screens",
+      "file": "tests/screens.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 57,
+      "title": "en shows every merge stage and respects era and shop locks for all 84 items",
+      "group": "screens",
+      "file": "tests/screens.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 58,
+      "title": "exchange controls block unavailable rewards, full boards and energy overflow",
+      "group": "screens",
+      "file": "tests/screens.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 59,
+      "title": "English event countdown is consistent on both sides of the UTC weekly reset",
+      "group": "screens",
+      "file": "tests/screens.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 60,
       "title": "cached sprites respond immediately while a pending network request refreshes in the background",
       "group": "sw",
       "file": "tests/sw.test.js",
@@ -329,7 +545,7 @@
       "skipped": false
     },
     {
-      "number": 36,
+      "number": 61,
       "title": "an image cache miss returns the network response and saves it for subsequent loads",
       "group": "sw",
       "file": "tests/sw.test.js",
@@ -337,7 +553,7 @@
       "skipped": false
     },
     {
-      "number": 37,
+      "number": 62,
       "title": "unavailable cache storage does not prevent an image from loading over the network",
       "group": "sw",
       "file": "tests/sw.test.js",
@@ -345,7 +561,7 @@
       "skipped": false
     },
     {
-      "number": 38,
+      "number": 63,
       "title": "a failed image refresh keeps the cached sprite available while offline",
       "group": "sw",
       "file": "tests/sw.test.js",
@@ -353,7 +569,39 @@
       "skipped": false
     },
     {
-      "number": 39,
+      "number": 64,
+      "title": "failed upgrades keep the working worker active; optional font failures do not block installation",
+      "group": "sw",
+      "file": "tests/sw.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 65,
+      "title": "offline reload supports navigation parameters, gameplay, guide and passport assets",
+      "group": "sw",
+      "file": "tests/sw.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 66,
+      "title": "game images and font files are not re-downloaded on each launch",
+      "group": "sw",
+      "file": "tests/sw.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 67,
+      "title": "transient outages fall back to the installed version without hiding access errors",
+      "group": "sw",
+      "file": "tests/sw.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 68,
       "title": "v4 exposes 84 items and unlocks eras and modern workshops at exact level thresholds",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -361,7 +609,7 @@
       "skipped": false
     },
     {
-      "number": 40,
+      "number": 69,
       "title": "modern generators and exact-item purchases reject locked chains without spending resources",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -369,7 +617,7 @@
       "skipped": false
     },
     {
-      "number": 41,
+      "number": 70,
       "title": "replacement orders use only available eras and reach all 14 chains at level ten",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -377,7 +625,7 @@
       "skipped": false
     },
     {
-      "number": 42,
+      "number": 71,
       "title": "v3 saves keep all existing progress while travel and the current weekly pass start fresh",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -385,7 +633,7 @@
       "skipped": false
     },
     {
-      "number": 43,
+      "number": 72,
       "title": "building construction respects levels and coins, charges once and awards its one-time reward",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -393,7 +641,7 @@
       "skipped": false
     },
     {
-      "number": 44,
+      "number": 73,
       "title": "daily rewards persist through reload, use UTC midnight and do not reset on clock rollback",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -401,7 +649,7 @@
       "skipped": false
     },
     {
-      "number": 45,
+      "number": 74,
       "title": "memory cards persist while a mismatch blocks more flips until the pair is hidden",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -409,7 +657,7 @@
       "skipped": false
     },
     {
-      "number": 46,
+      "number": 75,
       "title": "completing memory pays only once per UTC day even after replay and reload",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -417,7 +665,7 @@
       "skipped": false
     },
     {
-      "number": 47,
+      "number": 76,
       "title": "yut rolls keep position through reload, cap the finish at 12 and award once daily",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -425,7 +673,7 @@
       "skipped": false
     },
     {
-      "number": 48,
+      "number": 77,
       "title": "album completion requires all six discoveries and rewards each chain only once",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -433,7 +681,7 @@
       "skipped": false
     },
     {
-      "number": 49,
+      "number": 78,
       "title": "pass order count changes on fulfillment only and resets at Monday UTC",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -441,7 +689,7 @@
       "skipped": false
     },
     {
-      "number": 50,
+      "number": 79,
       "title": "free and premium pass tracks enforce targets, spend 20 gems and award separate claims once",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -449,7 +697,7 @@
       "skipped": false
     },
     {
-      "number": 51,
+      "number": 80,
       "title": "offers reject energy overflow before charging and enforce once-only or UTC daily limits",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -457,7 +705,7 @@
       "skipped": false
     },
     {
-      "number": 52,
+      "number": 81,
       "title": "item purchases give one exact unlocked item, charge its level price and record discovery",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -465,7 +713,7 @@
       "skipped": false
     },
     {
-      "number": 53,
+      "number": 82,
       "title": "invalid purchase quantities, tiers, levels, empty wallets and full boards never charge",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -473,7 +721,7 @@
       "skipped": false
     },
     {
-      "number": 54,
+      "number": 83,
       "title": "invalid persisted travel state cannot inject duplicate claims, invalid decks or forged schemas",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -481,7 +729,7 @@
       "skipped": false
     },
     {
-      "number": 55,
+      "number": 84,
       "title": "travel hydration clones nested arrays and strips fields outside the persisted schema",
       "group": "travel",
       "file": "tests/travel.test.js",
@@ -489,8 +737,40 @@
       "skipped": false
     },
     {
-      "number": 56,
+      "number": 85,
       "title": "crossing an era boundary with an order reward unlocks the next era immediately",
+      "group": "travel",
+      "file": "tests/travel.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 86,
+      "title": "daily challenges count successful actions only and pay each reward once even across reloads",
+      "group": "travel",
+      "file": "tests/travel.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 87,
+      "title": "daily progress rolls over at UTC midnight, preserves other travel records and never rewinds",
+      "group": "travel",
+      "file": "tests/travel.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 88,
+      "title": "saves predating daily missions remain valid and forged objective claims are rejected",
+      "group": "travel",
+      "file": "tests/travel.test.js",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "number": 89,
+      "title": "late eras use final items, limit expensive requests and leave quick options while one is pending",
       "group": "travel",
       "file": "tests/travel.test.js",
       "passed": true,
@@ -498,5 +778,216 @@
     }
   ],
   "rawTapFile": "tests.tap",
-  "stderr": ""
+  "stderr": "",
+  "simulation": {
+    "command": "node scripts/playthrough.mjs",
+    "scope": "Seeded game rules with simulated inputs and clock. Each action is saved and restored.",
+    "playthroughs": [
+      {
+        "id": 20261216,
+        "actions": 757,
+        "hintCount": 728,
+        "full": 0,
+        "eventCounts": {
+          "store": 1,
+          "retrieve": 1,
+          "sell": 1,
+          "fulfill": 64,
+          "claimPass": 4,
+          "claimMission": 4,
+          "claimQuest": 3,
+          "build": 11,
+          "merge": 297,
+          "generate": 359,
+          "claimDaily": 1,
+          "refill": 8,
+          "claimAlbum": 3
+        },
+        "lv12": {
+          "actions": 373,
+          "orders": 42,
+          "coins": 486,
+          "built": 9
+        },
+        "buildingsDone": {
+          "level": 20,
+          "actions": 756,
+          "orders": 64,
+          "coins": 76,
+          "discovered": 67
+        },
+        "eras": [
+          "joseon",
+          "port",
+          "retro",
+          "today"
+        ],
+        "orders": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "delivered": 14,
+        "discovered": 67,
+        "albums": 3,
+        "mins": 25.233333333333334
+      },
+      {
+        "id": 19,
+        "actions": 769,
+        "hintCount": 740,
+        "full": 0,
+        "eventCounts": {
+          "store": 1,
+          "retrieve": 1,
+          "sell": 1,
+          "fulfill": 64,
+          "claimPass": 4,
+          "claimMission": 4,
+          "claimQuest": 3,
+          "build": 11,
+          "merge": 304,
+          "generate": 365,
+          "claimDaily": 1,
+          "refill": 7,
+          "claimAlbum": 3
+        },
+        "lv12": {
+          "actions": 373,
+          "orders": 42,
+          "coins": 486,
+          "built": 9
+        },
+        "buildingsDone": {
+          "level": 20,
+          "actions": 768,
+          "orders": 64,
+          "coins": 126,
+          "discovered": 67
+        },
+        "eras": [
+          "joseon",
+          "port",
+          "retro",
+          "today"
+        ],
+        "orders": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "delivered": 14,
+        "discovered": 67,
+        "albums": 3,
+        "mins": 51.266666666666666
+      },
+      {
+        "id": 19880818,
+        "actions": 684,
+        "hintCount": 656,
+        "full": 0,
+        "eventCounts": {
+          "store": 1,
+          "retrieve": 1,
+          "sell": 1,
+          "fulfill": 59,
+          "claimPass": 4,
+          "claimMission": 4,
+          "claimQuest": 3,
+          "build": 11,
+          "merge": 269,
+          "generate": 325,
+          "claimDaily": 1,
+          "gemRefill": 1,
+          "claimAlbum": 2,
+          "refill": 2
+        },
+        "lv12": {
+          "actions": 380,
+          "orders": 42,
+          "coins": 166,
+          "built": 10
+        },
+        "buildingsDone": {
+          "level": 18,
+          "actions": 683,
+          "orders": 59,
+          "coins": 81,
+          "discovered": 63
+        },
+        "eras": [
+          "joseon",
+          "port",
+          "retro",
+          "today"
+        ],
+        "orders": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "delivered": 14,
+        "discovered": 64,
+        "albums": 2,
+        "mins": 114
+      },
+      {
+        "id": 1234,
+        "actions": 1396,
+        "hintCount": 678,
+        "full": 0,
+        "eventCounts": {
+          "store": 1,
+          "retrieve": 1,
+          "sell": 1,
+          "fulfill": 63,
+          "claimPass": 4,
+          "claimMission": 4,
+          "claimQuest": 3,
+          "build": 11,
+          "merge": 608,
+          "generate": 679,
+          "claimDaily": 1,
+          "refill": 6,
+          "claimAlbum": 14
+        },
+        "lv12": {
+          "actions": 370,
+          "orders": 42,
+          "coins": 536,
+          "built": 9
+        },
+        "buildingsDone": {
+          "level": 19,
+          "actions": 706,
+          "orders": 63,
+          "coins": 11,
+          "discovered": 65
+        },
+        "eras": [
+          "joseon",
+          "port",
+          "retro",
+          "today"
+        ],
+        "orders": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "delivered": 14,
+        "discovered": 84,
+        "albums": 14,
+        "mins": 396.3333333333333
+      }
+    ]
+  }
 }

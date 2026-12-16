@@ -10,6 +10,13 @@ export const BOARD_SIZE = ROWS * COLS;
 export const ENERGY_INTERVAL_MS = 60_000;
 export const INVENTORY_CAPACITY = 8;
 
+const DAILY_TASKS = [
+  { id: 'generate', goal: 5, coins: 15, gems: 0, xp: 0 },
+  { id: 'merge', goal: 5, coins: 25, gems: 0, xp: 0 },
+  { id: 'fulfill', goal: 2, coins: 0, gems: 0, xp: 10 },
+];
+const DAILY_BONUS = { id: 'bonus', goal: DAILY_TASKS.length, coins: 0, gems: 2, xp: 0 };
+
 export const QUESTS = [
   { id: 'merge', title: '합성의 달인', description: '아이템 10번 합성하기', target: 10, reward: { coins: 100 } },
   { id: 'orders', title: '단골손님', description: '손님 주문 5개 완료하기', target: 5, reward: { coins: 150 } },
@@ -69,12 +76,28 @@ function emptyPass(week) {
   return { week, orders: 0, premium: false, freeClaims: [], premiumClaims: [] };
 }
 
+function emptyMissions() {
+  return { generate: 0, merge: 0, fulfill: 0, claims: [] };
+}
+
+function completedMissions(missions) {
+  return DAILY_TASKS.filter(task => missions[task.id] === task.goal).length;
+}
+
+function recordMission(travel, id) {
+  const missions = travel.missions ?? emptyMissions();
+  const task = DAILY_TASKS.find(entry => entry.id === id);
+  if (missions[id] >= task.goal) return travel;
+  return { ...travel, missions: { ...missions, [id]: missions[id] + 1 } };
+}
+
 function createTravel(now) {
   const day = utcDay(now);
   return {
     day,
     built: ['gate'],
     dailyClaimed: false,
+    missions: emptyMissions(),
     albumClaims: [],
     offers: Object.fromEntries(OFFERS.map((offer) => [offer.id, null])),
     memory: emptyMemory(),
@@ -90,6 +113,15 @@ function validUniqueList(value, predicate, maximum) {
 
 function validTravel(travel, state) {
   if (!travel || !validDateStamp(travel.day) || typeof travel.dailyClaimed !== 'boolean') return false;
+  // v4 saves made before the daily challenges shipped have no missions field.
+  const { missions } = travel;
+  if (missions !== undefined) {
+    if (!missions || !DAILY_TASKS.every(task => validInteger(missions[task.id], 0, task.goal))) return false;
+    if (missions.generate > state.generatorCount || missions.merge > state.mergeCount || missions.fulfill > state.completedOrders) return false;
+    if (!validUniqueList(missions.claims, id => id === DAILY_BONUS.id
+      ? completedMissions(missions) === DAILY_BONUS.goal
+      : DAILY_TASKS.some(task => task.id === id && missions[id] === task.goal), DAILY_TASKS.length + 1)) return false;
+  }
   if (!validUniqueList(travel.built, (id) => BUILDINGS.some((building) => building.id === id), BUILDINGS.length) || !travel.built.includes('gate')) return false;
   if (!validUniqueList(travel.albumClaims, (chain) => CHAIN_BY_ID.has(chain) &&
     CHAIN_BY_ID.get(chain).items.every((_, level) => state.discovered.includes(`${chain}:${level}`)), ITEM_CHAINS.length)) return false;
@@ -124,10 +156,12 @@ function validTravel(travel, state) {
 }
 
 function cloneTravel(travel) {
+  const { generate, merge, fulfill, claims } = travel.missions ?? emptyMissions();
   return {
     day: travel.day,
     built: [...travel.built],
     dailyClaimed: travel.dailyClaimed,
+    missions: { generate, merge, fulfill, claims: [...claims] },
     albumClaims: [...travel.albumClaims],
     offers: Object.fromEntries(OFFERS.map((offer) => [offer.id, travel.offers[offer.id]])),
     memory: { cards: [...travel.memory.cards], flipped: [...travel.memory.flipped], matched: [...travel.memory.matched], moves: travel.memory.moves, completed: travel.memory.completed, rewarded: travel.memory.rewarded },
@@ -136,12 +170,22 @@ function cloneTravel(travel) {
   };
 }
 
+// A receipt belongs to a single play state. Timer ticks may carry it forward,
+// but a successful action or a reload produces a state with no old receipt.
+const sales = new WeakMap();
+
+function clockUpdate(state, changes) {
+  const next = { ...state, ...changes };
+  if (sales.has(state)) sales.set(next, sales.get(state));
+  return next;
+}
+
 export function refreshTravel(state, now = Date.now()) {
   if (!state?.travel) return state;
   const day = utcDay(Math.max(safeNow(now), state.createdAt));
   if (day <= state.travel.day) return state;
   const week = utcWeek(day);
-  return { ...state, travel: { ...state.travel, day, dailyClaimed: false, memory: emptyMemory(), yut: emptyYut(), pass: week === state.travel.pass.week ? state.travel.pass : emptyPass(week) } };
+  return clockUpdate(state, { travel: { ...state.travel, day, dailyClaimed: false, missions: emptyMissions(), memory: emptyMemory(), yut: emptyYut(), pass: week === state.travel.pass.week ? state.travel.pass : emptyPass(week) } });
 }
 
 export function getTravelState(state, now = Date.now()) {
@@ -151,6 +195,15 @@ export function getTravelState(state, now = Date.now()) {
 export function getDailyStatus(state, now = Date.now()) {
   const travel = getTravelState(state, now);
   return { day: travel.day, claimed: travel.dailyClaimed, ready: !travel.dailyClaimed };
+}
+
+export function getDailyMissions(state, now = Date.now()) {
+  const missions = getTravelState(state, now).missions ?? emptyMissions();
+  return [...DAILY_TASKS, DAILY_BONUS].map(task => {
+    const have = task === DAILY_BONUS ? completedMissions(missions) : missions[task.id];
+    const claimed = missions.claims.includes(task.id);
+    return { ...task, have, claimed, ready: !claimed && have === task.goal };
+  });
 }
 
 export function getPassProgress(state, tier, premium = false, now = Date.now()) {
@@ -386,25 +439,37 @@ export function canFulfillOrder(state, order) {
 export function refreshEnergy(state, now = Date.now()) {
   const timestamp = Math.max(safeNow(now), state.createdAt);
   if (state.lastEnergyAt > timestamp || state.energy >= state.maxEnergy) {
-    return state.lastEnergyAt === timestamp ? state : { ...state, lastEnergyAt: timestamp };
+    return state.lastEnergyAt === timestamp ? state : clockUpdate(state, { lastEnergyAt: timestamp });
   }
   const ticks = Math.floor((timestamp - state.lastEnergyAt) / ENERGY_INTERVAL_MS);
   if (ticks < 1) return state;
   const energy = Math.min(state.maxEnergy, state.energy + ticks);
-  return {
-    ...state,
+  return clockUpdate(state, {
     energy,
     lastEnergyAt: energy === state.maxEnergy ? timestamp : state.lastEnergyAt + ticks * ENERGY_INTERVAL_MS,
-  };
+  });
+}
+
+function readSave(raw, timestamp) {
+  const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+  return validState(parsed, parsed?.version) && parsed.lastEnergyAt <= timestamp ? parsed : null;
+}
+
+export function canHydrateState(raw, now = Date.now()) {
+  try {
+    return Boolean(readSave(raw, safeNow(now)));
+  } catch {
+    return false;
+  }
 }
 
 export function hydrateState(raw, now = Date.now()) {
   const timestamp = safeNow(now);
   try {
-    const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
-    const version = parsed?.version;
+    const parsed = readSave(raw, timestamp);
+    if (!parsed) return createInitialState(timestamp);
+    const version = parsed.version;
     const legacy = version < 3;
-    if (!validState(parsed, version) || parsed.lastEnergyAt > timestamp) return createInitialState(timestamp);
     const convertItem = (item) => item === null ? null : cloneItem({ ...item, chain: legacy ? LEGACY_CHAIN_MAP.get(item.chain) : item.chain });
     let board = parsed.board.map(convertItem);
     const discovered = parsed.discovered.map((key) => {
@@ -464,15 +529,26 @@ export function hydrateState(raw, now = Date.now()) {
   }
 }
 
-function replacementOrder(state) {
+function replacementOrder(state, deliveredId) {
   const turn = state.completedOrders + 3;
   const avatar = turn % CHARACTERS.length;
   const character = CHARACTERS[avatar];
   const unlockedChains = getUnlockedChains(state);
   const chain = unlockedChains[turn % unlockedChains.length].id;
-  const level = 1 + Math.floor(state.completedOrders / TRADITIONAL_CHAINS.length) % 3;
-  const requirements = [{ chain, level, quantity: turn % 4 === 0 ? 2 : 1 }];
-  if (turn % 3 === 2 && character.favorite !== chain) {
+  // A single showcase order makes the two final stages useful. Keep the
+  // remaining slots quick so a high-tier order never blocks daily play.
+  const pending = state.orders.some(order => order.id !== deliveredId &&
+    order.requirements.some(item => item.level >= 4));
+  const playerLevel = getLevel(state);
+  // An eleven-order cycle rotates these requests across all 15 friends
+  // and all 14 chains once the player reaches modern Korea.
+  const showcase = !pending && playerLevel >= 7 && [5, 10].includes(turn % 11);
+  let level = 1 + Math.floor(state.completedOrders / TRADITIONAL_CHAINS.length) % 3;
+  if (showcase) level = playerLevel >= 10 && turn % 11 === 10 ? 5 : 4;
+  if (pending) level = 1 + turn % 2;
+  const simple = pending || showcase;
+  const requirements = [{ chain, level, quantity: !simple && turn % 4 === 0 ? 2 : 1 }];
+  if (!simple && turn % 3 === 2 && character.favorite !== chain) {
     requirements.push({ chain: character.favorite, level: Math.max(1, level - 1), quantity: 1 });
   }
   const effort = requirements.reduce((total, item) => total + 2 ** item.level * item.quantity, 0);
@@ -509,6 +585,25 @@ export function applyAction(originalState, action, now = Date.now()) {
       state: { ...state, coins: addBounded(state.coins, 50), gems: addBounded(state.gems, 2), energy: state.energy + energy, lastEnergyAt: state.energy + energy === state.maxEnergy ? Math.max(timestamp, state.createdAt) : state.lastEnergyAt, travel: { ...state.travel, dailyClaimed: true } },
       ok: true, message: '오늘의 출석 선물! 엽전 50개와 보석 2개를 받았어요.',
       event: { type: 'claimDaily', coins: 50, gems: 2, energy },
+    };
+  }
+
+  if (action.type === 'claimMission') {
+    const mission = getDailyMissions(state, timestamp).find(entry => entry.id === action.id);
+    if (!mission) return failure('미션을 찾을 수 없어요.');
+    if (mission.claimed) return failure('이미 받은 보상이에요.');
+    if (!mission.ready) return failure('미션을 완료하면 보상을 받을 수 있어요.');
+    const { id } = mission;
+    const missions = state.travel.missions;
+    const coins = Math.min(MAX_COUNTER - state.coins, mission.coins);
+    const gems = Math.min(MAX_COUNTER - state.gems, mission.gems);
+    const xp = Math.min(MAX_COUNTER - state.xp, mission.xp);
+    const updated = { ...missions, claims: [...missions.claims, id] };
+    return {
+      state: { ...state, coins: state.coins + coins, gems: state.gems + gems, xp: state.xp + xp,
+        travel: { ...state.travel, missions: updated } },
+      ok: true, message: '오늘의 미션 보상을 받았어요!', messageEn: 'Daily mission reward claimed!',
+      event: { type: 'claimMission', id, coins, gems, xp },
     };
   }
 
@@ -640,7 +735,7 @@ export function applyAction(originalState, action, now = Date.now()) {
       board[to] = item;
       const { discovered, newDiscovery } = discover(state, item);
       return {
-        state: { ...state, board, discovered, mergeCount: addBounded(state.mergeCount, 1) },
+        state: { ...state, board, discovered, mergeCount: addBounded(state.mergeCount, 1), travel: recordMission(state.travel, 'merge') },
         ok: true,
         message: `${getItemDefinition(item).name} 완성!`,
         event: { type: 'merge', index: to, item, newDiscovery },
@@ -666,7 +761,7 @@ export function applyAction(originalState, action, now = Date.now()) {
     const board = [...state.board];
     board[index] = item;
     const { discovered, newDiscovery } = discover(state, item);
-    return { state: { ...state, board, discovered, energy: state.energy - 1, generatorCount: addBounded(state.generatorCount, 1) }, ok: true, message: `${getItemDefinition(item).name} 준비 완료!`, event: { type: 'generate', index, item, newDiscovery, ...(fromGenerator ? { sourceIndex: action.index } : {}) } };
+    return { state: { ...state, board, discovered, energy: state.energy - 1, generatorCount: addBounded(state.generatorCount, 1), travel: recordMission(state.travel, 'generate') }, ok: true, message: `${getItemDefinition(item).name} 준비 완료!`, event: { type: 'generate', index, item, newDiscovery, ...(fromGenerator ? { sourceIndex: action.index } : {}) } };
   }
 
   if (action.type === 'fulfill') {
@@ -684,7 +779,7 @@ export function applyAction(originalState, action, now = Date.now()) {
       return null;
     });
     const nextXp = addBounded(state.xp, order.xp);
-    const nextOrder = replacementOrder({ ...state, xp: nextXp });
+    const nextOrder = replacementOrder({ ...state, xp: nextXp }, order.id);
     return {
       state: {
         ...state,
@@ -693,7 +788,7 @@ export function applyAction(originalState, action, now = Date.now()) {
         xp: nextXp,
         completedOrders: addBounded(state.completedOrders, 1),
         orders: state.orders.map((entry) => entry.id === order.id ? nextOrder : entry),
-        travel: { ...state.travel, pass: { ...state.travel.pass, orders: addBounded(state.travel.pass.orders, 1) } },
+        travel: { ...recordMission(state.travel, 'fulfill'), pass: { ...state.travel.pass, orders: addBounded(state.travel.pass.orders, 1) } },
       },
       ok: true,
       message: `${order.name}님의 주문 완료! +${order.coins} 코인`,
@@ -706,10 +801,29 @@ export function applyAction(originalState, action, now = Date.now()) {
     const item = state.board[action.index];
     if (!item) return failure('이 칸에는 아이템이 없어요.');
     if (item.generator) return failure('생산기는 판매할 수 없어요.');
-    const coins = 2 ** item.level;
+    const coins = Math.min(MAX_COUNTER - state.coins, 2 ** item.level);
     const board = [...state.board];
     board[action.index] = null;
-    return { state: { ...state, board, coins: addBounded(state.coins, coins) }, ok: true, message: `${getItemDefinition(item).name} 판매! +${coins} 코인`, event: { type: 'sell', index: action.index, item, coins } };
+    const next = { ...state, board, coins: state.coins + coins };
+    const undo = Object.freeze({ index: action.index, coins });
+    sales.set(next, { undo, item: cloneItem(item), balance: next.coins });
+    return { state: next, ok: true, message: `${getItemDefinition(item).name} 판매! +${coins} 코인`, event: { type: 'sell', index: action.index, item, coins, undo } };
+  }
+
+  if (action.type === 'undoSell') {
+    const sale = sales.get(state);
+    if (!sale || sale.undo !== action.undo || state.board[sale.undo.index] !== null || state.coins !== sale.balance) {
+      return { ...failure('지금은 판매를 취소할 수 없어요.'), messageEn: 'This sale can no longer be undone.' };
+    }
+    const { index, coins } = sale.undo;
+    const board = [...state.board];
+    const item = cloneItem(sale.item);
+    board[index] = item;
+    return {
+      state: { ...state, board, coins: state.coins - coins }, ok: true,
+      message: '판매를 취소했어요.', messageEn: 'Sale undone.',
+      event: { type: 'undoSell', index, item, coins: -coins },
+    };
   }
 
   if (action.type === 'store') {

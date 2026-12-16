@@ -206,6 +206,45 @@ test('refill and selling charge or award only for valid actions', () => {
   assert.equal(sold.state.coins, 124);
 });
 
+test('undo restores the exact sale after a timer tick, preserving earned energy and actual capped coins', () => {
+  for (const coins of [120, 999_999_999, 1_000_000_000]) {
+    const state = { ...createInitialState(NOW), coins, energy: 70 };
+    const sale = applyAction(state, { type: 'sell', index: 10 }, NOW);
+    assert.equal(sale.event.coins, sale.state.coins - coins);
+    const later = NOW + ENERGY_INTERVAL_MS;
+    const refreshed = refreshEnergy(sale.state, later);
+    const failed = applyAction(refreshed, { type: 'sell', index: 10 }, later);
+    assert.equal(failed.ok, false);
+    const undoAction = { type: 'undoSell', undo: sale.event.undo };
+    const restored = applyAction(failed.state, undoAction, later);
+    assert.equal(restored.ok, true);
+    assert.deepEqual(restored.state, refreshEnergy(state, later));
+    assert.equal(restored.event.coins, -sale.event.coins);
+    assert.equal(applyAction(restored.state, undoAction, later).ok, false);
+  }
+});
+
+test('forged sale receipts, other games, reloads and subsequent successful actions cannot restore a sold item', () => {
+  const state = createInitialState(NOW);
+  const sell = { type: 'sell', index: 10 };
+  const sale = applyAction(state, sell, NOW);
+  const undo = { type: 'undoSell', undo: sale.event.undo };
+  for (const fake of [undefined, null, {}, { ...sale.event.undo }, { ...sale.event.undo, coins: 0 }]) {
+    assert.equal(applyAction(sale.state, { ...undo, undo: fake }, NOW).ok, false);
+  }
+  for (const other of [
+    applyAction(state, sell, NOW).state,
+    hydrateState(JSON.stringify(sale.state), NOW),
+    applyAction(sale.state, { type: 'memoryStart' }, NOW).state,
+    applyAction(sale.state, { type: 'move', from: 2, to: 10 }, NOW).state,
+    applyAction(sale.state, { type: 'sell', index: 2 }, NOW).state,
+  ]) {
+    const attempted = applyAction(other, undo, NOW);
+    assert.equal(attempted.ok, false);
+    assert.deepEqual(attempted.state, other);
+  }
+});
+
 test('hydration clones valid saves, removes unknown fields and restores offline energy', () => {
   const state = { ...createInitialState(NOW), energy: 10, secret: 'discard me' };
   const restored = hydrateState(JSON.stringify(state), NOW + 120_000);

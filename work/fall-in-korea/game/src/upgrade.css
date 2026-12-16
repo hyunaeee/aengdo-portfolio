@@ -1,0 +1,119 @@
+/* Compact board tools, travel rewards and small-screen layouts. */
+body { min-width:0 }
+.map-node[data-building="river"] { width:125px;height:126px }
+.map-node[data-building="river"] > .building-sprite { width:125px;height:119px }
+.map-node[data-building="river"] .building-foundation { left:12px }
+.quick-tool, .panel-back {
+  display:grid; place-items:center; width:46px; height:46px; padding:0;
+  border-radius:50%; border:2px solid #fff5d1; color:#fff9da;
+  background:radial-gradient(ellipse at 35% 10%,#a8e4cc,#4da588 53%,#277564);
+  box-shadow:0 3px 0 #295b4e,0 4px 7px #214e4859,inset 0 2px 1px #ffffff78;
+}
+.quick-tool .icon { width:26px;height:26px;filter:drop-shadow(0 2px 1px #1b605b77) }
+.hint-button { background:radial-gradient(ellipse at 35% 15%,#fff6a9,#fab646 57%,#c87324);box-shadow:0 3px 0 #99532b,0 3px 8px #72432966 }
+.hint-button .icon { color:#885524;fill:#fff4a5;stroke-width:2 }
+.home-nav .icon-passport { width:41px;height:41px;fill:#176358;color:#fff1ad;stroke-width:1.4;transform:rotate(-10deg);filter:drop-shadow(0 2px 1px #6e4517) }
+.home-nav .nav-orb { display:grid;place-items:center }
+.orb-count { display:grid;place-items:center;line-height:1;min-width:23px;height:23px;z-index:5;top:-5px;right:-4px;font-size:14px;background:#de6343 }
+.available-reward { color:white;background:linear-gradient(#ff8b62,#da4638);border:2px solid #fff5cb;box-shadow:0 2px 3px #70492966;text-shadow:0 1px 0 #983527 }
+.resource .available-reward { top:-9px;right:-6px }
+.board-screen .order-track { padding-top:26px;gap:8px }
+.board-screen .order-card { flex:1 0 137px;min-width:0;height:83px }
+.board-screen .orders-area { top:200px;height:115px }
+.board-screen .order-submit { height:27px;bottom:1px;font-size:14px }
+.board-screen .order-required { top:14px;height:36px }
+.board-screen .customer-portrait { top:-26px;left:50%;transform:translateX(-50%);width:43px;height:43px;padding:0 }
+.board-screen .required-item { width:41px;height:38px }
+.board-screen .order-reward>b { font-size:13px }
+.board-screen .requirement-count { font-size:10px;min-width:20px;height:16px;padding:1px 2px;bottom:0;right:-3px }
+.board-screen .complete .requirement-count { border-radius:50%;width:17px;height:17px;min-width:0;background:#519624 }
+.requirement-count .icon { width:12px;height:12px;display:block }
+.board-screen .order-card.ready { border-color:#fff3a7;box-shadow:0 2px 0 #ab813a,0 0 8px #fff59f }
+.board-cell.paired { box-shadow:inset 0 0 0 3px #fff9be; background:#96d9ac }
+.is-guided { position:relative;outline:4px solid #fff588;outline-offset:-3px;z-index:4 }
+.board-cell.is-guided, .inventory-cell.is-guided, .crate-card.is-guided { background:#ffe695;box-shadow:inset 0 0 0 5px #ed9c30 }
+@media (prefers-reduced-motion:no-preference) {
+  .is-guided { animation:tip 1.1s ease-in-out infinite alternate }
+  @keyframes tip {to { filter:brightness(1.19);outline-color:#ffa53f }}
+}
+.selection-panel .detail-icon,.selection-panel .small-action { width:43px;height:44px }
+.selection-panel .detail-icon .icon { width:29px;height:29px;color:#33746e }
+.selected-item-copy>strong {font-size:14px;line-height:1.1;color:#345749}
+.selection-level {color:#41684d!important}
+.reverse-sale,.guide-jump {
+ display:flex;align-items:center;justify-content:center;gap:6px;
+ min-height:42px;padding:7px 14px;border:1px solid #9cbc92;border-radius:13px;
+ background:linear-gradient(#f4ffcb,#cee7ad);box-shadow:0 2px 0 #82a378;color:#355b45;font-size:16px;
+}
+.reverse-sale>.ui-sprite { width:26px;height:27px }
+.guide-jump {margin:12px auto 16px;width:100%}
+.travel-modal .modal-header { padding:15px 48px;min-height:62px;display:grid;align-items:center }
+.modal-header .modal-close,.panel-back { width:35px;height:35px;position:absolute;top:50%;transform:translateY(-50%);line-height:0 }
+.panel-back { left:8px }
+.panel-back .icon { display:block;width:20px;height:20px }
+.modal-body { color:#38654c;scroll-padding-block:15px }
+.modal-body .modal-footnote,.modal-body .era-caption,.modal-body .help-steps p,.modal-body .quest-copy p,.modal-body .era-card p,
+.modal-body .reason,.album-banner p,.modal-body .pass-banner p,.modal-body .locked-notice { font-size:13px;color:#596744;line-height:1.45 }
+.reason { text-align:center;margin-top:12px }
+.modal-body .quest-copy h3,.modal-body .character-card strong,.modal-body .album-card strong,
+.modal-body .offer-card strong,.modal-body .pass-head,.modal-body .setting-choice { color:#465e43;font-size:14px }
+.character-detail p { color:#50684c;font-size:13px }
+.quest-card .quest-claim, .mission-row .quest-claim { min-width:62px;min-height:44px;border-radius:11px;color:#49624d;font-size:14px;flex-shrink:0 }
+.quest-claim .icon { display:block;margin:auto;width:22px;height:22px }
+.mission-clock { display:flex;justify-content:space-between;align-items:center;margin:0 2px 13px;font-size:18px }
+.mission-clock strong,.mission-row strong {font-weight:400}
+.mission-clock span { font-size:14px;color:#775c35;background:#f6e1b3;border-radius:12px;padding:3px 10px }
+.mission-list { display:grid;gap:9px }
+.mission-row { display:grid;grid-template-columns:47px minmax(0,1fr) auto;align-items:center;gap:9px;border:1px solid #c5d3ab;padding:9px;
+ border-radius:14px;background:linear-gradient(100deg,#fffef0,#e8f0d4);box-shadow:0 2px 0 #c9cdac }
+.task-picture { display:block;width:46px;height:47px }
+.task-bonus {background:linear-gradient(108deg,#fffad8,#ffde9e);border-color:#eac075}
+.mission-row .reward-token .ui-sprite { width:23px;height:25px }
+.mission-row .reward-token>b {font-size:15px}
+.modal-body .progress-track { margin-top:5px;height:17px;position:relative;overflow:hidden;border-radius:10px;border:1px solid #608264;background:#66886e }
+.modal-body .progress-track span {background:linear-gradient(#9cd767,#75ad48)}
+.modal-body .progress-track b {position:absolute;inset:0;text-align:center;font-size:13px;line-height:16px;color:white;text-shadow:0 1px 2px #204825}
+.home-xp { height:16px;bottom:6px }
+.home-xp>b {font-size:11px;line-height:14px}
+.modal-body .inventory-cell { min-width:0;min-height:85px;padding-bottom:29px }
+.modal-body .inventory-cell small {font-size:11px;line-height:1.15;color:#455e42;bottom:4px}
+.crate-info { width:29px;height:29px;box-shadow:0 1px 2px #42645370 }
+.crate-card .crate-info>svg { width:22px;height:22px }
+.album-card .album-claim { min-height:33px;font-size:14px;color:#466545 }
+.save-conflict { max-width:min(86vw,360px);border:3px solid #699276;border-radius:20px;background:#fef6df;color:#355c49;text-align:center;line-height:1.6;padding:23px }
+.save-conflict::backdrop { background:#103b31a6 }
+#retry-load { color:#275243 }
+@media(max-width:325px) {
+ .modal-backdrop { padding-left:7px;padding-right:7px }
+ .travel-modal .modal-body { padding:10px }
+ .travel-modal .modal-header { padding:11px 42px;min-height:54px }
+ .travel-modal .modal-header h2 { font-size:17px;overflow-wrap:anywhere }
+ .modal-header .modal-close,.panel-back { width:30px;height:30px }
+ .detail-source { margin:14px -10px -10px }
+ .mission-row { grid-template-columns:29px minmax(0,1fr) auto;gap:6px;padding:7px 5px;font-size:13px }
+ .mission-row .task-picture,.quest-card .quest-image {width:29px;height:32px}
+ .mission-row .quest-claim,.quest-card .quest-claim {min-width:46px;padding:3px}
+ .modal-body .quest-copy p {font-size:11px}
+ .era-card>span,.offer-card>span {width:47px;height:56px}
+ .era-card {gap:5px;padding:5px}
+ .era-card p {overflow-wrap:anywhere}
+ .inventory-grid,.album-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .travel-modal .reward-row {gap:6px}
+ .reward-row .reward-token>.ui-sprite {width:21px;height:23px}
+ .reward-row .reward-token>b {font-size:14px}
+ .pass-banner>.event-sprite,.album-banner>.event-sprite {width:54px;height:56px}
+ .pass-banner strong,.album-banner strong {font-size:18px}
+ .pass-tier,.pass-head {grid-template-columns:24px 1fr 1fr;gap:5px}
+ .pass-tier>b {width:24px;height:24px;line-height:22px}
+ .character-detail {flex-wrap:wrap;justify-content:center;text-align:center}
+ .character-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .character-detail .character-hero {width:60px;height:62px}
+ .shop-options {gap:7px}
+ .shop-option {min-width:0;padding:6px 2px}
+ .shop-option .reward-token>.ui-sprite { width:24px;height:29px }
+ .shop-option .reward-token>b {font-size:18px}
+ .collection-icon-tabs {grid-template-columns:repeat(5,minmax(0,1fr))}
+ .modal-body .help-demo>.item-sprite {width:42px;height:46px}
+ .modal-body .help-demo {gap:3px}
+ .travel-modal .wide-button {gap:4px;padding:7px 5px;font-size:15px}
+}

@@ -1,7 +1,17 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),site=path.join(root,'work/fall-in-korea');
 const evidence=JSON.parse(fs.readFileSync(path.join(site,'evidence.json'),'utf8'));
-assert.equal(evidence.failed,0);assert.equal(evidence.passed,56);assert.equal(evidence.total,56);
+assert.equal(evidence.failed,0);
+assert.equal(evidence.skipped,0);
+assert.equal(evidence.passed,evidence.total);
+assert.ok(evidence.total>=89);
+assert.equal(evidence.tests.length,evidence.total);
+assert.ok(evidence.tests.every(t=>t.passed&&!t.skipped));
+assert.equal(evidence.simulation.playthroughs.length,4);
+assert.ok(evidence.simulation.playthroughs.every(run=>run.eras.length===4&&run.delivered===14&&run.buildingsDone));
+assert.ok(evidence.simulation.playthroughs.some(run=>run.discovered===84&&run.albums===14));
+const tap=fs.readFileSync(path.join(site,evidence.rawTapFile),'utf8');
+assert.deepEqual([...tap.matchAll(/^ok (\d+) - (.+)$/gm)].map(line=>line[2]),evidence.tests.map(test=>test.title));
 assert.ok(fs.existsSync(path.join(site,evidence.rawTapFile)), 'Raw test output must resolve beside the evidence record');
 const archive=require('../assets/portfolio-archive.js');
 assert.equal(archive.filter(e=>e.id==='fall-in-korea').length,1);
@@ -10,6 +20,7 @@ assert.equal(entry.live,true);assert.ok(entry.summary.ko&&entry.summary.en);
 for(const file of ['index.html','en.html','preview.webp','showcase.css','showcase.js','tests.tap','source/package.json'])assert.ok(fs.existsSync(path.join(site,file)),file);
 for(const lang of ['index.html','en.html']){
  const html=fs.readFileSync(path.join(site,lang),'utf8');
+ assert.ok(html.includes('<strong>'+evidence.total+'</strong>'));
  assert.ok(/<html lang="(ko|en)"/.test(html));
  for(const match of html.matchAll(/(?:href|src)="([^"#]+)"/g)){
   if(/^(https?:|data:|mailto:)/.test(match[1]))continue;
@@ -18,6 +29,11 @@ for(const lang of ['index.html','en.html']){
  }
 }
 const game=path.join(site,'game');
+for (const file of ['game.js','guide.js','content.js','travel-content.js','progress-store.js','views-v4.js','panels-v4.js','passport.js']) {
+ const actual=fs.readFileSync(path.join(game,'src',file),'utf8');
+ const tested=fs.readFileSync(path.join(site,'source/src',file),'utf8');
+ assert.equal(actual.replaceAll('\r\n','\n'),tested.replaceAll('\r\n','\n'),file+' diverged from test inputs');
+}
 const app=fs.readFileSync(path.join(game,'src/app-v4.js'),'utf8');
 assert.ok(!app.includes('serviceWorker.register'), 'Embedded game must not register a service worker');
 assert.ok(!app.includes('native-bridge.js'),'Native bridge must not run in the demo');

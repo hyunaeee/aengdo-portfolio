@@ -81,8 +81,8 @@
   "id": "fall-in-korea",
   "title": "Fall in Korea · 폴 인 코리아",
   "summary": {
-    "ko": "AI와 함께 기획·코드·이미지 제작·반복 테스트를 진행한 한국 여행 머지 게임. 휴대폰 체험 화면에서 아이템을 합성하고 주문을 완성하며 마을을 둘러봅니다.",
-    "en": "A Korean travel merge game developed with AI-assisted code, image generation and iterative testing. Merge items, fulfill orders and explore a growing village in a playable phone frame."
+    "ko": "AI와 함께 기획·코드·이미지 제작·반복 테스트를 진행한 한국 여행 머지 게임. 아이템을 합성하고 주문을 완성하면서 한옥 마을부터 현대 한국까지 여권 도장 12개를 모아 보세요.",
+    "en": "A Korean travel merge game developed with AI-assisted code, image generation and iterative testing. Merge items and fill orders to collect 12 passport stamps, from a hanok village to modern Korea."
   },
   "category": "play",
   "live": true,
@@ -139,8 +139,8 @@
       "en": "Generate art with an image model, map sprite bounds, and refine crates, merge guides and two-axis map dragging from feedback."
     },
     {
-      "ko": "실제 자동 테스트 56/56 통과. 합성·주문·보상·저장 이관·오프라인 캐시·네이티브 저장 순서를 검증하고 원본 기록과 재현 소스를 공개.",
-      "en": "56/56 automated tests passed for merging, orders, rewards, save migration, offline caching and native write ordering, with raw results and reproducible test sources."
+      "ko": "실제 자동 테스트 89/89 통과. 합성·주문·보상·저장 이관·오프라인 캐시·네이티브 저장 순서를 검증하고 원본 기록과 재현 소스를 공개.",
+      "en": "89/89 automated tests passed for merging, orders, rewards, save migration, offline caching and native write ordering, with raw results and reproducible test sources."
     }
   ],
   "limitations": {

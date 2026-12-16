@@ -2,6 +2,8 @@ import {ITEM_SPRITES,CHARACTER_SPRITES} from './sprite-data.js';
 import {EXTRA_SPRITES} from './travel-sprite-data.js';
 import {ITEM_CHAINS} from './game.js';
 export const icons={
+ bulb:'M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9Zm1 4h4M12 9v7',
+ passport:'M5 2h13a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5ZM5 2v20M9 18h7M16 10a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Zm-7 0h7',
  close:'M6 6l12 12M6 18 18 6',check:'m4 13 5 5L20 6',arrow:'M4 12h16m-6-6 6 6-6 6',back:'M20 12H4m6-6-6 6 6 6',
  info:'M12 11v6m0-10h.01',help:'M9 9a3 3 0 1 1 4 3c-1 .6-1 1-1 2m0 3h.01',
  settings:'m9 3-1 3-3 1 1 3-2 2 2 2-1 3 3 1 1 3h6l1-3 3-1-1-3 2-2-2-2 1-3-3-1-1-3H9ZM9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0',

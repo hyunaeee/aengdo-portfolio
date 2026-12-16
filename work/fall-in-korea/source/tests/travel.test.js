@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   ITEM_CHAINS, ERAS, MODERN_CHAINS, BUILDINGS, OFFERS, PASS_TIERS, BOARD_SIZE,
   createInitialState, hydrateState, applyAction, getLevel, getEra, getUnlockedChains,
-  getTravelState, refreshTravel, getDailyStatus, getPassProgress, getAlbumProgress,
+  getTravelState, refreshTravel, getDailyStatus, getDailyMissions, getPassProgress, getAlbumProgress, canHydrateState,
 } from '../src/game.js';
 
 const NOW = Date.parse('2026-09-12T12:00:00.000Z');
@@ -376,4 +376,109 @@ test('crossing an era boundary with an order reward unlocks the next era immedia
   assert.equal(getLevel(result.state), 4);
   assert.equal(getEra(result.state).id, 'port');
   assert.ok(getUnlockedChains(result.state).some((chain) => chain.id === 'photo'));
+});
+
+test('daily challenges count successful actions only and pay each reward once even across reloads', () => {
+  let state = initial();
+  const doAction = (action) => {
+    const result = applyAction(state, action, NOW);
+    assert.equal(result.ok, true, JSON.stringify(action));
+    state = hydrateState(JSON.stringify(result.state), NOW);
+    assert.deepEqual(state, result.state);
+    return result.event;
+  };
+  for (const action of [
+    { type: 'generate', index: 1 }, { type: 'fulfill', orderId: 'order-2' },
+    { type: 'claimMission', id: 'bonus' }, { type: 'claimMission', id: '__proto__' },
+  ]) assert.equal(applyAction(state, action, NOW).ok, false);
+  doAction({ type: 'buyItem', chain: 'maedeup', level: 0 });
+  doAction({ type: 'move', from: 17, to: 18 });
+  doAction({ type: 'move', from: 18, to: 17 });
+  doAction({ type: 'move', from: 17, to: 15 });
+  assert.deepEqual(getDailyMissions(state, NOW).map(m => m.have), [0, 1, 0, 0]);
+  for (const [from, to] of [[2, 3], [8, 9], [23, 24], [26, 27], [30, 31]]) {
+    doAction({ type: 'move', from, to });
+  }
+  for (let i = 0; i < 5; i++) doAction(i % 2 ? { type: 'generate', chain: 'fan' } : { type: 'generate', index: 0 });
+  doAction({ type: 'fulfill', orderId: 'order-1' });
+  assert.deepEqual(getDailyMissions(state, NOW).map(m => m.have), [5, 5, 1, 2]);
+  assert.equal(applyAction(state, { type: 'claimMission', id: 'bonus' }, NOW).ok, false);
+  doAction({ type: 'fulfill', orderId: 'order-3' });
+  assert.ok(getDailyMissions(state, NOW).every(m => m.ready && !m.claimed));
+  const before = state;
+  for (const id of ['bonus', 'generate', 'merge', 'fulfill']) {
+    const action = { type: 'claimMission', id };
+    const previous = state;
+    const event = doAction(action);
+    assert.deepEqual(event, { ...action, coins: state.coins - previous.coins, gems: state.gems - previous.gems, xp: state.xp - previous.xp });
+    assert.equal(applyAction(state, action, NOW).ok, false);
+  }
+  assert.equal(state.coins, before.coins + 40);
+  assert.equal(state.xp, before.xp + 10);
+  assert.equal(state.gems, before.gems + 2);
+  assert.ok(getDailyMissions(state, NOW).every(m => !m.ready && m.claimed));
+});
+
+test('daily progress rolls over at UTC midnight, preserves other travel records and never rewinds', () => {
+  const midnight = NOW + DAY / 2;
+  const previous = applyAction(initial(), { type: 'fulfill', orderId: 'order-1' }, midnight - 1).state;
+  assert.equal(getDailyMissions(previous, midnight - 1)[2].have, 1);
+  assert.ok(getDailyMissions(previous, midnight).every(m => !m.have && !m.claimed));
+  const next = applyAction(previous, { type: 'generate', index: 0 }, midnight).state;
+  assert.equal(next.travel.pass.orders, 1);
+  assert.deepEqual(getDailyMissions(next, NOW).map(m => m.have), [1, 0, 0, 0]);
+  assert.equal(next.completedOrders, 1);
+});
+
+test('saves predating daily missions remain valid and forged objective claims are rejected', () => {
+  const legacy = initial({ xp: 855, generatorCount: 88 });
+  delete legacy.travel.missions;
+  assert.equal(canHydrateState(JSON.stringify(legacy), NOW), true);
+  const restored = hydrateState(legacy, NOW);
+  assert.equal(restored.xp, 855);
+  assert.ok(getDailyMissions(restored, NOW).every(m => !m.have && !m.claimed));
+  for (const patch of [{ claims: ['bonus'] }, { generate: 4, claims: ['generate'] },
+    { generate: 5, claims: ['generate', 'generate'] }, { claims: ['bogus'] }, { merge: 2 }, { generate: 6 }]) {
+    const invalid = structuredClone(restored);
+    Object.assign(invalid.travel.missions, patch);
+    assert.equal(canHydrateState(invalid, NOW), false);
+  }
+  assert.equal(canHydrateState({ ...legacy, lastEnergyAt: NOW + 1 }, NOW), false);
+  assert.equal(canHydrateState('{', NOW), false);
+  assert.equal(canHydrateState({ ...legacy, version: 99 }, NOW), false);
+});
+
+test('late eras use final items, limit expensive requests and leave quick options while one is pending', () => {
+  for (const [xp, maxLevel] of [[300, 3], [600, 4], [900, 5]]) {
+    let state = initial({ xp });
+    const levels = new Set();
+    let holding;
+    for (let turn = 0; turn < 33; turn++) {
+      const result = applyAction(readyOrder({ ...state, xp }), { type: 'fulfill', orderId: state.orders[0].id }, NOW);
+      assert.equal(result.ok, true);
+      state = result.state;
+      const order = state.orders[0];
+      for (const req of order.requirements) levels.add(req.level);
+      if (order.requirements[0].level >= 4) {
+        assert.equal(order.requirements.length, 1);
+        assert.equal(order.requirements[0].quantity, 1);
+        holding = state;
+      }
+    }
+    assert.equal(Math.max(...levels), maxLevel);
+    if (!holding) continue;
+    // Keep a valuable order open while playing only the first slot.
+    const valuable = holding.orders[0];
+    holding = { ...holding, orders: [holding.orders[1], valuable, holding.orders[2]] };
+    for (let i = 0; i < 15; i++) {
+      const result = applyAction(readyOrder(holding), { type: 'fulfill', orderId: holding.orders[0].id }, NOW);
+      assert.equal(result.ok, true);
+      holding = result.state;
+      assert.deepEqual(holding.orders[1], valuable);
+      const reqs = holding.orders[0].requirements;
+      assert.equal(reqs.length, 1);
+      assert.equal(reqs[0].quantity, 1);
+      assert.ok(reqs[0].level <= 2);
+    }
+  }
 });

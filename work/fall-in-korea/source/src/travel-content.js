@@ -22,7 +22,7 @@ export const BUILDINGS = [
   {id:'arcade',level:9,era:2,name:'추억의 오락실',nameEn:'Retro Arcade',cost:370,x:140,y:380},
   {id:'tower',level:10,era:3,name:'서울 전망대',nameEn:'Seoul Tower',cost:420,x:145,y:235},
   {id:'studio',level:11,era:3,name:'K팝 스튜디오',nameEn:'K-pop Studio',cost:460,x:330,y:205},
-  {id:'river',level:12,era:3,name:'한강 피크닉',nameEn:'Han River Picnic',cost:500,x:315,y:125},
+  {id:'river',level:12,era:3,name:'한강 피크닉',nameEn:'Han River Picnic',cost:500,x:215,y:103},
 ];
 export const OFFERS = [
   {id:'welcome',name:'첫 여행 꾸러미',nameEn:'First Journey Bundle',cost:5,coins:80,energy:30,limit:'once',art:2},

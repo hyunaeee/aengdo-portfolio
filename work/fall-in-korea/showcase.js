@@ -13,8 +13,6 @@
       reopened: '저장된 진행을 유지하며 게임을 다시 불러옵니다.',
       village: '마을로 이동했어요. 지도를 끌어 여행해 보세요.',
       board: '합성 화면으로 이동했어요.',
-      unsupported: '이 브라우저에서는 전체화면을 지원하지 않아요. 아래에서 새 탭으로 열어주세요.',
-      fullscreenError: '전체화면을 열 수 없어요. 새 탭에서도 플레이할 수 있습니다.',
       fullscreen: '전체화면',
       exitFullscreen: '전체화면 닫기',
       unavailable: '게임을 불러오지 못했어요. 다시 열거나 새 탭에서 플레이해 주세요.'
@@ -29,8 +27,6 @@
       reopened: 'Reopening the game with your saved progress.',
       village: 'You’re in the village. Drag the map to explore.',
       board: 'The merge board is ready.',
-      unsupported: 'Full screen isn’t supported here. Use the new-tab link below.',
-      fullscreenError: 'Couldn’t enter full screen. You can also play in a new tab.',
       fullscreen: 'Full screen',
       exitFullscreen: 'Exit full screen',
       unavailable: 'The game couldn’t load. Try Reopen or play in a new tab.'
@@ -50,20 +46,33 @@
   const fullscreenLabel = document.querySelector('[data-fullscreen-label]');
   const gameURL = new URL('./game/index.html', location.href);
   gameURL.searchParams.set('lang', language);
-  const gameDirectory = new URL('./game/', location.href);
+  const phone = document.getElementById('phone');
+  const controls = player.querySelector('.player-controls');
+  const background = document.querySelectorAll(
+    '.showcase-skip, .showcase-header, .showcase-intro, .project-notes, .scope-note, .showcase-footer'
+  );
   let frame = null;
   let state = 'idle';
   let waitingTimer = null;
-  let initialBoardPending = true;
+  let scene = 'board';
   let bridgeReady = false;
+  let immersive = false;
+  let savedScroll = 0;
 
   function announce(text) {
     message.textContent = text;
   }
 
   function focusPlayer() {
-    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-      player.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+    if (!immersive) {
+      // Center the device and its controls, leaving the notes below the fold.
+      const rect = phone.getBoundingClientRect();
+      const bottom = Math.max(rect.bottom, controls.getBoundingClientRect().bottom);
+      const margin = Math.max(8, (innerHeight - (bottom - rect.top)) / 2);
+      window.scrollTo({
+        top: scrollY + rect.top - margin,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+      });
     }
     if (state === 'running') frame?.focus({preventScroll: true});
   }
@@ -86,31 +95,37 @@
     clearTimeout(waitingTimer);
     state = 'loading';
     bridgeReady = false;
+    player.classList.remove('is-running');
     player.classList.add('is-loading');
-    player.classList.toggle('is-reloading', isReopen);
     cover.hidden = false;
+    preview.hidden = false;
     live.hidden = true;
     setCoverButton(words.loadingButton, true);
     coverHint.textContent = words.loading;
     announce(isReopen ? words.reopened : words.loading);
     for (const button of commandButtons) button.disabled = true;
-    reopenButton.disabled = false;
-    fullscreenButton.disabled = true;
+    reopenButton.disabled = true;
+    fullscreenButton.disabled = !immersive;
     waitingTimer = setTimeout(() => {
-      if (state !== 'loading') return;
-      state = 'waiting';
-      player.classList.remove('is-loading');
-      setCoverButton(words.retry, false);
-      coverHint.textContent = words.slow;
-      announce(words.slow);
+      if (state === 'loading') showRetry(words.slow);
     }, 20000);
+  }
+
+  function showRetry(text) {
+    clearTimeout(waitingTimer);
+    state = 'waiting';
+    player.classList.remove('is-loading');
+    setCoverButton(words.retry, false);
+    reopenButton.disabled = false;
+    coverHint.textContent = text;
+    announce(text);
   }
 
   function showGame() {
     if (!frame) return;
     clearTimeout(waitingTimer);
     state = 'running';
-    player.classList.remove('is-loading', 'is-reloading');
+    player.classList.remove('is-loading');
     player.classList.add('is-running');
     frame.hidden = false;
     cover.hidden = true;
@@ -122,74 +137,56 @@
     for (const button of startButtons) {
       if (!cover.contains(button)) button.firstChild.textContent = words.inGame;
     }
-    announce(words.playing);
+    announce(scene === 'home' ? words.village : words.playing);
+    // Key events inside an iframe do not bubble up to the host document.
+    frame.contentDocument?.addEventListener('keydown', handleEscape, true);
   }
 
   function launch() {
     if (state === 'running') return focusPlayer();
     if (state === 'loading') return focusPlayer();
-    if (frame) return reopen();
-    beginLoading();
-    frame = document.createElement('iframe');
-    frame.id = 'game-frame';
-    frame.className = 'game-frame';
-    frame.title = player.dataset.frameTitle;
-    frame.setAttribute('allow', 'fullscreen');
-    frame.setAttribute('allowfullscreen', '');
-    frame.setAttribute('referrerpolicy', 'same-origin');
-    frame.addEventListener('load', () => {
-      // The game sends ready after installing its message listener.
-      // A plain load is only a fallback for a missing bridge.
-      if (!bridgeReady) {
-        setTimeout(() => {
-          if (!bridgeReady && state === 'loading') {
-            try {
-              if (frame.contentDocument?.getElementById('app')?.childElementCount) showGame();
-            } catch { /* Leave the retry UI visible if the document is inaccessible. */ }
-          }
-        }, 1500);
-      }
-    });
-    frame.addEventListener('error', () => {
-      clearTimeout(waitingTimer);
-      state = 'waiting';
-      player.classList.remove('is-loading');
-      setCoverButton(words.retry, false);
-      coverHint.textContent = words.unavailable;
-      announce(words.unavailable);
-    });
-    // No iframe or game request exists before this explicit play action.
-    frame.src = gameURL.href;
-    surface.insertBefore(frame, cover);
-    focusPlayer();
+    loadFrame();
   }
 
-  function reopen() {
-    if (!frame) return launch();
-    let currentURL = new URL(gameURL);
-    try {
-      const candidate = new URL(frame.contentWindow.location.href);
-      if (candidate.origin === location.origin && candidate.pathname.startsWith(gameDirectory.pathname)) {
-        currentURL = candidate;
-      }
+  function loadFrame() {
+    if (state === 'loading') return;
+    if (frame && state === 'running') {
       const visibleLanguage = frame.contentDocument?.documentElement.lang;
-      if (visibleLanguage === 'ko' || visibleLanguage === 'en') currentURL.searchParams.set('lang', visibleLanguage);
-    } catch { /* Use the known same-origin game URL. */ }
-    // Reload the document currently shown. Never clear saves or replay a remembered scene.
-    initialBoardPending = false;
-    beginLoading(true);
-    frame.src = currentURL.href;
+      if (visibleLanguage === 'ko' || visibleLanguage === 'en') gameURL.searchParams.set('lang', visibleLanguage);
+      scene = frame.contentDocument?.querySelector('.home-screen') ? 'home' : 'board';
+    }
+    beginLoading(Boolean(frame));
+    // Give each attempt its own event source. Stale replies cannot finish a retry.
+    frame?.remove();
+    const next = document.createElement('iframe');
+    frame = next;
+    next.id = 'game-frame';
+    next.className = 'game-frame';
+    next.title = player.dataset.frameTitle;
+    next.setAttribute('referrerpolicy', 'same-origin');
+    next.addEventListener('load', () => {
+      if (frame !== next || bridgeReady) return;
+      if (!next.contentDocument?.getElementById('app')) showRetry(words.unavailable);
+    });
+    next.addEventListener('error', () => {
+      if (frame === next && !bridgeReady) showRetry(words.unavailable);
+    });
+    next.src = gameURL.href;
+    surface.insertBefore(next, cover);
+    focusPlayer();
   }
 
   window.addEventListener('message', event => {
     if (!frame || event.source !== frame.contentWindow || event.origin !== location.origin) return;
+    if (event.data?.type === 'fall-in-korea-load-error') {
+      bridgeReady = false;
+      showGame();
+      announce(language === 'ko' ? '저장 기록을 확인해 주세요.' : 'Please check your saved game.');
+      return;
+    }
     if (!event.data || typeof event.data !== 'object' || event.data.type !== 'fall-in-korea-ready') return;
     bridgeReady = true;
-    if (initialBoardPending) {
-      initialBoardPending = false;
-      post('language', language);
-      post('board');
-    }
+    post(scene);
     showGame();
   });
 
@@ -201,29 +198,60 @@
       if (post(action)) announce(action === 'home' ? words.village : words.board);
     });
   }
-  reopenButton.addEventListener('click', reopen);
+  reopenButton.addEventListener('click', loadFrame);
 
-  fullscreenButton.addEventListener('click', async () => {
-    const active = document.fullscreenElement || document.webkitFullscreenElement;
-    try {
-      if (active) {
-        const exit = document.exitFullscreen || document.webkitExitFullscreen;
-        if (exit) await exit.call(document);
-        return;
-      }
-      const request = player.requestFullscreen || player.webkitRequestFullscreen;
-      if (!request) return announce(words.unsupported);
-      await request.call(player);
-    } catch {
-      announce(words.fullscreenError);
+  function setImmersive(active) {
+    if (active === immersive) return;
+    immersive = active;
+    if (active) {
+      savedScroll = scrollY;
+      document.body.style.setProperty('--showcase-offset', `-${savedScroll}px`);
     }
-  });
-  function updateFullscreen() {
-    const active = document.fullscreenElement || document.webkitFullscreenElement;
+    document.documentElement.classList.toggle('game-expanded', active);
+    player.classList.toggle('is-immersive', active);
+    for (const element of background) element.inert = active;
+    fullscreenButton.disabled = !active && state !== 'running';
     fullscreenLabel.textContent = active ? words.exitFullscreen : words.fullscreen;
     fullscreenButton.setAttribute('aria-label', fullscreenLabel.textContent);
+    fullscreenButton.setAttribute('aria-pressed', String(active));
+    if (!active) {
+      document.body.style.removeProperty('--showcase-offset');
+      window.scrollTo({top: savedScroll, behavior: 'instant'});
+    }
+    fullscreenButton.focus({preventScroll:true});
   }
-  document.addEventListener('fullscreenchange', updateFullscreen);
-  document.addEventListener('webkitfullscreenchange', updateFullscreen);
-  window.addEventListener('pagehide', () => clearTimeout(waitingTimer));
+
+  function nativePlayer() {
+    return (document.fullscreenElement || document.webkitFullscreenElement) === player;
+  }
+  async function toggleFullscreen() {
+    if (immersive) {
+      if (nativePlayer()) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        try { await exit?.call(document); } catch { /* Still restore the page. */ }
+      }
+      setImmersive(false);
+      return;
+    }
+    // Start with a viewport overlay. It remains usable on iPhone and in web
+    // views that expose a fullscreen method but reject or ignore the request.
+    setImmersive(true);
+    // Portrait phones already fill the viewport. Keep the iPhone safe areas
+    // and avoid switching into a separate native video presentation.
+    if (matchMedia('(max-width: 600px) and (orientation: portrait)').matches) return;
+    const request = player.requestFullscreen || player.webkitRequestFullscreen;
+    try { await request?.call(player); } catch { /* Keep the viewport overlay. */ }
+  }
+  function handleEscape(event) {
+    if (event.key !== 'Escape' || !immersive) return;
+    event.preventDefault();
+    event.stopPropagation();
+    toggleFullscreen();
+  }
+  fullscreenButton.addEventListener('click', toggleFullscreen);
+  document.addEventListener('keydown', handleEscape);
+  const syncFullscreen = () => setImmersive(nativePlayer());
+  document.addEventListener('fullscreenchange', syncFullscreen);
+  document.addEventListener('webkitfullscreenchange', syncFullscreen);
+  window.addEventListener('pagehide', () => setImmersive(false));
 })();

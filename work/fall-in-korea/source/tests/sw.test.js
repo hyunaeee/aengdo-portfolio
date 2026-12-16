@@ -14,25 +14,45 @@ function imageResponse(body) {
   return response;
 }
 
-function workerHarness({ savedImage, fetchImage, cacheUnavailable = false }) {
+function workerHarness({ savedImage, fetchImage, cacheUnavailable = false, failCore = false } = {}) {
   const handlers = new Map();
   const entries = new Map(savedImage ? [[ATLAS_URL, savedImage]] : []);
+  const lifecycle = {skipped: false, claimed: false, deleted: [], added: []};
   const cache = {
     async match(request) { return entries.get(typeof request === 'string' ? request : request.url)?.clone(); },
     async put(request, response) { entries.set(typeof request === 'string' ? request : request.url, response); },
+    async addAll(requests) {
+      if (failCore) throw Error('Missing required asset');
+      for (const request of requests) {
+        const path = new URL(request.url).pathname;
+        assert.equal(request.cache, 'reload');
+        lifecycle.added.push(path);
+        entries.set(path, new Response(path));
+      }
+    },
+    async add(request) {
+      if (request.url.endsWith('/missing.woff2')) throw Error('Font unavailable');
+      await this.addAll([request]);
+    }
   };
   const fetches = [];
   vm.runInNewContext(workerSource, {
     URL,
+    Request,
     Response,
     importScripts(url) { assert.equal(url, '/fonts/offline.js'); },
     self: {
-      FONT_FILES: ['/fonts/fonts.css'],
+      FONT_FILES: ['/fonts/fonts.css', '/fonts/missing.woff2', '/fonts/jua.woff2'],
       location: { origin: ORIGIN },
+      async skipWaiting() { lifecycle.skipped = true; },
+      clients: {async claim() { lifecycle.claimed = true; }},
       addEventListener(type, handler) { handlers.set(type, handler); },
     },
     caches: {
-      async open() {
+      async keys() { return ['unrelated', 'morning-merge-v8', lifecycle.name]; },
+      async delete(name) { lifecycle.deleted.push(name); },
+      async open(name) {
+        lifecycle.name = name;
         if (cacheUnavailable) throw new Error('Cache storage is blocked');
         return cache;
       },
@@ -45,6 +65,20 @@ function workerHarness({ savedImage, fetchImage, cacheUnavailable = false }) {
   return {
     entries,
     fetches,
+    lifecycle,
+    async run(type) {
+      let done;
+      handlers.get(type)({waitUntil(task) { done = task; }});
+      await done;
+    },
+    async load(path, destination = 'script') {
+      let received;
+      handlers.get('fetch')({
+        request: {url: ORIGIN + path, method: 'GET', mode: destination === 'document' ? 'navigate' : 'same-origin', destination},
+        respondWith(task) { received = task; },
+      });
+      return received;
+    },
     requestImage() {
       const background = [];
       let response;
@@ -120,4 +154,55 @@ test('a failed image refresh keeps the cached sprite available while offline', a
   assert.equal(await response.text(), 'offline atlas');
   await event.background();
   assert.equal(await harness.entries.get(ATLAS_URL).text(), 'offline atlas');
+});
+
+test('failed upgrades keep the working worker active; optional font failures do not block installation', async () => {
+  for (const failure of [{failCore: true}, {cacheUnavailable: true}]) {
+    const broken = workerHarness(failure);
+    await assert.rejects(broken.run('install'));
+    assert.equal(broken.lifecycle.skipped, false);
+    assert.deepEqual(broken.lifecycle.deleted, []);
+  }
+  const game = workerHarness();
+  await game.run('install');
+  assert.equal(game.lifecycle.skipped, true);
+  assert.ok(game.entries.has('/fonts/jua.woff2'));
+  assert.equal(game.entries.has('/fonts/missing.woff2'), false);
+  await game.run('activate');
+  assert.equal(game.lifecycle.claimed, true);
+  assert.deepEqual(game.lifecycle.deleted, ['morning-merge-v8']);
+});
+
+test('offline reload supports navigation parameters, gameplay, guide and passport assets', async () => {
+  const game = workerHarness({fetchImage: async () => { throw Error('offline'); }});
+  await game.run('install');
+  const page = await game.load('/index.html?lang=en', 'document');
+  assert.equal(await page.text(), '/');
+  for (const file of ['app-v4.js', 'progress-store.js', 'game.js', 'guide.js', 'passport.js', 'upgrade.css', 'passport.css']) {
+    const resource = await game.load('/src/' + file + '?rev=4', file.endsWith('.css') ? 'style' : 'script');
+    assert.equal(await resource.text(), '/src/' + file);
+  }
+});
+
+test('game images and font files are not re-downloaded on each launch', async () => {
+  const game = workerHarness();
+  await game.run('install');
+  const map = '/assets/korea-travel-map-wide.png';
+  const font = '/fonts/jua.woff2';
+  for (let i = 0; i < 2; i++) {
+    assert.equal(await (await game.load(map, 'image')).text(), map);
+    assert.equal(await (await game.load(font, 'font')).text(), font);
+  }
+  assert.deepEqual(game.fetches, []);
+});
+
+test('transient outages fall back to the installed version without hiding access errors', async () => {
+  let status = 200;
+  const game = workerHarness({fetchImage: async () => new Response('live', {status})});
+  await game.run('install');
+  assert.equal(await (await game.load('/src/app-v4.js')).text(), 'live');
+  status = 503;
+  assert.equal(await (await game.load('/src/app-v4.js')).text(), '/src/app-v4.js');
+  status = 403;
+  assert.equal((await game.load('/src/app-v4.js')).status, 403);
 });
