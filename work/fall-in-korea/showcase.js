@@ -95,7 +95,7 @@
     clearTimeout(waitingTimer);
     state = 'loading';
     bridgeReady = false;
-    player.classList.remove('is-running');
+    player.classList.remove('is-running', 'is-waiting');
     player.classList.add('is-loading');
     cover.hidden = false;
     preview.hidden = false;
@@ -115,6 +115,7 @@
     clearTimeout(waitingTimer);
     state = 'waiting';
     player.classList.remove('is-loading');
+    player.classList.add('is-waiting');
     setCoverButton(words.retry, false);
     reopenButton.disabled = false;
     coverHint.textContent = text;
@@ -125,7 +126,7 @@
     if (!frame) return;
     clearTimeout(waitingTimer);
     state = 'running';
-    player.classList.remove('is-loading');
+    player.classList.remove('is-loading', 'is-waiting');
     player.classList.add('is-running');
     frame.hidden = false;
     cover.hidden = true;
@@ -138,6 +139,7 @@
       if (!cover.contains(button)) button.firstChild.textContent = words.inGame;
     }
     announce(scene === 'home' ? words.village : words.playing);
+    syncScene(scene);
     // Key events inside an iframe do not bubble up to the host document.
     frame.contentDocument?.addEventListener('keydown', handleEscape, true);
   }
@@ -176,8 +178,18 @@
     focusPlayer();
   }
 
+  function syncScene(name) {
+    if (!['home','board','cover'].includes(name)) return;
+    if (name !== 'cover') scene = name;
+    for (const button of commandButtons) button.setAttribute('aria-pressed', String(name === button.dataset.command));
+  }
   window.addEventListener('message', event => {
     if (!frame || event.source !== frame.contentWindow || event.origin !== location.origin) return;
+    if (event.data?.type === 'fall-in-korea-scene' && bridgeReady) {
+      syncScene(event.data.screen);
+      announce(event.data.screen === 'home' ? words.village : event.data.screen === 'board' ? words.playing : '');
+      return;
+    }
     if (event.data?.type === 'fall-in-korea-load-error') {
       bridgeReady = false;
       showGame();
@@ -195,7 +207,11 @@
     button.addEventListener('click', () => {
       const action = button.dataset.command;
       if (action !== 'home' && action !== 'board') return;
-      if (post(action)) announce(action === 'home' ? words.village : words.board);
+      if (post(action)) {
+        syncScene(action);
+        announce(action === 'home' ? words.village : words.board);
+        focusPlayer();
+      }
     });
   }
   reopenButton.addEventListener('click', loadFrame);

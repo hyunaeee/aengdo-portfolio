@@ -104,3 +104,7 @@ v4는 경계 정보를 `src/travel-sprite-data.js`에서 참조하고 `src/art-v
 넓은 지도는 기존 지도 PNG를 직접 확인한 뒤 편집 대상으로 전달했습니다. 중앙의 연결된 길·공터·돌다리·부두와 아래 전통 마을에서 위 현대 강변으로 이어지는 진행을 유지하면서 좌우 풍경을 확장했습니다. 안개는 별도의 신규 이미지로 만들었으며, 반복되는 타원형 구름 대신 비대칭 수증기와 부드러운 가장자리를 요청했습니다.
 
 안개 PNG의 실제 알파를 전체 픽셀에서 확인했습니다. 완전 투명 픽셀은 721,058개, 반투명 픽셀은 852,480개, 완전 불투명 픽셀은 0개이며 255개의 서로 다른 알파 값을 사용합니다. 모서리 알파는 0, 중앙 알파는 253입니다. 두 이미지 모두 생성 결과를 그대로 복사했으며 프로그램으로 배경을 제거하거나 픽셀을 다시 그리지 않았습니다. 단일 배경·오버레이 이미지이므로 별도의 아틀라스 경계 메타데이터는 없습니다.
+
+## Moonlit festival
+
+The current edition uses four original AI-generated WebP illustrations for the tiger and magpie cover, transparent title, moonlit market and village map. The files are in `game/assets/festival-*.webp`. The falling blossoms, fireflies, item arcs and reward effects run in code. Earlier travel map images are retained for reference.

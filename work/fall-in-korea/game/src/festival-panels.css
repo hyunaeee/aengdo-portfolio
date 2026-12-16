@@ -1,0 +1,479 @@
+/* Night market · lacquer frames and warm paper menus. Keep the controls
+   unscaled so they stay legible inside the narrow portfolio player. */
+.modal-backdrop {
+  --gutter: clamp(9px, 3.7vw, 17px);
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+  background: radial-gradient(ellipse, #1d224f54, #080d2abf);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  animation: none;
+}
+.travel-modal {
+  --indigo: #222d56;
+  --jade: #086962;
+  --peony: #a73b57;
+  --caption: #63556a;
+  --gold: #ffdc8d;
+  --edge: #ddbd8b;
+  --sheet: linear-gradient(#fffef8, #fff2dc);
+  --lift: inset 0 2px 0 #fffef9, 0 2px 0 #ceac79, 0 4px 7px #85491d13;
+  --mat: clamp(10px, 4vw, 18px);
+  --cloud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 48'%3E%3Cg fill='none' stroke='%23ffda91' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M-2 42H69c10 0 10-14 0-14h-5c3-10-11-17-17-8-5-19-32-15-30 4H8C1 24 1 34 8 34h20c9 0 8-12 1-12-5 0-5 6-1 6h3M-2 38h44c11 0 11-15 3-15-7 0-7 9-1 9h3M55 38h13M80 42h21M82 38h7'/%3E%3C/g%3E%3Cpath fill='%23ffd58a' d='M75 10q0 7-6 7 6 0 6 7 0-7 6-7-6 0-6-7M53 3q0 4-4 4 4 0 4 4 0-4 4-4-4 0-4-4'/%3E%3C/svg%3E");
+  --blossom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath fill='%23eb866c' d='M13 2a5 5 0 0 1 5 5 5 5 0 1 1 3 9 5 5 0 0 1-8 6 5 5 0 0 1-8-6 5 5 0 1 1 3-9 5 5 0 0 1 5-5'/%3E%3Cpath fill='%23fff5bb' d='m13 7 1.5 4.3 4.5-.2-3.7 2.8 1.4 4.3-3.7-2.5-3.7 2.5 1.4-4.3L7 11.1l4.5.2z'/%3E%3C/svg%3E");
+  color: var(--indigo);
+  background: #fff3db;
+  border: 2px solid var(--gold);
+  border-radius: 25px;
+  box-shadow: 0 0 0 3px #28335a, 0 5px 0 3px #161b3b, 0 18px 36px -7px #05091ab3;
+  font-family: Jua, 'Noto Sans KR', sans-serif;
+  animation: none;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+.travel-modal .modal-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  isolation: isolate;
+  padding: 15px 51px 16px;
+  min-height: 64px;
+  background: radial-gradient(ellipse at 50% -25%, #48618f, transparent 76%),
+              linear-gradient(160deg, #263766, #171e45);
+  border-bottom: 2px solid #eab65c;
+  box-shadow: inset 0 2px 0 #8ba9d160, inset 0 -4px 0 #0b1232, 0 2px 0 #e5b66966;
+  z-index: 2;
+}
+.travel-modal .modal-header::before,
+.travel-modal .modal-header::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: -5px;
+  width: min(33%, 117px);
+  aspect-ratio: 110/48;
+  pointer-events: none;
+  background: var(--cloud) center / contain no-repeat;
+  opacity: .52;
+  z-index: -1;
+}
+.travel-modal .modal-header::after { left: auto; right: -5px; transform: scaleX(-1) }
+.travel-modal .modal-header h2 {
+  color: #fff1c8;
+  font-size: clamp(18px, 5.9vw, 25px);
+  line-height: 1.17;
+  margin: 0;
+  text-wrap: balance;
+  text-shadow: 0 2px #0e1432, 0 1px 8px #070f38;
+  -webkit-text-stroke: 2px #152143;
+}
+.travel-modal .modal-header button {
+  display: grid;
+  place-items: center;
+  width: clamp(32px, 10vw, 40px);
+  height: clamp(32px, 10vw, 40px);
+  line-height: 0;
+  border-radius: 50%;
+  color: #fff8db;
+  border: 2px solid #ffe5a3;
+  box-shadow: inset 0 2px 0 #fffbde73, inset 0 -3px 0 #57183335, 0 2px 0 1px #121733;
+  background: linear-gradient(#ff875e, #dc4a4c 72%);
+  padding: 0;
+}
+.travel-modal .modal-header .panel-back { background: linear-gradient(#48c6b3, #147d7a 72%) }
+.travel-modal .modal-header button::before, .travel-modal .crate-info::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: inherit;
+}
+.travel-modal .modal-header button .icon { width: 20px; height: 20px; stroke-width: 3.4 }
+.travel-modal .modal-body {
+  padding: var(--mat) var(--mat) calc(var(--mat) + 3px);
+  color: var(--indigo);
+  background:
+    repeating-linear-gradient(35deg, #9a512006 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(140deg, #fffcf52b 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse at 50% 0%, #fffdf3, #fff3d8 75%, #fbe2c2);
+  box-shadow: inset 0 0 15px #c0853b25;
+  scrollbar-width: thin;
+  scrollbar-color: #c99757 transparent;
+  scroll-padding-block: 13px;
+}
+.travel-modal button:focus-visible { outline: 3px solid #148578; outline-offset: 1px }
+.travel-modal .modal-header button:focus-visible { outline-color: #fff9b0; outline-offset: 3px }
+.travel-modal :is(.panel-subtitle, .detail-level, .shop-balance) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  color: var(--indigo);
+}
+.travel-modal :is(.panel-subtitle, .detail-level, .shop-balance)::before,
+.travel-modal :is(.panel-subtitle, .detail-level, .shop-balance)::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  flex: none;
+  background: var(--blossom) center / contain no-repeat;
+}
+.travel-modal .panel-subtitle { margin: 19px 0 14px; font-size: 20px }
+.travel-modal .modal-body :is(.modal-footnote, .era-caption, .help-steps p, .quest-copy p,
+  .era-card p, .locked-notice, .character-detail p, .album-banner p, .pass-banner p) {
+  font: 570 clamp(12px, 3.3vw, 13px)/1.45 'Noto Sans KR', sans-serif;
+  color: var(--caption);
+}
+.travel-modal .modal-footnote { margin-top: 14px }
+.travel-modal .modal-footnote [data-countdown], .travel-modal .modal-body .reason { color: #983353 }
+.travel-modal .modal-body :is(.quest-copy h3, .settings-row strong, .help-steps strong,
+  .era-card strong, .offer-card strong, .character-card strong, .album-card strong,
+  .energy-display strong, .collection-counter, .character-detail h3, .album-banner strong) {
+  color: var(--indigo);
+}
+
+/* Shared enamel buttons and paper insets. The legacy .green-button
+   declarations use !important throughout the board and modal views. */
+.travel-modal .green-button, .save-conflict .green-button {
+  background: linear-gradient(#36ad97, #148777 47%, #0e766c 50%, #09816d) !important;
+  border: 1px solid #155a5b !important;
+  box-shadow: inset 0 2px 0 #b7f8d2, inset 0 -2px 0 #175e583b, 0 3px 0 #14545c, 0 5px 5px #46172724 !important;
+  color: #fffde5 !important;
+  text-shadow: 0 1px 2px #003736, 0 1px #024840;
+}
+.travel-modal .green-button:disabled,
+.travel-modal .shop-option:disabled strong {
+  color: #515468 !important;
+  background: #e5dfd6 !important;
+  border-color: #c9bfa9 !important;
+  box-shadow: inset 0 1px #fff8e2, 0 2px #b6a892 !important;
+  text-shadow: none;
+  opacity: 1;
+}
+.travel-modal .wide-button, .travel-modal .guide-jump, .travel-modal .detail-sell {
+  border-radius: 15px;
+  min-height: 46px;
+  padding: 9px 8px;
+  margin-top: 14px;
+  font-size: clamp(16px, 4.7vw, 19px);
+}
+.travel-modal .wide-button > .icon { width: 22px; height: 22px }
+.travel-modal .wide-button:first-child { margin: 0 0 15px }
+.travel-modal :is(.green-button, .guide-jump, .detail-sell, .offer-card, .era-card):enabled:active {
+  transform: translateY(2px);
+}
+.travel-modal :is(.mission-row, .quest-card, .inventory-cell, .crate-card, .evolution-step,
+  .era-card, .offer-card, .character-card, .album-card, .pass-claim, .shop-option,
+  .collection-icon-tabs button, .character-detail, .setting-choice, .passport-sheet) {
+  min-width: 0;
+  border: 1px solid var(--edge);
+  background: var(--sheet);
+  box-shadow: var(--lift);
+  color: var(--indigo);
+}
+.travel-modal :is(.character-card.active, .collection-icon-tabs .active, .era-card.active,
+  .evolution-step.current, .task-bonus, .crate-card.is-guided, .inventory-cell.is-guided) {
+  background: radial-gradient(ellipse at center 30%, #ffffe2, #ffe5a3 66%, #ffca78);
+  border-color: #db8740;
+  box-shadow: inset 0 0 0 2px #fff9d8, 0 2px #c77940, 0 3px 9px #bc5c1954;
+}
+.travel-modal :is(.reward-row, .merge-equation, .mini-status, .help-demo, .workshop-status) {
+  background: #f4e5ce;
+  border: 1px solid #dec49b;
+  border-radius: 15px;
+  color: var(--indigo);
+  box-shadow: inset 0 2px 3px #84462514, 0 1px 0 white;
+}
+.travel-modal .reward-row { padding: 10px 4px; gap: clamp(8px, 4vw, 20px); flex-wrap: wrap }
+.travel-modal .reward-row .reward-token, .travel-modal .shop-balance b { color: #874922 }
+.travel-modal .xp-reward { color: var(--jade) }
+.travel-modal :is(.reward-row, .built-stamp) > .icon-check { color: var(--jade) }
+.travel-modal :is(.modal-body .quest-claim, .album-claim):disabled {
+  color: #4c5164;
+  background: #f3e5d1;
+  border: 1px solid #dbc7a9;
+}
+.travel-modal :disabled > .icon-check { color: var(--jade); stroke-width: 3.4 }
+.travel-modal .green-button .reward-token > b, .travel-modal .pink-button .reward-token > b { color: inherit }
+.travel-modal .mission-clock span, .travel-modal .workshop-status, .travel-modal .mini-status {
+  background: linear-gradient(110deg, #393f6f, #223255);
+  color: #ffedbd;
+  border-color: #263258;
+}
+.travel-modal .mission-clock { margin-bottom: 14px; gap: 5px }
+.travel-modal .mission-clock span { padding: 4px 9px; white-space: nowrap }
+.travel-modal .mission-list { gap: 11px }
+.travel-modal .modal-body .quest-copy h3 { font-size: 16px }
+.travel-modal .quest-card .reward-token .ui-sprite { width: 23px; height: 25px }
+.travel-modal .quest-card .reward-token b { font-size: 15px }
+.travel-modal .modal-body .progress-track {
+  background: #505375;
+  border: 1px solid #303355;
+  height: 19px;
+}
+.travel-modal .progress-track span { background: linear-gradient(#35b0a1, #09796e); box-shadow: inset 0 1px 0 #b2f2d6 }
+.travel-modal .progress-track b { font-size: 12px; line-height: 17px; text-shadow: 0 1px 2px #0b1d47 }
+
+/* Item inspection, collection and storage. */
+.travel-modal :is(.detail-hero, .event-hero, .building-preview) {
+  position: relative;
+  isolation: isolate;
+  filter: drop-shadow(0 5px 2px #a662282b);
+}
+.travel-modal :is(.detail-hero, .event-hero, .building-preview)::before {
+  content: '';
+  position: absolute;
+  inset: -7px -15%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse, #fffad5 25%, #ffbc685c 49%, transparent 69%),
+              repeating-conic-gradient(from 12deg, #ffc04830 0deg 9deg, transparent 9deg 21deg);
+  -webkit-mask-image: radial-gradient(ellipse, #000 54%, transparent 71%);
+  mask-image: radial-gradient(ellipse, #000 54%, transparent 71%);
+}
+.travel-modal .building-preview::before { inset: -7px 0 }
+.travel-modal .building-preview.preview-locked { filter: saturate(.55); opacity: .8 }
+.travel-modal .detail-hero { width: clamp(82px, 23vw, 108px); height: auto; aspect-ratio: 1; margin: 0 auto }
+.travel-modal .detail-level { font-size: 19px; margin-bottom: 11px }
+.travel-modal .evolution-grid { gap: 12px 16px }
+.travel-modal .evolution-step { height: clamp(69px, 22vw, 97px); width: 100%; aspect-ratio: auto; padding: 6px 10px 11px }
+.travel-modal .evolution-step > small {
+  color: #fff9df;
+  background: #494771;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  left: 4px;
+  bottom: 4px;
+  font-size: 12px;
+}
+.travel-modal .evolution-step.current > small { background: var(--peony) }
+.travel-modal .evolution-step.discovered > small { background: var(--jade) }
+.travel-modal .evolution-step > .icon { color: #9c6032; fill: none; width: 16px; height: 16px; right: -17px; top: calc(50% - 8px) }
+.travel-modal .evolution-step:nth-child(3n) > .icon, .travel-modal .evolution-step > .icon-info {
+  right: 4px; bottom: 4px; top: auto; color: #745280;
+}
+.travel-modal .evolution-step > .icon-star { color: #ae611c; fill: #ffc740 }
+.travel-modal :is(.merge-equation, .help-demo) > :is(b, .icon) { color: #624d74 }
+.travel-modal .merge-equation { margin: 13px 0 11px; padding: 4px }
+.travel-modal .guide-jump {
+  background: linear-gradient(#ffe7a8, #ffc266);
+  border-color: #db9049;
+  box-shadow: inset 0 2px 0 #fff7d3, 0 3px #bc753f;
+  color: #693719;
+  margin: 0 auto 11px;
+}
+.travel-modal .guide-jump .icon { fill: #fffbd6 }
+.travel-modal .detail-sell { width: 100%; margin-bottom: 0; color: #93304a; background: #ffe2d7; border-color: #df9b92 }
+.travel-modal .detail-source {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 17px calc(-1 * var(--mat)) calc(-1 * var(--mat) - 3px);
+  padding: 9px;
+  background: #eddabf;
+  border-color: #dbb57e;
+}
+.travel-modal .detail-source h3 { margin: 0; color: var(--caption) }
+.travel-modal .detail-source button { height: 50px; margin: 0; width: 78px }
+.travel-modal .detail-source .generator-art { width: 51px; height: 51px }
+.travel-modal .collection-counter { margin: 0 auto 13px }
+.travel-modal .collection-counter small, .travel-modal .energy-display small { color: var(--caption) }
+.travel-modal .collection-icon-tabs { gap: 8px 5px }
+.travel-modal .collection-icon-tabs small { background: #282348db; font-size: 11px }
+.travel-modal .collection-icon-tabs small .icon { width: 11px; height: 11px }
+.travel-modal .workshop-status { margin: 0 0 17px; padding: 6px 12px; font-size: 15px }
+.travel-modal .workshop-status b, .travel-modal .mini-status b { color: #fff3c7 }
+.travel-modal .crate-grid { gap: 15px 10px }
+.travel-modal .crate-card { padding-top: 13px }
+.travel-modal .crate-info { width: 31px; height: 31px; background: #303862; color: #ffecae; border: 1px solid var(--gold) }
+.travel-modal .crate-cost { color: var(--jade) }
+.travel-modal .crate-card.locked > button:first-child { opacity: 1 }
+.travel-modal .crate-card.locked .generator-art { opacity: .58; filter: grayscale(.7) }
+.travel-modal .locked .crate-cost { color: var(--caption) }
+.travel-modal .inventory-cell {
+  flex-direction: column;
+  justify-content: center;
+  padding: 6px 3px;
+  gap: 3px;
+  aspect-ratio: auto;
+}
+.travel-modal .inventory-cell > .item-sprite { height: clamp(58px, 16vw, 78px) }
+.travel-modal .inventory-cell > small { position: static; color: var(--indigo); font-size: 12px }
+.travel-modal .inventory-cell.vacant { color: #9a8075; background: #f1e3d0; border: 2px dashed #cdab88; box-shadow: inset 0 1px 4px #74342610 }
+
+/* Landmarks, friends and passport. */
+.travel-modal .era-card > div, .travel-modal .character-detail > div,
+.travel-modal .offer-card > div, .travel-modal .help-steps li > div { min-width: 0 }
+.travel-modal .era-card small, .travel-modal .character-tag { color: var(--peony); font-size: 12px }
+.travel-modal .era-card > .icon, .travel-modal .character-detail h3 b { color: var(--peony) }
+.travel-modal .era-card.unlocked > .icon, .travel-modal .built-stamp { color: var(--jade) }
+.travel-modal .character-detail { background: radial-gradient(circle at 15% 40%, #ffe0c4, transparent 64%), var(--sheet) }
+.travel-modal .character-detail h3 { font-size: 21px }
+.travel-modal .favorite-recipe {
+  color: var(--jade);
+  padding: 5px 0;
+  font-size: 14px;
+  min-height: 35px;
+}
+.travel-modal .character-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px 7px }
+.travel-modal .modal-body .character-card strong { font-size: 13px }
+.travel-modal .character-card-art { height: clamp(50px, 16vw, 78px) }
+.travel-modal .passport { color: var(--indigo); --paper: #fffcf2 }
+.travel-modal .passport-progress { color: var(--indigo) }
+.travel-modal .passport-progress .icon { color: var(--peony) }
+.travel-modal .passport-tab {
+  color: #463c52;
+  border-color: #d5af87;
+  background: linear-gradient(#fff6e5d9, #fff1da77), var(--ink);
+}
+.travel-modal .passport-tab[aria-pressed=true] {
+  color: var(--indigo);
+  background: var(--paper);
+  box-shadow: inset 0 5px var(--ink), 0 1px var(--paper);
+}
+.travel-modal .passport-sheet {
+  background: var(--blossom) right -16px bottom -16px / 48px no-repeat,
+              linear-gradient(165deg, var(--paper), #fff4df);
+  box-shadow: 0 3px #f5dca6, 0 4px #c89c68, 0 6px 10px #723e3928;
+}
+.travel-modal .passport-copy > span, .travel-modal .passport-stop > .icon { color: var(--caption) }
+.travel-modal .passport-stop.is-earned .passport-seal { border-color: #c15c5f; background: #ffe2ca }
+.travel-modal .is-earned .passport-mark { background: var(--peony) }
+.travel-modal .is-open .passport-mark { background: var(--jade) }
+.travel-modal .passport-mark .icon { display: block }
+
+/* Events and travel rewards. */
+.travel-modal .memory-card {
+  background: radial-gradient(circle at 50% 40%, #536699, #20264e 81%);
+  border: 2px solid #f5c679;
+  box-shadow: inset 0 0 0 2px #2a3560, inset 0 0 0 3px #f4c68185, 0 3px 0 #765275;
+}
+.travel-modal .memory-card.flipped {
+  background: linear-gradient(#fffced, #ffdfa8);
+  border-color: #e8ab69;
+  box-shadow: 0 3px 0 #a56f44;
+}
+.travel-modal .memory-card.matched { background: #d8f4de; border-color: #409887; box-shadow: 0 3px 0 #176b6b }
+.travel-modal .yut-board {
+  background: radial-gradient(ellipse, #4c5183 12%, #283457 82%);
+  border: 5px solid #ad633c;
+  box-shadow: inset 0 0 0 2px #f4c676, 0 3px #743f35;
+}
+.travel-modal .yut-space { background: #404876; border-color: #dfa968; color: #ffda94 }
+.travel-modal .yut-space.current { background: #fff2c0; border-color: #ff9b59; box-shadow: 0 0 0 2px #ffde88, 0 0 15px #ffba6480 }
+.travel-modal .yut-center b { color: #ffedc0 }
+.travel-modal .yut-center > .event-sprite { height: 69%; width: 90% }
+.travel-modal :is(.pass-banner, .album-banner) { padding: 8px; gap: 10px; text-align: left }
+.travel-modal .pass-banner {
+  background: linear-gradient(120deg, #ffe9ae, #ffd9b7 60%, #feb7aa);
+  border: 1px solid #dd985f;
+  box-shadow: inset 0 2px #fff5c9, 0 2px #d1a467;
+}
+.travel-modal .pass-banner strong { color: #762d40 }
+.travel-modal .pass-banner p { color: #72402c }
+.travel-modal .modal-body .pass-head { color: var(--indigo); font-size: 13px }
+.travel-modal .pass-tier > b { color: #fff4ce; background: #394375; border-color: #161f49; line-height: 1; display: grid; place-items: center }
+.travel-modal .pass-claim { opacity: 1; color: #5a4752 }
+.travel-modal .pass-claim.premium { background: linear-gradient(#ffe8d1, #ffd5c1); color: #823a50; border-color: #df9e84 }
+.travel-modal .pass-claim.premium .icon-lock { width: 15px; height: 15px }
+.travel-modal .modal-body .album-card strong {
+  font-size: 13px;
+  min-height: 33px;
+  display: grid;
+  place-items: center;
+  line-height: 1.18;
+}
+.travel-modal .album-grid { gap: 12px 8px; margin-top: 9px }
+.travel-modal .album-card .album-claim { min-height: 35px }
+.travel-modal .album-card { padding: 6px 5px 8px }
+
+/* Exchanges and settings. */
+.travel-modal .offer-card { padding: 10px; gap: 8px }
+.travel-modal .modal-body .offer-card strong { font-size: 16px }
+.travel-modal .offer-card > b {
+  background: linear-gradient(#59669b, #303962);
+  border-color: #283058;
+  box-shadow: 0 2px 0 #181e44;
+  color: #fff8df;
+  text-shadow: 0 1px #141736;
+}
+.travel-modal .offer-rewards .reward-token > b { color: var(--caption); font-size: 14px }
+.travel-modal .offer-card:disabled { opacity: .75 }
+.travel-modal .shop-option:disabled { opacity: 1 }
+.travel-modal .shop-option .reward-token b { color: inherit }
+.travel-modal .shop-option .pink-button {
+  background: linear-gradient(#d85479, #aa3656);
+  border-color: #87234b;
+  text-shadow: 0 1px #7c2047;
+  box-shadow: inset 0 2px #ffafbb, 0 3px #882042;
+}
+.travel-modal .settings-row { border-color: #debd98; gap: 7px; padding: 13px 0 }
+.travel-modal .settings-row > b { color: var(--jade); font-size: 19px }
+.travel-modal .setting-choice { font-size: 14px; min-height: 42px }
+.travel-modal .sound-switch { background: #c7bfbd; border-color: #837c86; box-shadow: inset 0 2px 2px #362d573d }
+.travel-modal .sound-switch.on { background: #159584; border-color: #126764 }
+.travel-modal .sound-switch > span { background: linear-gradient(#fffefa, #ffdfb6); box-shadow: 0 2px #45214452 }
+.travel-modal .help-steps li > b { background: var(--indigo); box-shadow: 0 2px #d4a155 }
+.travel-modal .help-steps strong { font-size: 16px }
+.save-conflict {
+  color: #252c52;
+  background: #fff4dc;
+  border-color: #ffd993;
+  box-shadow: 0 0 0 3px #26325e, 0 8px 40px #09081da1;
+}
+.save-conflict::backdrop { background: #0d10318f }
+
+@media (max-width: 370px) {
+  .travel-modal .modal-header { min-height: 56px; padding: 12px 45px 14px }
+  .travel-modal .modal-header .panel-back { left: 6px }
+  .travel-modal .modal-header .modal-close { right: 6px }
+  .travel-modal .modal-header::after, .travel-modal .modal-header::before { opacity: .35 }
+  .travel-modal :is(.era-card, .offer-card) { padding: 7px 6px; gap: 6px; min-height: 87px }
+  .travel-modal :is(.era-card, .offer-card) > span { width: 53px; height: 61px }
+  .travel-modal .modal-body .offer-card strong { font-size: 14px }
+  .travel-modal .offer-rewards { gap: 3px }
+  .travel-modal .pass-head, .travel-modal .pass-tier { grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr); gap: 6px }
+  .travel-modal .pass-tier > b { height: 24px; width: 24px }
+  .travel-modal .pass-claim { gap: 2px; padding-inline: 1px }
+  .travel-modal .pass-claim .reward-token { gap: 1px }
+  .travel-modal .pass-claim .reward-token > .ui-sprite { width: 19px; height: 22px }
+  .travel-modal .quest-card, .travel-modal .mission-row { padding: 9px 6px; gap: 6px }
+  .travel-modal .quest-card .quest-image, .travel-modal .mission-row .task-picture { width: 36px; height: 40px }
+  .travel-modal .mission-row { grid-template-columns: 36px minmax(0, 1fr) auto }
+  .travel-modal .modal-body .quest-claim { min-width: 52px }
+  .travel-modal .mission-clock { font-size: 16px }
+  .travel-modal .mission-clock span { font-size: 13px }
+  .travel-modal .character-grid, .travel-modal .inventory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .travel-modal .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .travel-modal .collection-icon-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)) }
+  .travel-modal .yut-board { gap: 6px }
+  .travel-modal .memory-grid { gap: 9px 6px }
+  .travel-modal .memory-card { padding: 2px }
+  .travel-modal .crate-grid { gap: 13px 8px }
+  .travel-modal .crate-card { padding: 15px 2px 5px }
+  .travel-modal .crate-card .generator-art { height: clamp(56px, 18vw, 71px) }
+  .travel-modal .crate-info { width: 28px; height: 28px }
+  .travel-modal .crate-card .crate-info > svg { width: 19px; height: 19px }
+  .travel-modal .evolution-step { padding: 5px 4px 14px }
+}
+@media (max-width: 325px) {
+  .travel-modal .inventory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .travel-modal .collection-icon-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)) }
+  .travel-modal .favorite-recipe { margin-inline: auto }
+  .travel-modal .event-hero { width: 134px; height: 132px }
+  .travel-modal .help-steps strong { font-size: 15px }
+  .travel-modal .detail-level { font-size: 17px }
+  .travel-modal .modal-body .pass-head { font-size: 12px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .travel-modal .modal-body button { transition: box-shadow .16s ease, transform .12s ease }
+  .travel-modal .sound-switch > span { transition: transform .19s ease-out }
+  .travel-modal .evolution-step.current > small { animation: stage-sparkle 3s ease-in-out infinite }
+  @keyframes stage-sparkle {
+    0%, 32%, 100% { box-shadow: 0 0 0 0 #ff9d4600 }
+    14% { box-shadow: 0 0 0 3px #ff9d4666 }
+  }
+}

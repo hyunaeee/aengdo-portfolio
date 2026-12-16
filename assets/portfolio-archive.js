@@ -95,8 +95,8 @@
   "imageWidth": 900,
   "imageHeight": 560,
   "imageAlt": {
-    "ko": "실제 합성 보드를 휴대폰 프레임에 담은 Fall in Korea 브라우저 게임",
-    "en": "The actual Fall in Korea merge board presented in a phone frame"
+    "ko": "등불을 든 아기 호랑이와 까치가 등장하는 폴 인 코리아의 달빛 축제 포스터",
+    "en": "The Fall in Korea moonlit festival poster with a tiger cub, a lantern and a magpie"
   },
   "stack": [
     "Codex",

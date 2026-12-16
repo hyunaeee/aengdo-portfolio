@@ -1,0 +1,201 @@
+@import url('./festival-board.css');
+/* Lantern festival. Layout coordinates refer to a 450 x 980 portrait stage. */
+:root {
+  --lacquer:#15203f;
+  --brass:#e4aa59;
+  --silk:#fff1c3;
+  --ink:#2a2546;
+  --rim:inset 0 2px 1px #fff5cd40,0 0 0 1.5px #633826,0 3px 0 1px #45212c,0 5px 8px #0a0e295e;
+  --iris:linear-gradient(170deg,#454d7a,#222d55 62%,#19234b);
+  --jade:linear-gradient(#4ed8b7,#20aa97 48%,#098274);
+  background:#0c1634;
+}
+body::before {
+ background:linear-gradient(#0b1039aa,#080c23ad),url('../assets/festival-moon.webp') center / cover;
+ filter:blur(12px);transform:scale(1.05)
+}
+body::after { background:radial-gradient(ellipse,#0c193200 25%,#0a0d278f) }
+.game-shell { background:#172342;box-shadow:0 0 0 1px #efc97b55,0 26px 90px #050c29 }
+.game-shell button { -webkit-user-select:none;user-select:none }
+.game-shell button:focus-visible { outline:3px solid #fef58c;outline-offset:2px }
+.game-shell button:active:not(:disabled) { filter:brightness(1.12);scale:.96 }
+.game-shell button.board-cell:active { scale:1 }
+.game-shell button:disabled { cursor:default }
+.air {position:absolute;pointer-events:none;inset:0 auto auto 0;width:100%;height:auto;z-index:7}
+.board-screen .air {z-index:1}
+.festival-intro {background:#101d4f url('../assets/festival-cover.webp') center / cover}
+.festival-intro::before {
+ content:'';position:absolute;inset:0;
+ background:radial-gradient(ellipse 23% 15% at 78% 64%,#ffbb512a,transparent),linear-gradient(transparent 77%,#0b10368c);
+}
+.cover-emblem,.travel-wordmark .festival-logo {
+ display:block;background:url('../assets/festival-logo.webp') center / contain no-repeat
+}
+.cover-emblem { position:absolute;left:11%;top:6%;width:78%;height:18%;filter:drop-shadow(0 8px 10px #05082e88) }
+.game-shell .language-button,.game-shell .round-button {
+ display:grid;place-items:center;position:relative;
+ width:42px;height:42px;margin:0;padding:0;border:2px solid #f8d38c;border-radius:50%;
+ background:var(--iris);color:var(--silk);font-size:13px;
+ box-shadow:var(--rim);filter:none;text-shadow:0 1px 1px #161330;
+}
+.game-shell .language-button:lang(en){font-size:11px}
+.game-shell .round-button .icon {width:22px;height:22px}
+.game-shell .shop-orb { background:linear-gradient(#fff6b3,#ffb352); }
+.game-shell .shop-orb .event-sprite {width:38px;height:38px;transform:translateY(-1px) scale(1.21)}
+.festival-intro .language-button {position:absolute;top:18px;right:17px;z-index:9}
+.game-shell .moon-play,.home-nav .play-travel {
+ display:flex;align-items:center;justify-content:center;gap:6px;
+ color:#fff9d9;border-radius:39px;border:3px solid #fff1b1;
+ background:linear-gradient(#ff9f5d,#fb6445 47%,#e53a33 52%,#ce282d);
+ box-shadow:0 0 0 2px #ad5427,0 5px 0 2px #91272b,inset 0 2px 1px #ffeda0,inset 0 -3px 0 #a32024,0 10px 17px #1306167a;
+ text-shadow:0 2px 0 #951d22,0 1px 6px #c13620;
+ font-size:23px;letter-spacing:.2px;
+}
+.moon-play{position:absolute;z-index:8;bottom:59px;left:95px;width:260px;height:76px;padding:0 6px 2px 0}
+.moon-play .icon,.home-nav .play-travel .icon{
+ width:31px;height:31px;fill:currentColor;stroke:currentColor;stroke-width:1.8;
+ filter:drop-shadow(0 2px 0 #ab3426)
+}
+.moon-play::after,.play-travel::after {
+ content:'';position:absolute;width:15px;height:21px;right:11px;top:3px;
+ background:#fffbcf;clip-path:polygon(50% 0,62% 39%,100% 50%,62% 61%,50% 100%,38% 61%,0 50%,38% 39%)
+}
+.game-top {top:9px;left:15px;right:15px;height:49px;align-items:center}
+.travel-wordmark {width:126px;height:57px;transform:none;filter:drop-shadow(0 3px 2px #0c0e28a8)}
+.travel-wordmark .festival-logo {width:100%;height:100%}
+.top-actions { gap:12px }
+/* Counters with a single continuous gold lip at the top. */
+.game-hud {
+ top:68px;height:54px;left:13px;right:13px;
+ display:grid;grid-template-columns:53px 1fr 1.07fr .95fr;gap:15px;align-items:center
+}
+.profile-frame {
+ width:53px;height:53px;background:linear-gradient(145deg,#fff8c6,#f2b15a);
+ border:2px solid #ffe79b;border-radius:50%;box-shadow:var(--rim)
+}
+.profile-frame>.character-sprite {transform:translate(0,-4%) scale(1.11)}
+.level-star {width:25px;height:25px;bottom:-9px;left:-4px}
+.level-star>.icon {width:31px;height:31px;fill:#bd3742;stroke:#ffda86;stroke-width:1.6}
+.level-star>b {font-size:13px;line-height:1;text-shadow:0 1px 1px #872622}
+.game-hud .resource {
+ width:100%;height:35px;min-width:0;margin:0;
+ color:#fff6df;background:linear-gradient(#101935f5,#212853fa);
+ border:1.6px solid #f1c47f;border-radius:30px;box-shadow:0 2px 0 #2c1a31de,inset 0 3px 3px #080b21aa;
+ padding:0 19px 0 25px;
+}
+.game-hud .resource>strong {
+ font:400 21px/1 Jua,'Noto Sans KR',sans-serif;color:#fffce5;
+ font-variant-numeric:tabular-nums;text-shadow:0 2px 1px #0c132b;
+}
+.game-hud .resource>.ui-sprite {width:41px;height:41px;left:-10px;top:-5px;filter:drop-shadow(0 2px 1px #0a1138)}
+.game-hud .energy-resource>.ui-sprite {width:43px;height:48px;top:-9px;left:-12px}
+.game-hud .coins-resource {padding:0 4px 0 27px}
+.game-hud .coins-resource>.ui-sprite {width:44px;left:-10px}
+.game-hud .gems-resource>.ui-sprite {width:38px;left:-10px}
+.resource .green-plus {
+ display:grid;place-items:center;width:22px;height:22px;right:3px;top:5px;
+ background:var(--jade);border:1.5px solid #a4f4d2;box-shadow:0 1px 0 #065259,inset 0 1px 1px #b2ffe8
+}
+.green-plus::after,.green-plus::before {content:'';position:absolute;width:12px;height:3px;background:white;border-radius:3px}
+.green-plus::after {transform:rotate(90deg)}
+.resource small {top:32px;left:22px;right:18px;padding-top:1px;background:#171f48e8;color:#ffde95;font-size:12px;line-height:16px;text-shadow:none}
+.resource .available-reward,.game-shell .event-dot,.game-shell .orb-count {
+ display:grid;place-items:center;line-height:1;background:linear-gradient(#ff9985,#e03b4c 63%,#bb273b);
+ border:2px solid #fff1b3;color:#fffce1;font:400 14px/1 Jua,sans-serif;
+ min-width:22px;height:22px;box-shadow:0 2px 2px #6c243d;text-shadow:0 1px 0 #b2323a
+}
+/* Home map: mist, dotted trails, lacquer seals, and glowing paper balloons. */
+.home-screen::before {height:214px;background:linear-gradient(#0f173ad9,#12204377 58%,transparent)}
+.home-screen .map-viewport {
+ -webkit-mask-image:linear-gradient(transparent 5%,#000 19%, #000 90%,transparent);
+ mask-image:linear-gradient(transparent 5%,#000 19%, #000 90%,transparent)
+}
+.home-screen::after {height:185px;background:linear-gradient(transparent,#1015348a 35%,#101938ef 85%,#131736)}
+.home-screen .travel-world {
+ height:2080px;min-height:2080px;
+ background:#0e1a4b url('../assets/festival-village.webp') 50% 50% / 100% 100% no-repeat
+}
+.travel-world::before {
+ height:100%;background:linear-gradient(180deg,#12185015,#21164b16 68%,#13204b12);
+ z-index:0;pointer-events:none;
+}
+.festival-path {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round}
+.festival-path path {stroke:#5c31564d;stroke-width:12px;stroke-dasharray:1 19}
+.festival-path path+path {stroke:#fff2bf;stroke-width:7px}
+.festival-path .visited path {stroke:#04756ad9}
+.festival-path .visited path+path {stroke:#96ffdc}
+.home-screen .map-node {width:150px;height:138px;transform:translate(-50%,-79%)}
+.home-screen .map-node>.building-sprite {width:100%;height:95%;filter:drop-shadow(0 4px 3px #381b3b99)}
+.home-screen .map-node.built::before,.home-screen .map-node.available::before {
+ content:'';position:absolute;bottom:4px;left:5%;width:90%;height:49%;
+ background:radial-gradient(ellipse,#ffefaeb3,#f8ba4677 65%,#ffd875 70%,transparent 71%);
+ border-radius:50%;box-shadow:0 0 18px #ffbd51;
+}
+.home-screen .map-node.locked .future-stop {
+ width:94px;left:28px;top:24px;height:88px;opacity:.85;filter:grayscale(.32) brightness(.78) drop-shadow(0 3px 2px #11133288);
+}
+.home-screen .map-node.locked .map-mist {
+ z-index:1;left:-52px;bottom:-11px;width:251px;height:146px;
+ opacity:.46;filter:hue-rotate(26deg) saturate(1.4)
+}
+.map-node.locked .node-label {
+ bottom:13px;min-width:51px;height:27px;padding:0 9px;
+ color:#fff4dc;background:linear-gradient(#53608b,#333b60);border:1.5px solid #fff4d1;
+ box-shadow:0 2px 0 #352d4e,0 3px 7px #14153545;gap:5px;font-size:14px
+}
+.map-node.locked .node-label .icon {width:13px;height:13px;color:#ffdc8d}
+.map-node.built .node-label,.available .node-label {
+ color:#fffadd;background:var(--jade);border:2px solid #ffe6ab;box-shadow:0 2px 0 #184959,0 3px 6px #29214255
+}
+.map-node.available .node-label {font-size:16px;height:30px;padding-inline:14px}
+.map-node.available .building-foundation {
+ left:22px;bottom:24px;border-color:#fef3b5;background:#dda05f;
+ box-shadow:0 4px 0 #9c5143,0 7px 8px #412b3244
+}
+.building-foundation>.icon {top:-34px;border-radius:50%;color:#642d2d;background:linear-gradient(#ffeb8a,#fc9549);border-color:#fff1c6}
+.home-screen .map-friend {right:-27px;bottom:-4px;width:84px;height:91px;transform:rotate(4deg);filter:drop-shadow(0 5px 3px #4a222b91)}
+.home-screen .map-sea-glint {left:151px;top:1595px;width:45px;box-shadow:-7px 105px 0 #fffef978,32px -157px 0 #fffef9b8}
+.sky-lights {position:absolute;inset:0;pointer-events:none}
+.sky-lights i {
+ position:absolute;left:21%;top:90%;height:25px;width:21px;
+ background:radial-gradient(ellipse at 48% 87%,#fffedf 10%,#ffce42 39%,#f7502d 90%);
+ clip-path:polygon(0 5%,25% 0,91% 5%,100% 12%,85% 94%,59% 100%,23% 96%,13% 93%);
+ border-radius:5px
+}
+.sky-lights i:nth-child(2){left:76%;top:65%;scale:.7;animation-delay:-7s}
+.sky-lights i:nth-child(3){left:27%;top:38%;scale:.8;animation-delay:-5s}
+.home-screen .era-ribbon {
+ top:146px;gap:9px;min-width:205px;width:max-content;height:39px;padding:2px 18px;
+ border:2px solid #f9cc7d;border-radius:10px;background:var(--iris);
+ color:var(--silk);box-shadow:var(--rim);text-shadow:0 2px 0 #152143
+}
+.era-ribbon::after,.era-ribbon::before {
+ content:'';position:absolute;top:10px;width:13px;height:13px;
+ background:linear-gradient(120deg,#fff0a2,#de9253);transform:rotate(45deg);
+ box-shadow:inset 0 0 0 3px #e9ab66,inset 0 0 0 4px #976334;border:1px solid #532f3b
+}
+.era-ribbon::after{left:-8px}.era-ribbon::before{right:-8px}
+.era-ribbon strong {font-size:18px}
+.era-ribbon b {font-size:11px;color:#ffcc82}
+.event-rail {top:214px;gap:17px}
+.left-rail{left:11px}.right-rail{right:11px}
+.travel-event {filter:drop-shadow(0 3px 2px #1a143b70)}
+.travel-event-art {
+ top:2px;left:4px;width:60px;height:60px;border-radius:50%;border:2px solid #ffe4a4;
+ background:radial-gradient(ellipse at 50% 45%,var(--event-main),#3b315b 85%);
+ box-shadow:0 0 0 1px #713f43,0 2px 3px #311a4299,inset 0 1px 0 #ffffcea8
+}
+.travel-event-art>.event-sprite {transform:translateY(-3px) scale(1.09);filter:drop-shadow(0 2px 2px #26113975)}
+.travel-event-ribbon {top:53px;height:24px;border:1.5px solid #ffdc8c;border-radius:10px;font-size:11px;font-weight:800;background:var(--iris);color:#fff6dd;text-shadow:0 1px 1px #09152e;box-shadow:0 2px 1px #42223e94}
+.home-nav {left:16px;right:16px;bottom:43px;align-items:center;gap:13px;height:71px}
+.game-shell .nav-orb,.home-nav>.nav-orb:nth-child(n){
+ width:59px;height:59px;margin:0;border:2px solid #ffdc98;
+ background:radial-gradient(ellipse at 40% 10%,#5e6894,#2c3e69 65%,#142144);
+ box-shadow:var(--rim)
+}
+.game-shell .nav-orb>.ui-sprite,.game-shell .nav-orb>.event-sprite {left:5%;top:-3%;height:99%;width:90%;transform:none;filter:drop-shadow(0 2px 2px #171c4469)}
+.home-nav .play-travel {margin-left:auto;height:66px;width:177px;padding:0 8px 2px 0;gap:5px;font-size:24px}
+.home-nav .play-travel:before{display:none}
+.home-xp {bottom:13px;width:68%;left:16%;height:16px;background:#101633;border:1px solid #d99a59}
+.home-xp span {background:linear-gradient(#ffe587,#fca154)}
+.home-xp>b {line-height:14px;font-size:12px;font-family:Jua,sans-serif;font-weight:400;text-shadow:0 1px 0 #403154}
