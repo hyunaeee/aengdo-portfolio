@@ -49,7 +49,7 @@ function workerHarness({ savedImage, fetchImage, cacheUnavailable = false, failC
       addEventListener(type, handler) { handlers.set(type, handler); },
     },
     caches: {
-      async keys() { return ['unrelated', 'morning-merge-v8', 'morning-merge-v9', lifecycle.name]; },
+      async keys() { return ['unrelated', 'morning-merge-v9', 'morning-merge-v10', lifecycle.name]; },
       async delete(name) { lifecycle.deleted.push(name); },
       async open(name) {
         lifecycle.name = name;
@@ -170,7 +170,7 @@ test('failed upgrades keep the working worker active; optional font failures do 
   assert.equal(game.entries.has('/fonts/missing.woff2'), false);
   await game.run('activate');
   assert.equal(game.lifecycle.claimed, true);
-  assert.deepEqual(game.lifecycle.deleted, ['morning-merge-v8', 'morning-merge-v9']);
+  assert.deepEqual(game.lifecycle.deleted, ['morning-merge-v9', 'morning-merge-v10']);
 });
 
 test('offline reload supports navigation parameters, gameplay, guide and passport assets', async () => {
@@ -178,8 +178,8 @@ test('offline reload supports navigation parameters, gameplay, guide and passpor
   await game.run('install');
   const page = await game.load('/index.html?lang=en', 'document');
   assert.equal(await page.text(), '/');
-  for (const art of ['cover','logo','village','moon']) {
-    const path = '/assets/festival-' + art + '.webp';
+  for (const art of ['hanji-cover','festival-logo','festival-village','hanji-moon']) {
+    const path = '/assets/' + art + '.webp';
     assert.ok(game.lifecycle.added.includes(path), 'Missing offline artwork: '+path);
     assert.equal(await (await game.load(path+'?lang=ko','image')).text(), path);
   }

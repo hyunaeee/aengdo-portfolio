@@ -11,14 +11,14 @@ const dust=Array.from({length:39},(_,i)=>({
 function paint(t){
  if(screen==='cover'){
   // Light from the lantern and the glints on the gold lettering.
-  const light=ctx.createRadialGradient(345,624,0,345,624,94);
-  light.addColorStop(0,'rgba(255,221,110,.58)');
-  light.addColorStop(1,'rgba(255,162,32,0)');
+  const light=ctx.createRadialGradient(355,657,0,355,657,59);
+  light.addColorStop(0,'rgba(255,228,165,.49)');
+  light.addColorStop(1,'rgba(255,190,91,0)');
   ctx.save();
   ctx.globalCompositeOperation='screen';
   ctx.globalAlpha=.61+.23*Math.sin(t*3.4)+.14*Math.sin(t*7);
   ctx.fillStyle=light;
-  ctx.fillRect(250,530,190,190);
+  ctx.fillRect(295,597,120,120);
   ctx.restore();
   for(const [x,y,offset] of [[124,93,0],[247,207,1.5],[354,149,3.2]]){
    const r=Math.max(0,Math.cos(t*1.5+offset))**14*16;

@@ -7,7 +7,7 @@
 }
 .game-shell.board-screen .scene-background {
  inset:0 0 auto;height:357px;z-index:0;
- background:url('../assets/festival-moon.webp') center 0/100% 100% no-repeat;
+ background:url('../assets/hanji-moon.webp') center 0/100% 100% no-repeat;
 }
 .board-screen .scene-vignette {
  inset:0 0 auto;height:355px;z-index:1;pointer-events:none;

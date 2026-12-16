@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'morning-merge-';
 // Bump for each release that changes the offline snapshot, including artwork.
-const CACHE_NAME = `${CACHE_PREFIX}v10`;
+const CACHE_NAME = `${CACHE_PREFIX}v11`;
 importScripts('/fonts/offline.js');
 const APP_SHELL = [
   "/",
@@ -27,10 +27,10 @@ const APP_SHELL = [
   "/src/game-v4.css",
   "/src/game-v3.css",
   "/src/home-v4.css",
-  "/assets/festival-cover.webp",
+  "/assets/hanji-cover.webp",
   "/assets/festival-logo.webp",
   "/assets/festival-village.webp",
-  "/assets/festival-moon.webp",
+  "/assets/hanji-moon.webp",
   "/assets/hanok-scene.png",
   "/assets/korean-items-a.png",
   "/assets/korean-items-b.png",

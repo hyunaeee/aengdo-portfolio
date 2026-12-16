@@ -107,4 +107,4 @@ v4는 경계 정보를 `src/travel-sprite-data.js`에서 참조하고 `src/art-v
 
 ## Moonlit festival
 
-The current edition uses four original AI-generated WebP illustrations for the tiger and magpie cover, transparent title, moonlit market and village map. The files are in `game/assets/festival-*.webp`. The falling blossoms, fireflies, item arcs and reward effects run in code. Earlier travel map images are retained for reference.
+The current edition uses four original AI-generated WebP illustrations for the tiger and magpie cover, transparent title, moonlit market and village map. The cover and market now feature a blue silk cheongsachorong and smaller ivory hanji lights. The active files in `game/assets/` are `hanji-cover.webp`, `hanji-moon.webp`, `festival-logo.webp` and `festival-village.webp`. The falling blossoms, fireflies, item arcs and reward effects run in code. Earlier travel map images are retained for reference.

@@ -11,7 +11,7 @@
   background:#0c1634;
 }
 body::before {
- background:linear-gradient(#0b1039aa,#080c23ad),url('../assets/festival-moon.webp') center / cover;
+ background:linear-gradient(#0b1039aa,#080c23ad),url('../assets/hanji-moon.webp') center / cover;
  filter:blur(12px);transform:scale(1.05)
 }
 body::after { background:radial-gradient(ellipse,#0c193200 25%,#0a0d278f) }
@@ -23,10 +23,10 @@ body::after { background:radial-gradient(ellipse,#0c193200 25%,#0a0d278f) }
 .game-shell button:disabled { cursor:default }
 .air {position:absolute;pointer-events:none;inset:0 auto auto 0;width:100%;height:auto;z-index:7}
 .board-screen .air {z-index:1}
-.festival-intro {background:#101d4f url('../assets/festival-cover.webp') center / cover}
+.festival-intro {background:#101d4f url('../assets/hanji-cover.webp') center / cover}
 .festival-intro::before {
  content:'';position:absolute;inset:0;
- background:radial-gradient(ellipse 23% 15% at 78% 64%,#ffbb512a,transparent),linear-gradient(transparent 77%,#0b10368c);
+ background:radial-gradient(ellipse 16% 10% at 79% 67%,#ffe3b128,transparent),linear-gradient(transparent 77%,#0b10368c);
 }
 .cover-emblem,.travel-wordmark .festival-logo {
  display:block;background:url('../assets/festival-logo.webp') center / contain no-repeat
@@ -157,10 +157,10 @@ body::after { background:radial-gradient(ellipse,#0c193200 25%,#0a0d278f) }
 .home-screen .map-sea-glint {left:151px;top:1595px;width:45px;box-shadow:-7px 105px 0 #fffef978,32px -157px 0 #fffef9b8}
 .sky-lights {position:absolute;inset:0;pointer-events:none}
 .sky-lights i {
- position:absolute;left:21%;top:90%;height:25px;width:21px;
- background:radial-gradient(ellipse at 48% 87%,#fffedf 10%,#ffce42 39%,#f7502d 90%);
- clip-path:polygon(0 5%,25% 0,91% 5%,100% 12%,85% 94%,59% 100%,23% 96%,13% 93%);
- border-radius:5px
+ position:absolute;left:21%;top:90%;height:8px;width:8px;
+ background:radial-gradient(circle,#fffef4 22%,#ffec90 44%,transparent 72%);
+ box-shadow:0 0 10px 2px #ffe693bb;
+ border-radius:50%
 }
 .sky-lights i:nth-child(2){left:76%;top:65%;scale:.7;animation-delay:-7s}
 .sky-lights i:nth-child(3){left:27%;top:38%;scale:.8;animation-delay:-5s}
