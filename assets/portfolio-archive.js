@@ -118,6 +118,15 @@
     },
     {
       "label": {
+        "ko": "미니게임 20종 ↗",
+        "en": "PLAY 20 MINI GAMES ↗"
+      },
+      "url": "work/fall-in-korea/game/index.html?lang=ko&arcade=1",
+      "urlEn": "work/fall-in-korea/game/index.html?lang=en&arcade=1",
+      "kind": "demo"
+    },
+    {
+      "label": {
         "ko": "테스트 실행 기록 ↗",
         "en": "TEST RUN EVIDENCE ↗"
       },
