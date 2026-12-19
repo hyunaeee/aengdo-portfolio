@@ -28,7 +28,7 @@
     'Tracks people and line crossings. Three new clips cover perspective, occlusion and reappearance, comparing four detectors and three tracker settings. Synchronized videos, 63 runs and a missed-crossing case are published.'
   );
   const project = {
-    id: 'visioneye', number: '06', title: 'VisionEye', featured: false,
+    id: 'visioneye', number: '06', title: 'VisionEye',
     summary,
     status: L('AI · 모델 비교', 'AI · Model comparison'),
     role: L('영상 처리 · 추적·집계 · 비교 화면 · 검수', 'Video processing · tracking and counting · comparison UI · validation'),
@@ -38,9 +38,9 @@
     imageCaption: L('실제 비교 화면 · 웹은 저장된 결과를 재생하며 모델을 실행하지 않습니다.', 'Actual comparison UI · the website replays recorded results and does not run the model.'),
     labels: { decisions: L('판단', 'Decisions'), limits: L('한계', 'Limits') },
     metrics: [
-      { value: '1,083', label: L('보강 프레임', 'New source frames'), note: L('09.21 · 원본 3개 · 반복 제외', '09.21 · three source clips · repeats excluded') },
-      { value: '4', label: L('검출기', 'Detectors'), note: L('YOLO26n · v8n · 11n · RT-DETRv2-S', 'YOLO26n · v8n · 11n · RT-DETRv2-S') },
-      { value: '63', label: L('보강 실행', 'New runs'), note: L('검출 36회 · 캐시 추적 27회', '36 detector runs · 27 cached-tracker runs') }
+      { value: '5 / 5', label: L('ByteTrack·BoT-SORT 통과 집계', 'ByteTrack and BoT-SORT crossings'), note: L('보강 원근 영상 · 원본 검수 5건 · 3회 반복', 'Perspective clip · five reviewed crossings · three repeats') },
+      { value: '4 / 5', label: L('TrackTrack 통과 집계', 'TrackTrack crossings'), note: L('추적 ID는 12 → 5로 줄었지만 1건 누락', 'Track IDs fell from 12 to 5, yet one crossing was missed') },
+      { value: '63', label: L('보강 실행', 'New runs'), note: L('고유 1,083프레임 · 검출기 4개 36회 · 캐시 추적 27회', '1,083 unique frames · 36 runs across four detectors · 27 cached-tracker runs') }
     ],
     links,
     sections: [
