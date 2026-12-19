@@ -36,13 +36,18 @@ h2{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em}.work h
 .note{margin-top:48px}
 dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:16px clamp(16px,2.2vw,32px) 24px;background:#fff;color:inherit;overflow:auto}
 dialog[open]{display:flex;flex-direction:column;gap:12px}dialog::backdrop{background:#fff}
-.keys{display:flex;justify-content:flex-end;gap:20px}.keys button{min-height:44px;padding:0 4px}.keys button:last-child{font-weight:600}.keys button:hover{text-decoration:underline;text-underline-offset:4px}
-.stage{position:relative;flex:1 1 auto;min-height:260px;background:#0D0D0D}.stage>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.keys{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;background:#fff}
+.keys button{min-height:44px;padding:0 18px;border:1px solid #0D0D0D;border-radius:22px;font-size:15px;font-weight:500}.keys button:hover{background:#0D0D0D;color:#fff}
+#close{margin-right:auto;background:#0D0D0D;color:#fff}#close:hover{background:#3A3D42}#at{margin-right:6px}
+.view{--r:1.7778;--room:calc(100dvh - 164px);display:flex;flex-direction:column;gap:12px;width:min(100%,1600px,calc(var(--room)*var(--r)));margin:0 auto}
+.stage{position:relative;aspect-ratio:var(--r);background:#0D0D0D}.stage>*{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
 .about{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px}.about a{margin-left:auto;padding:11px 0;text-decoration:underline;text-underline-offset:4px}
 body.lock{overflow:hidden}
+@media(min-width:900px){.view.side{--room:calc(100dvh - 112px);flex-direction:row;align-items:flex-end;gap:28px;width:max-content;max-width:100%}.view.side .stage{flex:none;height:min(var(--room),960px)}.view.side .about{flex:none;width:300px;flex-direction:column;gap:6px;padding-bottom:4px}.view.side .about a{margin-left:0}}
 @media(max-width:720px){.wall{--h:88;gap:20px 10px}.tile{max-width:none}.tile.tall{flex-basis:calc((100% - 20px)/3 - 1px);max-width:calc((100% - 20px)/3)}.wall::after{display:none}
 .tile:not(.tall){flex:0 0 calc((100% - 10px)/2)}.cats{margin-top:56px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cats button{flex:none}
 .work.narrow{flex:0 0 60%}.about a{margin-left:0}}
+@media(max-width:899px){.view{--room:calc(100dvh - 236px);width:100%}.stage{width:min(100%,calc(var(--room)*var(--r)));margin:0 auto}}
 </style>
 </head>
 <body>
@@ -115,11 +120,11 @@ body.lock{overflow:hidden}
 </section>
 <p class="note mute">NC 게임 습작은 엔씨소프트가 공개한 공식 자료로 만든 지원용 비공식 습작이며, 공식 홍보물이 아닙니다. 일부 장면은 AI로 만들었습니다. 그 밖에 Smart Docent를 뺀 게임과 광고 브랜드는 모두 가상이며, 자체 제작 샘플입니다.</p>
 </main>
-<dialog aria-labelledby="t"><div class="keys"><button type="button" id="prev">이전</button><button type="button" id="next">다음</button><button type="button" id="close">닫기</button></div>
-<div class="stage"></div><div class="about"><h2 id="t"></h2><p id="k" class="mute"></p><p id="x"></p><a id="l" target="_blank" rel="noopener"></a></div></dialog>
+<dialog aria-labelledby="t"><div class="keys"><button type="button" id="close">← 목록</button><span id="at" class="num"></span><button type="button" id="prev">이전</button><button type="button" id="next">다음</button></div>
+<div class="view"><div class="stage"></div><div class="about"><h2 id="t"></h2><p id="k" class="mute"></p><p id="x"></p><a id="l" target="_blank" rel="noopener"></a></div></div></dialog>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
-const items=all('a.open'),dlg=$('dialog'),stage=$('.stage');
+const items=all('a.open'),dlg=$('dialog'),stage=$('.stage'),view=$('.view');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,hover=matchMedia('(hover: hover)').matches;
 let cur=-1,pushed=false;
 
@@ -132,13 +137,18 @@ if(hover)tiles.forEach(t=>{t.onmouseenter=()=>start(t);t.onmouseleave=()=>stop(t
 else{const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting?start(x.target):stop(x.target)),{rootMargin:'-49% 0px -49% 0px'});tiles.forEach(t=>io.observe(t))}
 
 const visible=()=>items.filter(a=>!a.hidden);
-function show(i){cur=i;const a=items[i],d=a.dataset;let el;
+// 보는 화면은 작품 모양을 따른다: 표지 그림의 비율로 먼저 잡고, 영상은 실제 크기를 읽어 맞춘다
+const fit=r=>{view.style.setProperty('--r',r);view.classList.toggle('side',r<1)};
+const shape=a=>{const im=a.querySelector('img');if(a.dataset.cat==='vr'&&innerWidth<=720)return .8;return im?im.getAttribute('width')/im.getAttribute('height'):16/9};
+function show(i){cur=i;const a=items[i],d=a.dataset;let el;fit(shape(a));
   tiles.forEach(stop);stage.replaceChildren();
-  if(d.show==='video'){el=document.createElement('video');el.controls=el.playsInline=el.autoplay=true;el.poster=a.querySelector('img').src;el.src=a.href}
+  if(d.show==='video'){el=document.createElement('video');el.controls=el.playsInline=el.autoplay=true;el.poster=a.querySelector('img').src;el.src=a.href;
+    el.onloadedmetadata=()=>el.videoWidth&&fit(el.videoWidth/el.videoHeight)}
   else if(d.show==='frame'){el=document.createElement('iframe');el.allow='autoplay; fullscreen; gyroscope; accelerometer';el.allowFullscreen=true;el.title=d.title;el.src=d.src}
   else{el=document.createElement('img');el.src=a.href;el.alt=d.title}
   if(d.show==='video')el.setAttribute('aria-label',d.title);
   stage.append(el);
+  const v=visible();$('#at').textContent=(v.indexOf(a)+1)+' / '+v.length;
   $('#t').textContent=d.title;$('#k').textContent=d.kind+' · '+d.len;$('#x').textContent=d.text||'';$('#x').hidden=!d.text;
   const l=$('#l');l.hidden=!d.link;if(d.link){l.href=d.link;l.textContent=d.go+' ↗'}
   if(!dlg.open){dlg.showModal();document.body.classList.add('lock')}}
@@ -153,6 +163,8 @@ document.addEventListener('click',ev=>{if(ev.metaKey||ev.ctrlKey||ev.shiftKey)re
 addEventListener('popstate',sync);
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);$('#close').onclick=close;
 dlg.addEventListener('cancel',ev=>{ev.preventDefault();close()});
+let down=null;dlg.addEventListener('pointerdown',ev=>{down=ev.target});
+dlg.addEventListener('click',ev=>{const t=ev.target;if(t===down&&(t===dlg||t===view||t.matches('.about,.keys')))close()});
 dlg.addEventListener('keydown',ev=>{if(ev.target.tagName==='VIDEO')return;if(ev.key==='ArrowLeft')step(-1);if(ev.key==='ArrowRight')step(1)});
 
 const picks=all('[data-pick]');
