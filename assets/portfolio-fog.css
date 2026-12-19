@@ -539,6 +539,7 @@ body[data-page=home] .site-footer{max-width:760px;margin:0 auto;padding:0 clamp(
 .stg-top h1{font-family:inherit;font-size:14px;line-height:22px;font-weight:500;letter-spacing:0}
 .stg-top h1 span{display:block;font-weight:400;color:var(--mute)}
 .stg-top nav{display:flex;flex-wrap:wrap;gap:0 22px}
+@media(max-width:480px){.stg-top nav{gap:0 16px}}
 .stg-top nav a,.stg-top nav button{padding:0 0 12px;text-decoration:none;line-height:22px}
 .stg-top nav a.stg-mute{color:var(--mute)}
 .stg-bottom{align-items:center;color:var(--mute)}
