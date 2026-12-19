@@ -104,7 +104,7 @@
           "ko": "새 3제어기 비교 원시 기록",
           "en": "Raw three-controller ablation"
         },
-        "url": "https://hyunaeee.github.io/aengdo-portfolio/work/motion-check/control-ablation.json",
+        "url": "https://aengdo.vercel.app/work/motion-check/control-ablation.json",
         "kind": "source"
       },
       {
@@ -112,7 +112,7 @@
           "ko": "원래 160개 제어 평가",
           "en": "Original 160 controller evaluations"
         },
-        "url": "https://hyunaeee.github.io/aengdo-portfolio/work/motion-check/control-original.json",
+        "url": "https://aengdo.vercel.app/work/motion-check/control-original.json",
         "kind": "source"
       },
       {
@@ -120,7 +120,7 @@
           "ko": "실제 영상 8개 평가",
           "en": "Eight real-footage evaluations"
         },
-        "url": "https://hyunaeee.github.io/aengdo-portfolio/work/motion-check/human-evaluation.json",
+        "url": "https://aengdo.vercel.app/work/motion-check/human-evaluation.json",
         "kind": "source"
       },
       {
@@ -128,7 +128,7 @@
           "ko": "평가 프로토콜",
           "en": "Research and evaluation protocol"
         },
-        "url": "https://hyunaeee.github.io/aengdo-portfolio/work/motion-check/research-protocol-v2.md",
+        "url": "https://aengdo.vercel.app/work/motion-check/research-protocol-v2.md",
         "kind": "source"
       },
       {
@@ -136,7 +136,7 @@
           "ko": "V2 논문·공식 문서",
           "en": "V2 primary research sources"
         },
-        "url": "https://hyunaeee.github.io/aengdo-portfolio/work/motion-check/sources-v2.json",
+        "url": "https://aengdo.vercel.app/work/motion-check/sources-v2.json",
         "kind": "source"
       },
       {
@@ -294,7 +294,7 @@
               "ko": "8개 전 사례 기록",
               "en": "All eight case records"
             },
-            "url": "https://hyunaeee.github.io/aengdo-portfolio/work/motion-check/human-evaluation.json",
+            "url": "https://aengdo.vercel.app/work/motion-check/human-evaluation.json",
             "kind": "source"
           },
           {
@@ -302,7 +302,7 @@
               "ko": "자료와 라벨 검수",
               "en": "Data and annotation review"
             },
-            "url": "https://hyunaeee.github.io/aengdo-portfolio/work/motion-check/human-data-review.md",
+            "url": "https://aengdo.vercel.app/work/motion-check/human-data-review.md",
             "kind": "source"
           }
         ]
@@ -361,7 +361,7 @@
               "ko": "사후 수정 8개 원시 결과",
               "en": "All eight post-hoc repair outcomes"
             },
-            "url": "https://hyunaeee.github.io/aengdo-portfolio/work/motion-check/human-posthoc.json",
+            "url": "https://aengdo.vercel.app/work/motion-check/human-posthoc.json",
             "kind": "source"
           }
         ]
@@ -509,7 +509,7 @@
               "ko": "새 240개 평가 요약",
               "en": "Fresh 240-evaluation summary"
             },
-            "url": "https://hyunaeee.github.io/aengdo-portfolio/work/motion-check/control-ablation.json",
+            "url": "https://aengdo.vercel.app/work/motion-check/control-ablation.json",
             "kind": "source"
           },
           {
@@ -517,7 +517,7 @@
               "ko": "물리 제어 상세 보고서",
               "en": "Detailed control report"
             },
-            "url": "https://hyunaeee.github.io/aengdo-portfolio/work/motion-check/control-report.md",
+            "url": "https://aengdo.vercel.app/work/motion-check/control-report.md",
             "kind": "source"
           }
         ]
@@ -549,7 +549,7 @@
               "ko": "독립 구현 점검 JSON",
               "en": "Independent implementation audit"
             },
-            "url": "https://hyunaeee.github.io/aengdo-portfolio/work/motion-check/control-sanity.json",
+            "url": "https://aengdo.vercel.app/work/motion-check/control-sanity.json",
             "kind": "source"
           },
           {
@@ -557,7 +557,7 @@
               "ko": "원래 160개 평가 보존본",
               "en": "Preserved original 160 evaluations"
             },
-            "url": "https://hyunaeee.github.io/aengdo-portfolio/work/motion-check/control-original.json",
+            "url": "https://aengdo.vercel.app/work/motion-check/control-original.json",
             "kind": "source"
           }
         ]
@@ -589,7 +589,7 @@
               "ko": "7개 1차 자료와 구현 경계",
               "en": "Seven primary sources and implementation boundaries"
             },
-            "url": "https://hyunaeee.github.io/aengdo-portfolio/work/motion-check/sources-v2.json",
+            "url": "https://aengdo.vercel.app/work/motion-check/sources-v2.json",
             "kind": "source"
           },
           {
@@ -763,7 +763,7 @@
           "ko": "새 3제어기 비교 원시 기록",
           "en": "Raw three-controller ablation"
         },
-        "url": "https://hyunaeee.github.io/aengdo-portfolio/work/motion-check/control-ablation.json",
+        "url": "https://aengdo.vercel.app/work/motion-check/control-ablation.json",
         "kind": "source"
       },
       {
@@ -771,7 +771,7 @@
           "ko": "원래 160개 제어 평가",
           "en": "Original 160 controller evaluations"
         },
-        "url": "https://hyunaeee.github.io/aengdo-portfolio/work/motion-check/control-original.json",
+        "url": "https://aengdo.vercel.app/work/motion-check/control-original.json",
         "kind": "source"
       },
       {
@@ -779,7 +779,7 @@
           "ko": "실제 영상 8개 평가",
           "en": "Eight real-footage evaluations"
         },
-        "url": "https://hyunaeee.github.io/aengdo-portfolio/work/motion-check/human-evaluation.json",
+        "url": "https://aengdo.vercel.app/work/motion-check/human-evaluation.json",
         "kind": "source"
       },
       {
@@ -787,7 +787,7 @@
           "ko": "평가 프로토콜",
           "en": "Research and evaluation protocol"
         },
-        "url": "https://hyunaeee.github.io/aengdo-portfolio/work/motion-check/research-protocol-v2.md",
+        "url": "https://aengdo.vercel.app/work/motion-check/research-protocol-v2.md",
         "kind": "source"
       },
       {
@@ -795,7 +795,7 @@
           "ko": "V2 논문·공식 문서",
           "en": "V2 primary research sources"
         },
-        "url": "https://hyunaeee.github.io/aengdo-portfolio/work/motion-check/sources-v2.json",
+        "url": "https://aengdo.vercel.app/work/motion-check/sources-v2.json",
         "kind": "source"
       },
       {

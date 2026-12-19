@@ -2,7 +2,7 @@
 
 AI 엔지니어 채용을 위한 한·영 포트폴리오입니다. 대표 사례의 문제, 본인 역할, 설계 선택, 평가 근거와 공개 범위를 연결합니다.
 
-- [포트폴리오](https://hyunaeee.github.io/aengdo-portfolio/portfolio.html) · [English](https://hyunaeee.github.io/aengdo-portfolio/en.html)
+- [포트폴리오](https://aengdo.vercel.app/portfolio.html) · [English](https://aengdo.vercel.app/en.html)
 - 대표 사례: **MED-RAG → Terracotta → Meeting Assistant → MED-RAG Serving Lab**
 - **Anatomy Atlas**: 실제 전체 구조 / 계통 분해 캡처 비교와 라이브 링크
 - **Archive**: 프로젝트 검색·분야·라이브 필터. **Vision Lab**은 관계 인식, 동작 비교, 물리 제어, 3D 추적, DeepLabCut 키포인트·포즈 추정의 다섯 실험을 하나의 항목으로 소개합니다. **VisionEye**는 원본·분석 비교와 실제 실행 기록, 생성 영상 검수 및 미실행 다음 실험을 소개합니다. **Venue Atlas**는 세 공연장의 3D 투어, 문·조명·관객 조작과 ZIP 다운로드를 소개합니다. 실제 Blender 렌더와 한·영 기능·재구성 범위를 함께 제공합니다. **Golden Drive**, **B737-8 3D Explorer**, **Modely · 모델리**와 기존 작업도 유지합니다.
@@ -15,7 +15,7 @@ AI 엔지니어 채용을 위한 한·영 포트폴리오입니다. 대표 사�
 
 ## MED-RAG Serving Lab 실행 기록
 
-[실행 기록 탐색](https://hyunaeee.github.io/aengdo-portfolio/work/serving-lab/)에서 구현한 5개 모듈, 12개 합성 품질 사례, 실제 HTTP 정상·과부하·장애·복구 기록을 확인할 수 있습니다. 31개 Python 테스트와 14개 rehearsal 계약을 확인했습니다. 모델 inference·GPU 성능과 실제 배포 롤백은 미측정이며, 웹은 저장된 검증 결과를 탐색합니다.
+[실행 기록 탐색](https://aengdo.vercel.app/work/serving-lab/)에서 구현한 5개 모듈, 12개 합성 품질 사례, 실제 HTTP 정상·과부하·장애·복구 기록을 확인할 수 있습니다. 31개 Python 테스트와 14개 rehearsal 계약을 확인했습니다. 모델 inference·GPU 성능과 실제 배포 롤백은 미측정이며, 웹은 저장된 검증 결과를 탐색합니다.
 
 ## 편집과 실행
 
@@ -26,6 +26,8 @@ python -m http.server 8765
 ```
 
 `assets/portfolio-content.js`의 한·영 데이터를 수정한 뒤 빌드합니다. 기존 아카이브 데이터는 `assets/portfolio-archive.js`, VisionEye 사례와 카드는 `assets/portfolio-visioneye.js`에서 함께 관리합니다. 빌드는 홈, 아카이브, Creative, 사례의 한·영 정적 HTML과 sitemap을 생성합니다. 생성된 HTML도 커밋하므로 GitHub Pages에서 별도 빌드 서버 없이 제공합니다. 웹과 PDF가 같은 콘텐츠를 사용합니다. `featured: false`인 사례는 홈 대표 작업에서 제외합니다. 하위 사례의 `parentCase`는 상위 사례로 돌아가는 링크를 지정합니다.
+
+공식 주소는 https://aengdo.vercel.app/ 입니다. 이전 주소(hyunaeee.github.io/aengdo-portfolio/)도 계속 열리며, 열면 같은 페이지의 공식 주소로 넘어갑니다. 넘기는 코드는 `scripts/host-forward.cjs`에 있고 빌드가 각 페이지에 넣습니다. HTML 페이지를 손으로 새로 추가했다면 `node scripts/host-forward.cjs`를 실행합니다.
 
 ## Vision Lab
 
@@ -78,7 +80,7 @@ Hyunae Park · hyunaeee@gmail.com
 
 ## Golden Drive
 
-[다른 작업들 · Golden Drive](https://hyunaeee.github.io/aengdo-portfolio/archive.html#golden-drive)의 Play 분류에 실제 게임 캡처와 한국어·영어 소개를 게시했습니다. 15개 차량 설정, 뉴욕·서울 2개 도시, 6개 코스와 AI 경쟁 차량 4대, 120Hz 물리·경주 규칙·최적화의 구현 범위를 정리합니다. 2026년 11월의 2.0에서 더한 산책 모드(광화문·경주·부산, 동물 캐릭터 8종, 몸짓으로만 만나는 무작위 짝짓기, 113개 테스트)도 함께 소개하며, 만든 과정은 [Devlog 글](https://aengdo-devlog.vercel.app/posts/golden-drive-walk/)에 적었습니다.
+[다른 작업들 · Golden Drive](https://aengdo.vercel.app/archive.html#golden-drive)의 Play 분류에 실제 게임 캡처와 한국어·영어 소개를 게시했습니다. 15개 차량 설정, 뉴욕·서울 2개 도시, 6개 코스와 AI 경쟁 차량 4대, 120Hz 물리·경주 규칙·최적화의 구현 범위를 정리합니다. 2026년 11월의 2.0에서 더한 산책 모드(광화문·경주·부산, 동물 캐릭터 8종, 몸짓으로만 만나는 무작위 짝짓기, 113개 테스트)도 함께 소개하며, 만든 과정은 [Devlog 글](https://aengdo-devlog.vercel.app/posts/golden-drive-walk/)에 적었습니다.
 
 현재 공개 범위는 프로젝트 소개와 화면 이미지입니다. 게임 소스와 3D 에셋, 플레이 데모는 이 저장소에 포함하지 않습니다. 대표 이미지는 산책 모드의 경주 화면입니다. 화면의 캐릭터와 건물은 그림 한 장에서 AI(Higgsfield의 GPT Image, Meshy, Tripo)로 생성한 3D 모델이고, 나무와 땅은 코드로 만들었습니다.
 
@@ -86,19 +88,19 @@ Hyunae Park · hyunaeee@gmail.com
 
 ## RoboSkill Lab
 
-[한국어 사례](https://hyunaeee.github.io/aengdo-portfolio/work/robo-skill/) · [English case](https://hyunaeee.github.io/aengdo-portfolio/work/robo-skill/en.html) · [실험 재생](https://hyunaeee.github.io/aengdo-portfolio/robo-skill-lab/viewer/)
+[한국어 사례](https://aengdo.vercel.app/work/robo-skill/) · [English case](https://aengdo.vercel.app/work/robo-skill/en.html) · [실험 재생](https://aengdo.vercel.app/robo-skill-lab/viewer/)
 
 제작 이유, 작업 실패 문제, MuJoCo 제어 전략 비교, 24회 개발 실험의 성공률·시간, 관측된 실패와 검증 과정의 수정, 다음 개선 실험을 정리했습니다. 실제 실행 GIF와 원본 JSON을 공개합니다. 기본 버전은 규칙 제어와 시뮬레이터 좌표를 사용하며 카메라 인식·LLM 추론·학습 정책은 미실행입니다. 콘텐츠는 `assets/portfolio-roboskill.js`, 사례 생성기는 `scripts/build-roboskill-page.cjs`에서 관리합니다.
 
 ## AI Agent Engineering
 
-[직무별 포트폴리오](https://hyunaeee.github.io/aengdo-portfolio/roles/ai-agent/) · [English](https://hyunaeee.github.io/aengdo-portfolio/roles/ai-agent/en.html)
+[직무별 포트폴리오](https://aengdo.vercel.app/roles/ai-agent/) · [English](https://aengdo.vercel.app/roles/ai-agent/en.html)
 
 Terracotta → Meeting Assistant → MED-RAG → Serving Lab 순서로 도구 실행·업무 적용·평가·운영 증거를 연결합니다. PDF 메뉴의 AI Agent 구성도 같은 순서입니다. 현재 구현과 검증 범위를 구분하며 RoboSkill ExperimentOps Agent는 미구현 확장 설계로 표시합니다. 소스는 scripts/build-agent-role.cjs입니다.
 
 ## Banjjak Note · 반짝 노트
 
-[한국어 사례](https://hyunaeee.github.io/aengdo-portfolio/work/banjjak-note/) · [English case](https://hyunaeee.github.io/aengdo-portfolio/work/banjjak-note/en.html) · [라이브 · 체험 모드](https://banjjak-note.vercel.app/)
+[한국어 사례](https://aengdo.vercel.app/work/banjjak-note/) · [English case](https://aengdo.vercel.app/work/banjjak-note/en.html) · [라이브 · 체험 모드](https://banjjak-note.vercel.app/)
 
 초등 과학 ‘태양계’ 수업용 AI 노트 보드입니다. 수업 계획서의 단계(질문 틀 → AI 자료 → 확인 근거 → 내 설명 → 정리 답)를 화면 장치와 서버 규칙으로 옮긴 과정, 폴링으로 나아가는 생성 상태 기계, 그림 속 한글 규칙과 모델 확인 결과(한글 문구 28/28 정확, 지구 자전 방향 0/2 정확), 원화 기준 비용과 하루 한도를 정리했습니다.
 
@@ -108,6 +110,6 @@ Terracotta → Meeting Assistant → MED-RAG → Serving Lab 순서로 도구 �
 
 ## English CV
 
-[English CV](https://hyunaeee.github.io/aengdo-portfolio/cv/) is a text-first resume with a dark two-column screen layout and a light print stylesheet. English portfolio pages link to it through CV navigation and the home page’s Read CV link. Experience, research, teaching, and project work retain their distinct roles and dates.
+[English CV](https://aengdo.vercel.app/cv/) is a text-first resume with a dark two-column screen layout and a light print stylesheet. English portfolio pages link to it through CV navigation and the home page’s Read CV link. Experience, research, teaching, and project work retain their distinct roles and dates.
 
 Content: assets/portfolio-cv.js. Layout: assets/portfolio-cv.css. Builder: scripts/build-cv.cjs, called by the main portfolio build. The existing visual portfolio and previous resume URLs remain available.

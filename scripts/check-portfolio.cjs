@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const data = require('../assets/portfolio-content.js');
 const files = ['roles/timely/index.html','cv/index.html','roles/ai-agent/index.html','roles/ai-agent/en.html','work/visioneye/operations.html','work/visioneye/operations-en.html','history.html','history-en.html','index.html','portfolio.html','en.html','archive.html','archive-en.html','creative.html','creative-en.html', ...data.projects.flatMap(p => [`work/${p.id}/index.html`,`work/${p.id}/en.html`])];
-const origin = 'https://hyunaeee.github.io/aengdo-portfolio/';
+const origin = 'https://aengdo.vercel.app/';
 const errors = [];
 function localized(value, where) {
   if (Array.isArray(value)) return value.forEach((v,i) => localized(v,`${where}[${i}]`));

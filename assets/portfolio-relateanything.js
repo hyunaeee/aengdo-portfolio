@@ -11,7 +11,7 @@
   const LIVE_URL = 'https://relateanything-lab.vercel.app/relateanything/';
   const links = [
     { label: L('관계 인식 결과 비교', 'Compare relation results'), url: LIVE_URL, kind: 'demo' },
-    { label: L('측정 기록', 'Measured evidence'), url: 'https://hyunaeee.github.io/aengdo-portfolio/work/relateanything/evidence.json', kind: 'source' },
+    { label: L('측정 기록', 'Measured evidence'), url: 'https://aengdo.vercel.app/work/relateanything/evidence.json', kind: 'source' },
     { label: L('원본 모델 코드', 'Upstream model'), url: 'https://github.com/Maelic/RelateAnything', kind: 'code' },
     { label: L('원본 논문', 'Original paper'), url: 'https://arxiv.org/abs/2609.12552', kind: 'source' }
   ];

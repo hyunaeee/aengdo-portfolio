@@ -261,7 +261,7 @@
         "ko": "실행 기록 탐색",
         "en": "Explore recorded evidence"
       },
-      "url": "https://hyunaeee.github.io/aengdo-portfolio/work/serving-lab/",
+      "url": "https://aengdo.vercel.app/work/serving-lab/",
       "kind": "demo"
     },
     {
@@ -277,7 +277,7 @@
         "ko": "원본 실행 기록",
         "en": "Raw run evidence"
       },
-      "url": "https://hyunaeee.github.io/aengdo-portfolio/med-rag-serving/reports/rehearsal/evidence.json",
+      "url": "https://aengdo.vercel.app/med-rag-serving/reports/rehearsal/evidence.json",
       "kind": "source"
     },
     {
@@ -440,7 +440,7 @@
           "ko": "데모 영상 보기 · 59초 · 3.7 MB",
           "en": "Watch the demo · 59 sec · 3.7 MB"
         },
-        "url": "https://hyunaeee.github.io/aengdo-portfolio/assets/videos/chiikawa-house-cleaning.mp4",
+        "url": "https://aengdo.vercel.app/assets/videos/chiikawa-house-cleaning.mp4",
         "kind": "video"
       }
     ],
@@ -1013,7 +1013,7 @@
           "ko": "광고 영상 보기 · 32초 · 2.5 MB",
           "en": "Watch promotional video · 32 sec · 2.5 MB"
         },
-        "url": "https://hyunaeee.github.io/aengdo-portfolio/assets/videos/smart-docent-ad.mp4",
+        "url": "https://aengdo.vercel.app/assets/videos/smart-docent-ad.mp4",
         "kind": "video"
       }
     ],

@@ -11,7 +11,7 @@
   const source = file => REPO_URL + '/blob/main/' + file;
   const links = [
     { label: L('비교', 'Compare'), url: LIVE_URL + '/?panel=models', kind: 'demo' },
-    { label: L('서버 검증', 'Model server'), url: 'https://hyunaeee.github.io/aengdo-portfolio/work/visioneye/operations.html', urlEn: 'https://hyunaeee.github.io/aengdo-portfolio/work/visioneye/operations-en.html', kind: 'source' },
+    { label: L('서버 검증', 'Model server'), url: 'https://aengdo.vercel.app/work/visioneye/operations.html', urlEn: 'https://aengdo.vercel.app/work/visioneye/operations-en.html', kind: 'source' },
     { label: L('코드', 'Code'), url: REPO_URL, kind: 'code' },
     { label: L('보강', 'Stress tests'), url: source('docs/ROBUSTNESS_RESULTS.md'), kind: 'source' },
     { label: L('기록', 'Runs'), url: REPO_URL + '/tree/main/experiments/results/2026-09-21', kind: 'source' },

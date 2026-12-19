@@ -2,6 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
+const { forward } = require('./host-forward.cjs');
 const app = 'https://github.com/hyunaeee/app-automation-gpt';
 const appCode = app + '/blob/1989cd278c963574f3eb9e8715a03e5828b5d6fa/';
 const portfolio = 'https://github.com/hyunaeee/aengdo-portfolio';
@@ -15,9 +16,9 @@ const row = (label, content, extra = '') => `<div class="resume-row ${extra}"><d
 const footer = n => `<footer class="sheet-footer"><span>Hyunae Park <span aria-hidden="true">/</span> Backend &amp; AI Services</span><span>${String(n).padStart(2, '0')} / 03</span></footer>`;
 const table = (headers, rows) => `<table><thead><tr>${headers.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const html = `<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8">${forward}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hyunae Park - Backend &amp; AI Services</title><meta name="description" content="박현애의 백엔드 포트폴리오. 사내 회의 서비스 운영, Node.js 인증과 작업 관리, Redis 결제 정합성, PostgreSQL 원장 실험.">
-<meta name="theme-color" content="#090909"><link rel="canonical" href="https://hyunaeee.github.io/aengdo-portfolio/roles/timely/"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/portfolio-timely.css"><script src="../../assets/portfolio-timely.js" defer></script>
+<meta name="theme-color" content="#090909"><link rel="canonical" href="https://aengdo.vercel.app/roles/timely/"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/portfolio-timely.css"><script src="../../assets/portfolio-timely.js" defer></script>
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'ProfilePage',name:'Hyunae Park - Backend & AI Services',mainEntity:{'@type':'Person',name:'박현애',alternateName:'Hyunae Park'}})}</script></head>
 <body><a class="skip-link" href="#main">본문으로 이동</a><div class="cv-shell">
 <nav class="cv-toolbar" aria-label="문서 탐색"><a href="../../portfolio.html">← Portfolio</a><div><a href="../../cv/">English CV</a><button type="button" data-print-timely>Print / Save PDF <span aria-hidden="true">↗</span></button></div></nav>
