@@ -1,6 +1,6 @@
 # CPU gateway rehearsal — 2026-09-14
 
-[Interactive explorer](https://hyunaeee.github.io/aengdo-portfolio/work/serving-lab/) · [English](https://hyunaeee.github.io/aengdo-portfolio/work/serving-lab/en.html) · [Raw JSON](evidence.json) · [Counters](gateway.prom)
+[Interactive explorer](https://aengdo.vercel.app/work/serving-lab/) · [English](https://aengdo.vercel.app/work/serving-lab/en.html) · [Raw JSON](evidence.json) · [Counters](gateway.prom)
 
 Run `cpu-91fe7e3fc879`, Windows, Python 3.12.14. The actual gateway and streaming client connect to a scripted CPU upstream on temporary loopback ports. Both servers stop after verification. No GPU, external endpoint, model, container or existing service is accessed.
 

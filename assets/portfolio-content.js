@@ -7,7 +7,7 @@
   'use strict';
   const L = (ko, en) => ({ ko, en });
   const repo = 'https://github.com/hyunaeee/aengdo-portfolio';
-  const origin = 'https://hyunaeee.github.io/aengdo-portfolio/';
+  const origin = 'https://aengdo.vercel.app/';
   const link = (ko, en, url, kind = 'source') => ({ label: L(ko, en), url, kind });
   const data = {
     updatedAt: '2026-10-13',

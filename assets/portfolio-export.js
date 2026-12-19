@@ -1,7 +1,7 @@
 /* Printable hiring portfolio. All facts come from portfolio-content.js. */
 (function () {
   "use strict";
-  const PUBLIC_ROOT = "https://hyunaeee.github.io/aengdo-portfolio/";
+  const PUBLIC_ROOT = "https://aengdo.vercel.app/";
   const LOCAL_ROOT = document.currentScript && document.currentScript.src
     ? new URL("../", document.currentScript.src).href
     : new URL(document.body.dataset.siteRoot || "./", document.baseURI).href;

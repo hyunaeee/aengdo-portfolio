@@ -3,23 +3,24 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const publicUrl = 'https://hyunaeee.github.io/aengdo-portfolio/roles/tving/';
+const { forward } = require('./host-forward.cjs');
+const publicUrl = 'https://aengdo.vercel.app/roles/tving/';
 const repo = 'https://github.com/hyunaeee/aengdo-portfolio';
 const link = (href, label) => `<a href="${href}"${href.startsWith('https:') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label}<span aria-hidden="true"> ↗</span></a>`;
 const html = `<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">${forward}<meta name="viewport" content="width=device-width, initial-scale=1">
   <title>박현애 · AI Product Builder 포트폴리오</title>
   <meta name="description" content="사내 자동회의록 운영, 고객 로컬 RAG 개선, Agent 도구 실행. 박현애의 AI 제품 개발 사례와 확인 가능한 결과입니다.">
   <meta name="theme-color" content="#111111">
   <meta property="og:title" content="박현애 · AI Product Builder">
   <meta property="og:description" content="자동회의록 · 로컬 RAG · AI Agent 개발·운영 사례">
   <meta property="og:type" content="website"><meta property="og:url" content="${publicUrl}">
-  <meta property="og:image" content="https://hyunaeee.github.io/aengdo-portfolio/assets/meeting.jpg">
+  <meta property="og:image" content="https://aengdo.vercel.app/assets/meeting.jpg">
   <link rel="canonical" href="${publicUrl}"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/portfolio-tving.css">
-  <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'ProfilePage',name:'박현애 · AI Product Builder',url:publicUrl,mainEntity:{'@type':'Person',name:'박현애',alternateName:'Hyunae Park',url:'https://hyunaeee.github.io/aengdo-portfolio/portfolio.html'}})}</script>
+  <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'ProfilePage',name:'박현애 · AI Product Builder',url:publicUrl,mainEntity:{'@type':'Person',name:'박현애',alternateName:'Hyunae Park',url:'https://aengdo.vercel.app/portfolio.html'}})}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>

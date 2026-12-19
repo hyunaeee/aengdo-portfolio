@@ -6,7 +6,7 @@
 
 ## 실행 기록을 시각적으로 확인하기
 
-[한국어 프로젝트 페이지](https://hyunaeee.github.io/aengdo-portfolio/work/serving-lab/) · [English](https://hyunaeee.github.io/aengdo-portfolio/work/serving-lab/en.html)
+[한국어 프로젝트 페이지](https://aengdo.vercel.app/work/serving-lab/) · [English](https://aengdo.vercel.app/work/serving-lab/en.html)
 
 구현 모듈과 코드, 정상/결함 후보의 12개 품질 사례, 실제 HTTP 장애 기록을 클릭해서 탐색합니다. 페이지는 저장된 기록을 보여 주며 inference를 호출하지 않습니다. [원본 실행 기록](reports/rehearsal/README.md)에 14개 계약 확인과 재현 명령을 공개했습니다.
 

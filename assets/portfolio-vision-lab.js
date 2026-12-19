@@ -9,7 +9,7 @@
   const L = (ko, en) => ({ ko, en });
   const LIVE_URL = 'https://relateanything-lab.vercel.app/';
   // The portfolio builder resolves this canonical source origin to local links.
-  const PORTFOLIO_URL = 'https://hyunaeee.github.io/aengdo-portfolio';
+  const PORTFOLIO_URL = 'https://aengdo.vercel.app';
   const links = [
     { label: L('18개 기술 페이지 둘러보기', 'Explore 18 technology pages'), url: LIVE_URL, kind: 'demo' },
     { label: L('관계 인식 상세 사례', 'Relation prediction case'), url: PORTFOLIO_URL + '/work/relateanything/index.html', urlEn: PORTFOLIO_URL + '/work/relateanything/en.html', kind: 'source' },

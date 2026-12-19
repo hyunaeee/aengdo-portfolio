@@ -6,7 +6,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function() {
   const L = (ko, en) => ({ko, en});
   const repo = 'https://github.com/hyunaeee/aengdo-portfolio';
-  const origin = 'https://hyunaeee.github.io/aengdo-portfolio/';
+  const origin = 'https://aengdo.vercel.app/';
   const modules = [
     {id:'manifest',name:'Manifest',file:'manifest.py',tag:'SHA-256',title:L('실행 조건을 하나의 버전으로 고정','Pin the complete execution context'),body:L('모델·tokenizer revision과 이미지 digest, 프롬프트·데이터·실행 코드의 hash를 하나의 manifest로 묶었습니다. 설정이나 파일이 바뀌면 같은 후보로 통과하지 못합니다.','Model and tokenizer revisions, image digests, and prompt, data and runtime hashes share one manifest. Changed inputs cannot pass as the same candidate.'),proof:L('프롬프트·runtime 변조와 환경 불일치 차단','Prompt/runtime tampering and environment mismatch rejected')},
     {id:'quality',name:'Quality gate',file:'quality.py',tag:'12 CASES',title:L('존재하지 않는 인용과 과잉 거부 차단','Reject invented citations and over-refusal'),body:L('MED-RAG 실험에서 드러난 실패를 합성 회귀 검사로 옮겼습니다. 출처 파일, 직접 인용, 기대 사실과 답변 가능 여부를 확인합니다. 아래에서 정상·결함 답변을 직접 비교할 수 있습니다.','Failures from MED-RAG informed synthetic regression checks for sources, direct quotations, expected facts and answerability. Compare the good and defective responses below.'),proof:L('정상 12/12 · 결함 2건 탐지','Good 12/12 · two defective cases detected')},

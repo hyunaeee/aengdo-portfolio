@@ -115,4 +115,4 @@ out/eval_results.json, out/eval_results_v1.json   full per-case detail
 The synthetic corpus lives in med-rag-vertex; no clinical data is real, none ships here.
 
 ---
-© 2026 hyunaeee · MIT (code) — see the [portfolio](https://hyunaeee.github.io/aengdo-portfolio/en.html)
+© 2026 hyunaeee · MIT (code) — see the [portfolio](https://aengdo.vercel.app/en.html)

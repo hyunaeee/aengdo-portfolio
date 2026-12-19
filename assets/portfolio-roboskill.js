@@ -6,7 +6,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
   const L = (ko, en) => ({ ko, en });
-  const BASE_URL = 'https://hyunaeee.github.io/aengdo-portfolio/robo-skill-lab';
+  const BASE_URL = 'https://aengdo.vercel.app/robo-skill-lab';
   const REPO_URL = 'https://github.com/hyunaeee/aengdo-portfolio/tree/main/robo-skill-lab';
   const links = [
     { label: L('실행 재생', 'Replay runs'), url: BASE_URL + '/viewer/', kind: 'demo' },

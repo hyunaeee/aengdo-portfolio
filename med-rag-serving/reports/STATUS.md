@@ -1,6 +1,6 @@
 # Evidence status — 2026-09-14
 
-[실행 기록 탐색](https://hyunaeee.github.io/aengdo-portfolio/work/serving-lab/) · [원본 기록과 재현 설명](rehearsal/README.md)
+[실행 기록 탐색](https://aengdo.vercel.app/work/serving-lab/) · [원본 기록과 재현 설명](rehearsal/README.md)
 
 | 항목 | 상태 |
 |---|---|
