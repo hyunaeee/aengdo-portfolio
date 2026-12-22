@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Brick AI Builder · Brick Play Lab</title>  <script type="module" crossorigin src="./assets/index-D6WgELzH.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/expandedViews-CNTf6tRj.js">
+  <link rel="modulepreload" crossorigin href="./assets/library-CRSfKyDi.js">
+  <link rel="modulepreload" crossorigin href="./assets/trayWeights-C3yzHf4z.js">
+  <link rel="modulepreload" crossorigin href="./assets/manualWeights-Bu0A0Fbg.js">
+  <link rel="modulepreload" crossorigin href="./assets/largeWeights-DCmqhvhU.js">
+  <link rel="modulepreload" crossorigin href="./assets/structureWeights-CfGNp5rn.js">
+  <link rel="modulepreload" crossorigin href="./assets/depthWeights-FWkz-jqY.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DKLAZ-Yl.css">
+
+<meta name="theme-color" content="#ffcb03">
+<meta name="description" content="내 브릭을 사진으로 인식하고, 보유 부품에 맞는 3D 작품과 단계별 조립 설명서를 만들어 보세요.">
+<meta property="og:title" content="Brick Play Lab · AI Brick Builder">
+<meta property="og:description" content="사진에서 조립 설명서까지. 브라우저에서 브릭을 인식하고, 모터로 움직이는 모델을 시험하세요.">
+<meta property="og:image" content="https://aengdo.vercel.app/brick-play-lab/citadel.webp">
+<link rel="icon" href="./brick.svg" type="image/svg+xml">
+<link rel="license" href="./LICENSES.txt">
+</head><body style="margin:0"><div id="root"><main style="display:grid;place-content:center;text-align:center;min-height:90vh;color:#122c4d;font:600 15px system-ui">
+<img src="./brick.svg" alt="" width="84" height="72" style="margin:0 auto">
+<strong style="font:900 30px system-ui;letter-spacing:-1px">Brick Play Lab</strong>
+<p id="boot" role="status">브릭을 준비하고 있어요</p>
+<progress style="margin:auto;accent-color:#d62320"></progress>
+<noscript>JavaScript를 켜 주세요. Please enable JavaScript.</noscript>
+</main></div>
+<script>
+const boot = document.querySelector("#boot");
+const en = new URLSearchParams(location.search).get("lang") === "en" || navigator.language.startsWith("en");
+if(en) boot.textContent = "Getting the bricks ready";
+addEventListener("error", (event) => {
+  if (!boot.isConnected || event.target?.tagName !== "SCRIPT") return;
+  boot.nextElementSibling.hidden = true;
+  const retry = document.createElement("a");
+  retry.href = location.href;
+  retry.textContent = en ? "Reload the app" : "앱 다시 불러오기";
+  boot.replaceChildren(retry);
+}, true);
+</script></body></html>

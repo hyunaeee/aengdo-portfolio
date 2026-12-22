@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 54">
+<path fill="#cc1827" d="M3 21l21 11v18L3 39z"/><path fill="#a50817" d="M24 32l37-18v18L24 50z"/>
+<path fill="#ff5254" d="M3 21L40 3l21 11-37 18z"/>
+<g fill="#bd1522"><ellipse cx="21" cy="19" rx="8" ry="4"/><ellipse cx="40" cy="10" rx="8" ry="4"/></g>
+<g fill="#ff7c75"><ellipse cx="21" cy="16" rx="8" ry="4"/><ellipse cx="40" cy="7" rx="8" ry="4"/></g></svg>

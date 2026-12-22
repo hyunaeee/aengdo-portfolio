@@ -1,6 +1,98 @@
 /* Preserved project archive; shared by web and PDF. */
 (function(root,data){if(typeof module==='object'&&module.exports)module.exports=data;else root.HYUNAE_ARCHIVE=data;})(typeof globalThis!=='undefined'?globalThis:this, [
 {
+  "id": "brick-play-lab",
+  "title": "Brick Play Lab",
+  "summary": {
+    "ko": "브릭을 찍으면 내 부품에 맞는 3D 도안과 조립 설명서를 만듭니다.",
+    "en": "Turn a photo of your bricks into a 3D build with a step-by-step guide."
+  },
+  "category": "ai",
+  "live": true,
+  "status": {
+    "ko": "LIVE / 사진 인식 · 3D 조립",
+    "en": "LIVE / VISION & 3D"
+  },
+  "period": "2026.12",
+  "video": "assets/videos/brick-play-lab.mp4",
+  "poster": "assets/brick-play-lab.jpg",
+  "videoWidth": 1600,
+  "videoHeight": 900,
+  "subtitlesEn": "assets/videos/brick-play-lab.en.vtt",
+  "videoLabel": {
+    "ko": "브릭 사진 인식과 예인선 조립, 두 방향에서 본 오리의 입체 도안, 쌍탑 요새의 부품 대체와 전동 도개교 시뮬레이션을 담은 36초 시연",
+    "en": "36-second demo of local brick recognition, tugboat instructions, a two-view duck model, inventory swaps and a simulated motorized drawbridge."
+  },
+  "links": [
+    {
+      "label": {
+        "ko": "예시 사진으로 체험하기 ↗",
+        "en": "Try the sample photo ↗"
+      },
+      "url": "https://aengdo.vercel.app/brick-play-lab/",
+      "urlEn": "https://aengdo.vercel.app/brick-play-lab/?lang=en"
+    },
+    {
+      "label": {
+        "ko": "시연 영상 보기 · 36초 · 12.5 MB",
+        "en": "Watch the demo · 36 sec · 12.5 MB"
+      },
+      "url": "https://aengdo.vercel.app/assets/videos/brick-play-lab.mp4",
+      "kind": "video"
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "Three.js",
+    "Cannon ES",
+    "React",
+    "Python",
+    "WebGL",
+    "Vercel"
+  ],
+  "keywords": [
+    "레고",
+    "브릭",
+    "사진 인식",
+    "부품 인식",
+    "컴퓨터 비전",
+    "브릭 공방",
+    "도안",
+    "테크닉",
+    "물리 엔진",
+    "3D",
+    "Brick AI Builder",
+    "LEGO",
+    "LDraw",
+    "computer vision",
+    "physics",
+    "brick recognition",
+    "machine learning"
+  ],
+  "problem": {
+    "ko": "설명서에 적힌 부품이 하나만 없어도 조립이 멈춥니다. 그래서 가진 부품부터 확인해 그 수량으로 만들 수 있는 도안을 찾도록 설계했습니다. 영상에서는 인식한 브릭 14개를 모두 써서 8단계로 예인선을 만듭니다.",
+    "en": "A single missing part can stop a build. I started with the pieces on hand and worked backwards to find designs that fit. In the demo, all 14 detected pieces go into an eight-step tugboat."
+  },
+  "build": [
+    {
+      "ko": "브라우저에서 사진 속 부품의 위치와 종류를 추정합니다. 사용자가 잘못 읽은 번호와 수량을 고치면 그 재고에 맞춰 조립 단계를 계산합니다. 사진은 기기 안에서만 처리합니다.",
+      "en": "Detection and classification run in the browser. Builders can correct IDs and counts before generating instructions. Photos stay on the device."
+    },
+    {
+      "ko": "대상 사진의 윤곽과 색상에서 입체 도안을 만들고 옆 사진으로 깊이를 조정합니다. 영상의 오리 예시에서는 같은 색의 인접한 판을 묶어 692개를 389개로 줄였습니다.",
+      "en": "I combined a learned depth estimate with a side silhouette to build a 3D plan. Merging adjacent plates of the same color reduced the demo duck from 692 to 389 pieces."
+    },
+    {
+      "ko": "전동 쌍탑 요새는 4,416개 부품을 762단계로 안내합니다. 예시 재고에서 외장과 가동부를 유지하고 내부를 교체·보강해 부족분을 157개에서 18개로 줄였습니다. LDraw 도면과 부품표를 내보낼 수 있습니다.",
+      "en": "The motorized castle has 4,416 parts and 762 steps. With a sample inventory, replacing and reinforcing hidden parts brought the shortfall from 157 to 18 while preserving the exterior and moving assemblies. The app exports LDraw plans and parts lists."
+    }
+  ],
+  "limitations": {
+    "ko": "브릭 인식에는 실물 사진을 모은 예시를, 오리 도안에는 두 방향에서 렌더링한 이미지를 사용했습니다. 가려진 면의 깊이는 추정값입니다. 전동 동작은 배속으로 편집한 시뮬레이션이며 실물의 하중과 강도는 검증하지 않았습니다. LEGO 그룹과 무관한 개인 프로젝트입니다.",
+    "en": "The scan uses a collage of real brick photos. The duck uses two rendered views. Hidden geometry is estimated. Motor sequences are time-compressed simulations, and physical loads and strength remain untested. Independent project unaffiliated with the LEGO Group."
+  }
+},
+{
   "id": "namsan-locks",
   "title": "Namsan Locks · 남산 사랑의 자물쇠",
   "summary": {
