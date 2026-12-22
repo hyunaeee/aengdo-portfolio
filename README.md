@@ -1,4 +1,4 @@
-# Hyunae Park — AI Builder
+# Hyunae Park — Forward Deployed Engineer
 
 AI 엔지니어 채용을 위한 한·영 포트폴리오입니다. 대표 사례의 문제, 본인 역할, 설계 선택, 평가 근거와 공개 범위를 연결합니다.
 
@@ -59,13 +59,13 @@ PDF는 검색 가능한 텍스트, 원문 링크, 실제 캡처를 포함합니�
 
 ## 3D Mac Studio와 안내
 
-첫 화면은 Mac Studio, Mac mini, 모니터, MacBook, Magic Keyboard, Magic Mouse로 구성한 3D 장면입니다. 모니터에는 macOS 스타일 데스크톱 위에 **Hyunae Park / AI Builder** 창이, MacBook에는 `Welcome to my portfolio!`를 출력하는 에이전트 코드 화면이 떠 있습니다. 드래그와 방향키로 회전하며, 처음 각도로 돌아가는 버튼이 있습니다. 자동 회전은 하지 않습니다. WebGL이나 JavaScript를 사용할 수 없을 때는 같은 장면의 정지 이미지를 표시합니다.
+첫 화면은 Mac Studio, Mac mini, 모니터, MacBook, Magic Keyboard, Magic Mouse로 구성한 3D 장면입니다. 모니터에는 macOS 스타일 데스크톱 위에 **Hyunae Park / Forward Deployed Engineer** 창이, MacBook에는 `Welcome to my portfolio!`를 출력하는 에이전트 코드 화면이 떠 있습니다. 드래그와 방향키로 회전하며, 처음 각도로 돌아가는 버튼이 있습니다. 자동 회전은 하지 않습니다. WebGL이나 JavaScript를 사용할 수 없을 때는 같은 장면의 정지 이미지를 표시합니다.
 
-revision 4부터는 로컬 Blender 5.2에서 `scripts/build-studio-scene.py`로 생성합니다(`blender -b --factory-startup -P scripts/build-studio-scene.py -- assets`). 각 제품의 공개 외형 치수를 기준으로 한 절차적 메시이며, 내려받은 모델·로고·배경화면은 쓰지 않았습니다. 화면 텍스처 원본은 `scripts/studio-screen/screen.html`입니다. 모델과 이미지는 `assets/hyunae-mac-studio.glb`, `assets/hyunae-mac-studio.png`로 제공하고, 출처와 리비전은 `assets/hyunae-mac-studio.source.json`에 기록했습니다. revision 3까지는 [Higgsfield 3D Jutsu / Mac Studio](https://higgsfield.ai/3d-jutsu/778e498b-7d74-4c2b-8fd2-2d1350f752ca)에서 제작했습니다.
+revision 4부터는 로컬 Blender 5.2에서 `scripts/build-studio-scene.py`로 생성합니다(`blender -b --factory-startup -P scripts/build-studio-scene.py -- assets`). 각 제품의 공개 외형 치수를 기준으로 한 절차적 메시이며, 내려받은 모델·로고·배경화면은 쓰지 않았습니다. 화면 텍스처 원본은 `scripts/studio-screen/screen.html`입니다. 화면의 글자만 바꿀 때는 이 파일을 고쳐 `display.png`·`macbook.png`를 다시 찍고 `python scripts/swap-studio-screens.py`로 모델 안의 화면 그림만 교체합니다(형상은 그대로 둡니다). 직함은 `assets/portfolio-content.js`의 `person.role`(History 제목은 `roleShort`) 한 곳에서 바꿉니다. 모델과 이미지는 `assets/hyunae-mac-studio.glb`, `assets/hyunae-mac-studio.png`로 제공하고, 출처와 리비전은 `assets/hyunae-mac-studio.source.json`에 기록했습니다. revision 3까지는 [Higgsfield 3D Jutsu / Mac Studio](https://higgsfield.ai/3d-jutsu/778e498b-7d74-4c2b-8fd2-2d1350f752ca)에서 제작했습니다.
 
 [Higgsfield 3D Jutsu / Portfolio Guide](https://higgsfield.ai/3d-jutsu/c6e6b80f-2b0c-40a9-949c-d13740d9e6ba) revision 3에서 만든 캐릭터입니다. `hyunae-guide-v2.glb`는 원본 메시·재질·리그·4초 `GreetingLoop`를 보존하고 로컬에서 `Idle` 4.8초와 `Point` 2.8초 클립을 추가한 파생 파일입니다. 출처와 검증 기록은 `assets/hyunae-guide-v2.source.json`에 있습니다.
 
-체리는 상단의 작은 버튼으로만 엽니다. 첫 방문에는 캐릭터 패널을 표시하거나 캐릭터 GLB를 내려받지 않습니다. 펼친 패널 안의 캐릭터는 96px이며, 안내 닫기·Escape·바깥 영역 클릭으로 접힙니다. 패널을 닫거나 탭을 벗어나면 동작을 멈춥니다. 일시정지, 동작 줄이기 설정, 정지 이미지 대체를 지원합니다. 모델 뷰어 4.1.0과 라이선스는 `assets/vendor/`에 있습니다. PDF의 포지션도 AI Builder이며, 인쇄는 별도의 텍스트·프로젝트 레이아웃을 사용합니다.
+체리는 상단의 작은 버튼으로만 엽니다. 첫 방문에는 캐릭터 패널을 표시하거나 캐릭터 GLB를 내려받지 않습니다. 펼친 패널 안의 캐릭터는 96px이며, 안내 닫기·Escape·바깥 영역 클릭으로 접힙니다. 패널을 닫거나 탭을 벗어나면 동작을 멈춥니다. 일시정지, 동작 줄이기 설정, 정지 이미지 대체를 지원합니다. 모델 뷰어 4.1.0과 라이선스는 `assets/vendor/`에 있습니다. PDF의 포지션도 Forward Deployed Engineer이며, 인쇄는 별도의 텍스트·프로젝트 레이아웃을 사용합니다.
 
 ## 근거와 MLOps 범위
 

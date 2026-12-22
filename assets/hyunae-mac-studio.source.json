@@ -1,6 +1,6 @@
 {
-  "name": "Hyunae Park — Mac Studio desk / AI Builder",
-  "revision": 4,
+  "name": "Hyunae Park — Mac Studio desk / Forward Deployed Engineer",
+  "revision": 5,
   "createdAt": "2026-11-14",
   "source": "scripts/build-studio-scene.py",
   "screenSource": "scripts/studio-screen/screen.html",
@@ -8,9 +8,17 @@
   "build": "blender -b --factory-startup -P scripts/build-studio-scene.py -- assets",
   "geometry": "Procedural, original meshes authored for this portfolio from published outer dimensions. No downloaded product models, logos, wallpapers or icons.",
   "reference": "https://www.apple.com/mac-studio/",
-  "parts": ["Mac Studio", "Mac mini", "Studio Display", "MacBook", "Magic Keyboard", "Magic Mouse", "desk"],
+  "parts": [
+    "Mac Studio",
+    "Mac mini",
+    "Studio Display",
+    "MacBook",
+    "Magic Keyboard",
+    "Magic Mouse",
+    "desk"
+  ],
   "screens": {
-    "display": "macOS-style desktop with a browser window: Hyunae Park / AI Builder",
+    "display": "macOS-style desktop with a browser window: Hyunae Park / Forward Deployed Engineer",
     "macbook": "Code editor with welcome.py: an agent that says \"Welcome to my portfolio!\""
   },
   "previousRevision": {
@@ -19,8 +27,16 @@
   },
   "glb": "assets/hyunae-mac-studio.glb",
   "poster": "assets/hyunae-mac-studio.png",
-  "glbBytes": 1346216,
-  "posterSize": [1400, 900],
+  "glbBytes": 1383152,
+  "posterSize": [
+    1400,
+    900
+  ],
   "meshCount": 31,
-  "animation": "Manual browser orbit controls; no automatic rotation."
+  "animation": "Manual browser orbit controls; no automatic rotation.",
+  "screenUpdate": {
+    "date": "2026-12-22",
+    "tool": "scripts/swap-studio-screens.py",
+    "note": "Revision 5 changes only the words on the two screens. The pictures inside the model were replaced with new captures of screen.html; geometry and animation are those of revision 4. The poster was rendered again with build-studio-scene.py."
+  }
 }

@@ -627,3 +627,96 @@ body[data-page=home] .site-footer{max-width:760px;margin:0 auto;padding:0 clamp(
 .stg-object>[data-stg-layer],.stg-note>*,.stg-lists li,.stg-index button,.stg-win,.stg-progress i{transition:none}
 .stg-hint i{animation:none}
 }
+/* Other work: a wall of pictures under the home header; a tile opens into one large view (assets/portfolio-wall.js) */
+@media screen{
+body[data-page=archive]{background:#fff}
+body[data-page=archive] .site-header{display:none}
+body[data-page=archive] .site-main{max-width:none;width:auto;margin:0;padding:0;overflow:visible}
+body[data-page=archive] .site-footer{margin:0;padding:0 clamp(16px,2.2vw,32px) 64px;font:400 14px/22px 'Inter','Noto Sans KR',system-ui,sans-serif;color:#6B7178}
+body.ow-lock{overflow:hidden}
+.ow{background:#fff;word-break:keep-all}
+.ow-top{padding:20px clamp(16px,2.2vw,32px) 0}
+.ow-me{font-weight:500}
+.stg .ow-me a{text-decoration:none}
+.ow-me span{display:block;font-weight:400;color:var(--mute)}
+.ow-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 24px;padding:64px clamp(16px,2.2vw,32px) 20px}
+.ow-head>div:first-child{display:flex;align-items:baseline;gap:10px}
+.ow-head h1{font-family:inherit;font-size:14px;line-height:22px;font-weight:400;letter-spacing:0;color:var(--mute)}
+.ow-filters{display:flex;flex-wrap:wrap;gap:2px 18px}
+.ow-filters button{min-height:28px;font-size:13px;color:var(--mute);border-bottom:1px solid transparent}
+.ow-filters button:hover,.ow-filters button[aria-pressed=true]{color:var(--ink)}
+.ow-filters button[aria-pressed=true]{border-bottom-color:var(--ink)}
+.ow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 24px;padding:0 clamp(16px,2.2vw,32px) 96px}
+.ow-tile{min-width:0}
+.ow-tile[hidden]{display:none}
+.stg .ow-open{display:flex;flex-direction:column;gap:10px;text-decoration:none}
+.ow-shot{aspect-ratio:16/10;background:#F4F5F6;box-shadow:0 0 0 1px #ECEEF0;overflow:hidden}
+.ow-shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.ow-shot>span{display:flex;align-items:center;justify-content:center;height:100%;padding:16px;text-align:center}
+.ow-cap{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ow-cap h2{min-width:0;font-family:inherit;font-size:15px;line-height:22px;font-weight:400;letter-spacing:0}
+.ow-cap>span{flex:none}
+.ow-more{display:none}
+html:not(.ow-js) .ow-tile:target .ow-more{display:flex;flex-direction:column;gap:10px;padding-top:12px}
+.ow-view{--r:1.6;--w:1600;--room:calc(100dvh - 150px);width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:16px clamp(16px,2.2vw,32px) 32px;background:#fff;color:var(--ink);overflow:auto}
+.ow-view[open]{display:flex;flex-direction:column;gap:16px}
+.ow-view::backdrop{background:#fff}
+.ow-keys{position:sticky;top:0;z-index:1;flex:none;display:flex;align-items:center;gap:8px;background:#fff}
+.stg .ow-keys button{min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:22px;font-size:15px;font-weight:500}
+.stg .ow-keys button:hover{background:var(--ink);color:#fff}
+.stg .ow-keys .ow-close{margin-right:auto;background:var(--ink);color:#fff}
+.stg .ow-keys .ow-close:hover{background:#3A3D42}
+.ow-at{margin-right:10px}
+.ow-body{display:flex;align-items:flex-start;gap:40px;width:100%;max-width:1376px;margin:0 auto}
+.ow-pic{flex:1 1 0;min-width:0;max-width:1056px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ow-stage{width:min(100%,calc(var(--room)*var(--r)),calc(var(--w)*2px));aspect-ratio:var(--r);background:#F7F8F9;box-shadow:0 0 0 1px #ECEEF0;overflow:hidden}
+.ow-stage>*,.ow-stage a>img{display:block;width:100%;height:100%;object-fit:cover}
+.stg .ow-stage a:hover{opacity:1}
+.ow-stage video{background:#0D0D0D;object-fit:contain}
+.ow-blank{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center}
+.ow-blank strong{font-size:20px;line-height:28px;font-weight:500}
+.ow-hint{font-size:12px;line-height:18px;text-align:center}
+.ow-info{flex:none;width:280px;display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.ow-when{line-height:18px}
+.ow-info h2{margin-top:-6px;font-family:inherit;font-size:16px;line-height:24px;font-weight:600;letter-spacing:0}
+.ow-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:6px}
+.stg .ow-links a,.ow-scope summary{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:currentColor;text-underline-offset:5px}
+.ow-scope{margin-top:-6px}
+.ow-scope summary{display:inline-block;list-style:none;color:var(--mute);cursor:pointer}
+.ow-scope summary::-webkit-details-marker{display:none}
+.ow-scope summary:hover,.ow-scope[open] summary{color:var(--ink)}
+.ow-scope p,.ow-scope ul{margin-top:10px;font-size:13px;line-height:20px;color:var(--mute)}
+.ow-scope ul{padding-left:16px}
+.ow-scope li+li{margin-top:6px}
+.ow-read{width:min(1180px,calc(100vw - 48px));height:calc(100dvh - 48px);max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px #E6E8EB,0 30px 90px rgba(13,13,13,.22);overflow:hidden}
+.ow-read[open]{display:flex;flex-direction:column}
+.ow-read::backdrop{background:rgba(13,13,13,.34)}
+.ow-read-bar{flex:none;display:flex;align-items:center;gap:18px;min-height:56px;padding:0 10px 0 20px;border-bottom:1px solid #ECEEF0}
+.ow-read-bar p{min-width:0;margin-right:auto;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stg .ow-read-bar a{flex:none;color:var(--mute);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:currentColor;text-underline-offset:5px}
+.stg .ow-read-bar a:hover{color:var(--ink)}
+.stg .ow-read-bar button{flex:none;min-height:40px;padding:0 18px;border-radius:20px;background:var(--ink);color:#fff;font-size:14px;font-weight:500}
+.stg .ow-read-bar button:hover{background:#3A3D42}
+.ow-read-page{flex:1;min-height:0}
+.ow-read-page iframe{display:block;width:100%;height:100%;border:0}
+/* A page shown inside that sheet: its own header, footer and way back are the sheet's job */
+.is-embed .skip-link,.is-embed .site-header,.is-embed .contact-strip,.is-embed .site-footer,.is-embed .case-back,.is-embed .case-cover .win-bar{display:none}
+html.is-embed{scroll-padding-top:16px}
+}
+@media screen and (max-width:1100px){.ow-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media screen and (max-width:899px){
+.ow-view{--room:62dvh}
+.ow-body{flex-direction:column;gap:20px}
+.ow-pic{flex:none;width:100%;max-width:none}
+.ow-info{width:auto;max-width:560px;padding-top:0}
+.ow-links{gap:14px}
+}
+@media screen and (max-width:780px){.ow-head{padding-top:48px}.ow-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}}
+@media screen and (max-width:480px){
+/* The title is long for a phone: name and title take the first row, the menu the second (home page too) */
+.stg-top{flex-wrap:wrap}
+.stg-top h1,.ow-me{flex:1 0 100%}
+.ow-grid{grid-template-columns:minmax(0,1fr)}
+.stg .ow-keys button{padding:0 16px}
+.ow-read{width:100vw;height:100dvh;border-radius:0}
+}

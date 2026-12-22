@@ -1,5 +1,5 @@
 /* White gallery skin: project windows that play a recording and open into details and the live demo,
-   archive windows that open on demand, and LCD segment lettering for anything marked data-lcd. */
+   and LCD segment lettering for anything marked data-lcd. */
 (() => {
  'use strict';
  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -79,20 +79,4 @@
   const target = location.hash && document.getElementById(location.hash.slice(1));
   if (target && target.matches('[data-reel]')) target.querySelector('.reel-screen').click();
  }
-
- // ── Archive: each card is a plain window; the text opens from the + button or the picture.
- document.querySelectorAll('.archive-card').forEach(card => {
-  const btn = card.querySelector('.archive-toggle');
-  if (!btn) return;
-  const set = (on) => {
-   card.classList.toggle('is-open', on);
-   btn.setAttribute('aria-expanded', String(on));
-   btn.firstElementChild.textContent = on ? '−' : '+';
-  };
-  set(card.classList.contains('is-open'));
-  btn.addEventListener('click', () => set(!card.classList.contains('is-open')));
-  const shot = card.querySelector(':scope > img');
-  if (shot) shot.addEventListener('click', () => set(!card.classList.contains('is-open')));
-  if (location.hash.slice(1) === card.id) set(true);
- });
 })();
