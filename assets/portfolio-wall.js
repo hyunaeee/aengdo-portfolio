@@ -1,4 +1,4 @@
-/* Other work: the filters above the wall of pictures, and the large view a tile opens into.
+/* Other work: the filters above the wall of pictures, the large view a tile opens into, and the sheet a case is read in.
    The open work lives in the address (#id), so a shared link, the back button and a reload all land on it. */
 (() => {
  'use strict';
@@ -12,7 +12,8 @@
  const picks = [...wall.querySelectorAll('[data-filter]')];
  const two = n => String(n).padStart(2, '0');
  const shown = () => tiles.filter(t => !t.hidden);
- let cur = -1, pushed = false;
+ const read = wall.querySelector('.ow-read'), sheet = read.querySelector('.ow-read-page');
+ let cur = -1, pushed = false, reader = null;
 
  // ── Filters: the choice stays in the address as ?type=…
  let kind = new URLSearchParams(location.search).get('type');
@@ -44,6 +45,11 @@
    if (d.pic) el.poster = d.pic;
    el.src = d.video;
    el.setAttribute('aria-label', d.alt);
+   if (d.subs) {
+    const track = document.createElement('track');
+    track.kind = 'subtitles'; track.src = d.subs; track.srclang = 'en'; track.label = 'English'; track.default = en;
+    el.append(track);
+   }
   } else if (d.pic) {
    el = document.createElement('img');
    el.src = d.pic; el.alt = d.alt; el.width = d.w; el.height = d.h;
@@ -72,6 +78,7 @@
   dlg.scrollTop = 0;
  }
  function hide() {
+  if (read.open) read.close();
   const t = tiles[cur];
   cur = -1;
   stage.replaceChildren();
@@ -79,6 +86,61 @@
   if (dlg.open) dlg.close();
   if (t) { t.querySelector('.ow-open').focus({ preventScroll: true }); t.scrollIntoView({ block: 'nearest' }); }
  }
+ // ── Reading: a case page, a write-up or a report opens in a sheet over the large view, so the wall is never left.
+ //    Nothing done inside the sheet adds a step to the Back button: the frame is new each time, and on a page of
+ //    this site a link either scrolls, replaces the page in the sheet, or (for the site's own top pages) leaves it.
+ const base = new URL('.', location.href).pathname;
+ const leaves = u => {
+  if (!u.pathname.startsWith(base)) return true;
+  const rel = u.pathname.slice(base.length);
+  return (!rel.includes('/') && rel !== 'playground.html') || /^(video|cv|roles)\//.test(rel);
+ };
+ function tend(frame) {
+  const out = read.querySelector('.ow-read-out'), name = read.querySelector('#ow-read-title');
+  let win, doc;
+  try { win = frame.contentWindow; doc = frame.contentDocument; out.href = win.location.href; } catch { return; } // another site's page is left as it is
+  if (!doc) return;
+  const h1 = doc.querySelector('h1'), title = ((h1 && h1.textContent) || doc.title || '').trim();
+  if (title) name.textContent = title;
+  win.addEventListener('keydown', ev => { if (ev.key === 'Escape') read.close(); });
+  doc.addEventListener('click', ev => {
+   const a = ev.target.closest && ev.target.closest('a[href]');
+   if (!a || a.target || ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
+   const u = new URL(a.href, win.location.href);
+   if (u.origin !== location.origin) return;
+   if (u.pathname === win.location.pathname && u.search === win.location.search) {
+    let el = null;
+    try { el = u.hash.length > 1 && doc.getElementById(decodeURIComponent(u.hash.slice(1))); } catch { /* not an id */ }
+    ev.preventDefault();
+    if (el) el.scrollIntoView(); else win.scrollTo(0, 0);
+    return;
+   }
+   ev.preventDefault();
+   if (leaves(u)) { read.close(); location.href = u.href; } else win.location.replace(u.href);
+  });
+ }
+ function openRead(a) {
+  const frame = document.createElement('iframe');
+  frame.title = a.textContent;
+  frame.addEventListener('load', () => tend(frame));
+  frame.src = a.href;
+  sheet.replaceChildren(frame);
+  read.querySelector('#ow-read-title').textContent = tiles[cur] ? tiles[cur].querySelector('h2').textContent : a.textContent;
+  read.querySelector('.ow-read-out').href = a.href;
+  reader = a;
+  read.showModal();
+  if (a.origin === location.origin) frame.focus(); // keys scroll the page at once; Escape still closes (see tend)
+ }
+ read.addEventListener('close', () => { sheet.replaceChildren(); if (reader && reader.isConnected) reader.focus({ preventScroll: true }); reader = null; });
+ read.querySelector('.ow-read-close').addEventListener('click', () => read.close());
+ read.addEventListener('click', ev => { if (ev.target === read) read.close(); });
+ info.addEventListener('click', ev => {
+  if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
+  const a = ev.target.closest('a[data-read]');
+  if (!a) return;
+  ev.preventDefault();
+  openRead(a);
+ });
  const byHash = () => {
   let h = '';
   try { h = decodeURIComponent(location.hash.slice(1)); } catch { /* not an id */ }

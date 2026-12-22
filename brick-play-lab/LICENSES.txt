@@ -1,0 +1,1470 @@
+react
+MIT License
+
+Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+react-dom
+MIT License
+
+Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+scheduler
+MIT License
+
+Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+lucide-react
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+three
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+cannon-es
+/*
+ * Copyright (c) 2015 cannon.js Authors
+ *
+ * Permission is hereby granted, free of charge, to any person
+ * obtaining a copy of this software and associated documentation
+ * files (the "Software"), to deal in the Software without
+ * restriction, including without limitation the rights to use, copy,
+ * modify, merge, publish, distribute, sublicense, and/or sell copies
+ * of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+ * LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+ * OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+ * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
+Photos cropped, resized and arranged for testing and training. Tomasz Maria Boiński, Sławomir Zaraziński and Bartosz Śledź, LEGO bricks for training classification network (2023), https://doi.org/10.34808/rcza-jy08, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+LDraw.org Parts Library, update 2026-11
+https://library.ldraw.org/updates
+https://creativecommons.org/licenses/by/4.0/
+Geometry was projected into grayscale training views and thumbnails. Names were normalized. Individual part authors appear in the catalog.
+Contributors including subparts and primitives
+Adam Howard [Whist]
+Adriano Aicardi
+Alex Forencich [aforencich]
+Alex Herrera [alanbrito98]
+Alex Seeley [alex]
+Alex Taylor [anathema]
+Alexandre Bourdais [x-or]
+Alfred Schmitz [AlfredS]
+Amnon Silverstein [Amnon]
+Andreas Laber [Tandini]
+Andreas Weissenburg [grubaluk]
+Andrew Ananjev [woozle]
+Andy Westrate [westrate]
+Antony Caparica [antonyc]
+Arne Hackstein
+Arthur Sigg [Pendulum]
+Attila Tamas Zimler [atzimler]
+Axel Poque
+Ben Lyttle [legotrek]
+Bernd Broich [bbroich]
+Bernd Munding
+Bert J. Giesen
+Bert Van Raemdonck [BEAVeR]
+Bertrand Lequy [Berth]
+Bjoern Sigve Storesund [Storesund]
+Bob LeVan [kyphurious]
+Bram Lambrecht
+Brent Jackson [bjackson]
+Bruno Altmann [Bruno_Altmann]
+C.L.Rasmussen [johnny-thunder]
+Carlos Arbesu [NXTbesu]
+Carsten Schmitz [Deckard]
+Chris Böhnke [KnightOfTarenta]
+Chris Dee [cwdee]
+Chris Moseley
+Christian M. Angele [cma_1971]
+Christian Neumann [Wesley]
+Christophe Mitillo [Christophe_Mitillo]
+Christopher Bulliner [CMB27]
+Christopher Pedersen [pedersen]
+Damien Duquennoy
+Damien Guichard [BrickCaster]
+Damien Roux [Darats]
+Daniel Goerner [TK-949]
+Daniele Benedettelli [benedettelli]
+Dave Schuler [Schuler]
+David Manley [djm]
+David Merryweather [hazydavy]
+Deanna Earley [DeannaEarley]
+Dennis Osborn [DennisOsborn]
+Derrick Chiu [LordAdmiral]
+Don Heyse [dheyse]
+Donald Sutter [technog]
+Douglas Taylor, Jr. [djcool905]
+Duane Hess
+Earnest J. Banbury [Banbury]
+Edwin Pilobello [g_fly]
+El'dar Ismagilov [Eldar]
+Enzo Silvestri [ienzisolves]
+Eugen [app4soft]
+Evert-Jan Boer [ejboer]
+Florent Faramond [Makou]
+Frank Engel [lostcontinent]
+Franklin W. Cain [fwcain]
+Fredrik Hareide [fhareide]
+Frits Blankenzee
+Gabriel Läufer [Dr.Bricktacular]
+Gene Welborn [dtaax]
+George Barnes [glbarnes]
+Gerald Lasser [GeraldLasser]
+Graham Wilkes [remorse]
+Greg Teft [gregteft]
+Guus-Jan Wijnhoven [guus]
+Guy Vivan [guyvivan]
+Heather Patey
+Heiko Jelnikar [KlotzKiste]
+Howard Lande [HowardLande]
+Ian Reid [Ian_Reid]
+Ignacio Fernandez Galvan [Jellby]
+Ildefonso Zanette [izanette]
+Imre Papp [ampi]
+Ingolf Weisheit [stahlwollschaf]
+Ishino Keiichiro
+J.C. Tchang [tchang]
+Jack Hawk [jhawk]
+Jaco van der Molen [Jaco]
+James Jessiman
+James Mastros [theorbtwo]
+Jan Folkersma [Stinky]
+Jason Mantor [Xanthra47]
+Jasper Speelman [JappaWakka]
+Javier Orquera [kuramapika1]
+Jeff Boen [onyx]
+Jeff Jones [notmaster]
+Jeff Stembel
+Jeffery MacEachern [legonerd]
+Jens Bauer [rockford]
+Jens Brühl [jb70]
+Jeremie Guillaume [JnO]
+Jeroen Ottens [JeroenOttens]
+Jim DeVona [anoved]
+Joachim Probst
+Joao Almeida [TullariS]
+Joel Barker [joel333]
+Joerg Sommerer [Brickaneer]
+Johann Eisner [technicbasics]
+John Boozer [jediknight219]
+John Jensen
+John Riley [jriley]
+John Troxler [Gargan]
+John Van Zwieten [jvan]
+Jonathan P. Brown
+Jonathan Wilson [jonwil]
+Joseph H. Cardana
+Joshua Delahunty [dulcaoin]
+Jude Parrill [theJudeAbides]
+Karim Nassar
+Kevin Clague [kclague]
+Kevin Roach [KROACH]
+Lance Hopenwasser [cavehop]
+Larry Pieniazek [lar]
+Lars C. Hassing [larschassing]
+Lee Gaiteri [LummoxJR]
+Leonardo Zide [leozide]
+Lisa Winter [LisaWinter]
+Ludo Soete [ludo]
+Luis E. Fernandez [lfernand]
+Lutz Uhlmann [El-Lutzo]
+Maciej Kowalik [Madmaks]
+Magnus Forsberg [MagFors]
+Manfred Moolhuysen
+Manfred Schaefer [Lego-Manfred]
+Marc Giraudet [Mad_Marc]
+Marc Klein [marckl]
+Marc Schickele [samrotule]
+Marek Idec [Maras]
+Mark Chittenden [mdublade]
+Mark Kennedy [mkennedy]
+Martin G Cormier
+Martyn Boogaarts
+Massimo Maso [Sirio]
+Matt Schild [mschild]
+Matthew J. Chiles [mchiles]
+Matthew Morrison [cuddlyogre]
+Max Martin Richter [MMR1988]
+Max Murtazin [SwampKryakwa]
+Max Seidenstücker [MaxSeidenstuecker]
+Merlijn Wissink [legolijntje]
+Michael Heidemann [mikeheide]
+Michal Moc [michalmoc]
+Miguel Agullo [MiguelAgullo]
+Mikkel Bech Jensen [gaia]
+Miklos Hosszu [hmick]
+N. W. Perry [Plastikean]
+Nathan Wright
+Niels Bugge [SirBugge]
+Niels Karsdorp [nielsk]
+Niklas Buchmann [NiklasB]
+Nils Schmidt [BlackBrick89]
+Orion Pobursky [OrionP]
+Owen Burgoyne [C3POwen]
+Paolo Campagnaro [pcampagn]
+Paul Easter [pneaster]
+Paul Izquierdo Rojas [pir]
+Paul Schelleman [schellie]
+Paweł Turalski [C3technic]
+Peter Blomberg [WUIt]
+Peter Grass [Evilspyre]
+Peter Lind [peterlinddk]
+Peter Watts [FrozenPea]
+Philip Peickert [mr51flip]
+Philip van Heemstra [BrickBaron]
+Philippe Hurbain [Philo]
+R. M. Rodinsky [dublar]
+Rafael Skibicki [Rola]
+Ralf Kochanowski [rkoch]
+Reinhard "Ben" Beneke [Ben_aus_BS]
+Remco Braak [remco1974]
+Remco Canten [rempie]
+Rene Rechthaler [Blechtaler]
+Reuben Pearse [ReubenPearse]
+Richard Baxter [rbaxter]
+Richard Finegold
+Robert Paciorek [bercik]
+Robert Sexton [rhsexton]
+Rolf Osterthun [Rolf]
+Ronald Scott Moody [rmoody]
+Ronald Vallenduuk [Duq]
+Ross Crawford [rosco]
+Ryan Dennett
+Sam Roberts [sroberts]
+Santeri Piippo [arezey]
+Sascha Broich [SaschaBroich]
+Shimpei Ohsumi [Shimpei-Ohsumi]
+Stan Isachenko [angmarec]
+Stefan Frenz [smf]
+Steffen [Steffen]
+Stephan Meisinger [smr]
+Steve Bliss [sbliss]
+Steve Chisnall [StevieC]
+Steve Demlow [demlow]
+Stig-Erik Blomqvist [stigge72]
+Sven Moritz Hein [smhltec]
+Svend Eisenhardt [eisenhardt]
+Sybrand Bonsma [Sybrand]
+Sylvain Sauvage [SLS]
+Takeshi Takahashi [RainbowDolphin]
+Taylor Bangs [DoomTay]
+Thomas Burger [grapeape]
+Tim Gould [timgould]
+Tim Lampmann [L4mpi]
+Tomas Kralicek [RabbiT_CZ]
+Tony Hafner [hafhead]
+Tore Eriksson [Tore_Eriksson]
+Travis Cobbs [tcobbs]
+Trevor Sandy [bootknuckle]
+Troy [peloquin]
+Ulrich Röder [UR]
+Victor Di Rienzo [tatubias]
+Vincent Messenet [Cheenzo]
+William Howard [WilliamH]
+Willy Tschager [Holly-Wood]
+Yann Bouzon [Zaghor]
+Yu Zhang [ishkafel]
+Zoltan Keri [kzoltan82]
+[PTadmin]
+
+LDRAW.ORG PARTS LIBRARY AGREEMENT: CAreadme.txt
+
+1. Introduction
+
+The following is the README text for the LDraw.org Parts Library
+licensed by the Creative Commons Attribution License 2.0 (CC BY 2.0) and
+Creative Commons Attribution License 4.0 International (CC BY 4.0)
+as specified by the LDraw Contributor Agreement (CA).
+
+However this document is not a license! It is simply a handy reference
+for understanding the Legal Code (the full license), which can be
+found in the CAlicense.txt file (CC BY 2.0) or CALicense4.txt (CC BY 4.0),
+it is a human-readable expression of some key terms. Think of it as the
+user-friendly interface to the Legal Code beneath. This text itself has no
+legal value and its contents do not appear in the actual license. For a deeper
+insight please visit:
+http://creativecommons.org/licenses/by/2.0/
+http://creativecommons.org/licenses/by/4.0/
+
+Parts which fall under this agreement will contain one of the following lines in
+the header:
+
+Parts submitted/edited before 2023-03-05 where some (but not all) authors or 
+editors have affirmed the new CA:
+0 !LICENSE Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt
+
+Modifications of dual licensed parts:
+All modifications to the original work will be listed in individual !HISTORY 
+lines. For all !HISTORY lines dated before 2023-03-05, the modification is 
+licensed under the CC BY 2.0 license. For all !HISTORY lines dated on or after 
+2023-03-05, the modification is licensed under the CC BY 4.0 license
+
+Parts submitted/edited on or after 2023-03-05 or
+Parts submitted/edited before 2023-03-05 where all authors and editors have 
+affirmed the new CA:
+0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+
+Note:
+The following line was originally used in the Parts Library and its use is
+considered to be depreciated. "CCAL version 2.0" should be
+read to mean CC BY 2.0.
+0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+
+
+2. Rights
+
+You are free:
+  * To distribute, remix, adapt, and build upon the material in any
+    medium or format, so long as attribution, as specified by the license,
+    is given to the creator.
+  * To make commercial use of the CA approved LDraw Parts Library
+
+Given the following attribution is provided:
+  1. Name the creator
+  2. Provide a URL for the work
+  3. Name the license
+  4. Provide a URL for the license
+  5. Note whether the work has been modified
+
+Items 1-4 are provided by either the file itself or this document. Item 5 is 
+your responsibility if you have modified the work.
+
+Please read the following best practices article regarding attribution:
+https://wiki.creativecommons.org/wiki/best_practices_for_attribution
+
+4. Enforcements
+
+The single copyright holders are the sole entity responsible for
+enforcements of their copyrights. For purposes of enforcement
+LDraw.org considers the following good rules of thumb to determine
+if a new file is not a Derivative Work. Anything else should be
+considered a Derivative work and an attribution would be required.
+If in doubt, contact the current LDraw SteerCo.
+
+What is not considered a Derivative work?
+
+  * Rendered images generated from the LDraw library. Rendering here
+    covers any conversion of a 3D model file into a 2D image.
+
+  * Model files containing references only (the source code for the
+    part may NOT be included in any form) to parts in the official
+    LDraw Parts Library at the time of their creation. Part files
+    which are marked as unofficial at the time of creation may be
+    included in full in the model file. If the sole or main purpose (as
+    determined by the LDraw SteerCo in consultation with the potentially
+    offending author and the LDraw community at large) of the model file
+    is to include large numbers of unofficial parts then it WILL be
+    considered a derivative work.
+
+  * Alternative libraries of parts which LDraw.org does not own or
+    enforce the copyright. If some or more of the parts in the library
+    are converted from the LDraw Parts Library then they must be
+    considered a Derivative Work.
+Special part geometry used in rendered covers and projected guide images. Converted to mesh, positioned, shaded and rendered for Brick Play Lab.
+11212 · Plate 3 x 3 · Rolf Osterthun [Rolf]
+11213 · Plate 6 x 6 Round with Hole and Snapstud · Magnus Forsberg [MagFors]
+11477 · Slope Brick Curved 2 x 1 · Owen Burgoyne [C3POwen]
+15068 · Slope Brick Curved 2 x 2 x 0.667 · Owen Burgoyne [C3POwen]
+15254 · Arch 1 x 6 x 2 with Thin Top · Michael Heidemann [mikeheide]
+15332 · Fence Spindled 1 x 4 x 2 with 4 Studs · Owen Burgoyne [C3POwen]
+15397 · Plate 3 x 3 Cross · Max Martin Richter [MMR1988]
+15535 · Tile 2 x 2 Round with Hole · Max Martin Richter [MMR1988]
+15573 · Plate 1 x 2 with Groove with 1 Centre Stud, without Understud · Magnus Forsberg [MagFors]
+16577 · Arch 1 x 8 x 2 Raised · Magnus Forsberg [MagFors]
+18674 · Plate 2 x 2 Round with 1 Centre Stud · Philippe Hurbain [Philo]
+22388 · Slope Brick 50 1 x 1 x 0.667 Quadruple · Magnus Forsberg [MagFors]
+22888 · Plate 4 x 8 Round Semicircle · Gerald Lasser [GeraldLasser]
+2357 · Brick 2 x 2 Corner · James Jessiman
+2419 · Plate 3 x 6 without Corners · James Jessiman
+2420 · Plate 2 x 2 Corner · James Jessiman
+24246 · Tile 1 x 1 with Rounded End · Owen Burgoyne [C3POwen]
+2431 · Tile 1 x 4 with Groove · Santeri Piippo [arezey]
+2450 · Plate 3 x 3 without Corner · James Jessiman
+24866 · Plate 1 x 1 with 5 Petals · Philippe Hurbain [Philo]
+25269 · Tile 1 x 1 Corner Round · Magnus Forsberg [MagFors]
+2639 · Plate 4 x 4 Corner · James Jessiman
+26601 · Plate 2 x 2 without Corner · Magnus Forsberg [MagFors]
+2730 · Technic Brick 1 x 10 with Holes · James Jessiman
+2877 · Brick 1 x 2 with Grille · James Jessiman
+30136 · Brick 1 x 2 Log · Steve Bliss [sbliss]
+30165 · Brick 2 x 2 with Curved Top and 2 Studs on Top · Lutz Uhlmann [El-Lutzo]
+3028 · Plate 6 x 12 · James Jessiman
+30357 · Plate 3 x 3 with 2 x 2 Corner Round · Vincent Messenet [Cheenzo]
+30363 · Slope Brick 18 4 x 2 · John Van Zwieten [jvan]
+3045 · Slope Brick 45 2 x 2 Double Convex · James Jessiman
+30503 · Plate 4 x 4 without Corner · Ronald Scott Moody [rmoody]
+30565 · Plate 4 x 4 with Corner Round · Gerald Lasser [GeraldLasser]
+3185 · Fence Lattice 1 x 4 x 2 · James Jessiman
+32000 · Technic Brick 1 x 2 with Holes · James Jessiman
+32059 · Plate 4 x 6 without Corners · Steve Bliss [sbliss]
+32062 · Technic Axle 2 Notched · Steve Bliss [sbliss]
+32064a · Technic Brick 1 x 2 with Axlehole with Open Sides and Stud Blocker · Lutz Uhlmann [El-Lutzo]
+32073 · Technic Axle 5 · Magnus Forsberg [MagFors]
+32278 · Technic Beam 15 · Ishino Keiichiro
+32316 · Technic Beam 5 · Philippe Hurbain [Philo]
+32523 · Technic Beam 3 · Tim Gould [timgould]
+32524 · Technic Beam 7 · Philippe Hurbain [Philo]
+32932 · Fence Ornamented 1 x 4 x 2 with Square Lattice · Philippe Hurbain [Philo]
+3298 · Slope Brick 33 3 x 2 · James Jessiman
+33909 · Plate 2 x 2 with 2 Studs on One Edge · Magnus Forsberg [MagFors]
+3633 · Fence Lattice 1 x 4 x 1 · James Jessiman
+3659 · Arch 1 x 4 · James Jessiman
+3673 · Technic Pin · James Jessiman
+3700 · Technic Brick 1 x 2 with Hole · James Jessiman
+3701 · Technic Brick 1 x 4 with Holes · James Jessiman
+3705 · Technic Axle 4 · James Jessiman
+3706 · Technic Axle 6 · James Jessiman
+3707 · Technic Axle 8 · James Jessiman
+3895 · Technic Brick 1 x 12 with Holes · James Jessiman
+40490 · Technic Beam 9 · Ross Crawford [rosco]
+4162 · Tile 1 x 8 · James Jessiman
+41740 · Plate 1 x 4 with Two Studs and Groove · Philippe Hurbain [Philo]
+42022 · Slope Brick Curved 6 x 1 · Franklin W. Cain [fwcain]
+4216 · Brick 1 x 2 with Groove · Christian M. Angele [cma_1971]
+4282 · Plate 2 x 16 · James Jessiman
+4286 · Slope Brick 33 3 x 1 · James Jessiman
+44126 · Slope Brick Curved 6 x 2 · Chris Böhnke [KnightOfTarenta]
+4460b · Slope Brick 75 2 x 1 x 3 with Hollow Stud · Max Martin Richter [MMR1988]
+4490 · Arch 1 x 3 · James Jessiman
+4519 · Technic Axle 3 · James Jessiman
+50950 · Slope Brick Curved 3 x 1 · Orion Pobursky [OrionP]
+54200 · Slope Brick 31 1 x 1 x 0.667 · Orion Pobursky [OrionP]
+60474 · Plate 4 x 4 Round with Hole and Snapstud · Alex Taylor [anathema]
+60477 · Slope Brick 18 4 x 1 · J.C. Tchang [tchang]
+60479 · Plate 1 x 12 · Philippe Hurbain [Philo]
+6081 · Brick 2 x 4 x 1.333 with Curved Top · James Jessiman
+6091 · Brick 2 x 1 x 1.333 with Curved Top · James Jessiman
+6182 · Arch 1 x 4 x 2 · James Jessiman
+6215 · Brick 2 x 3 with Curved Top · James Jessiman
+6231 · Panel 1 x 1 x 1 Corner with Rounded Corners · James Jessiman
+6233 · Cone 3 x 3 x 2 · Steve Bliss [sbliss]
+63864 · Tile 1 x 3 · Tim Gould [timgould]
+6541 · Technic Brick 1 x 1 with Hole · James Jessiman
+6636 · Tile 1 x 6 · James Jessiman
+85861 · Plate 1 x 1 Round with Open Stud · Magnus Forsberg [MagFors]
+85984 · Slope Brick 31 1 x 2 x 0.667 · Magnus Forsberg [MagFors]
+87079 · Tile 2 x 4 · Tim Gould [timgould]
+87580 · Plate 2 x 2 with Groove with 1 Centre Stud · Joerg Sommerer [Brickaneer]
+88646 · Plate 3 x 4 with 4 Studs in Centre · Magnus Forsberg [MagFors]
+88930 · Slope Brick Curved 2 x 4 with Underside Studs · Magnus Forsberg [MagFors]
+90195 · Panel 1 x 2 x 2 Hollow Stud with Arched Window Opening · Donald Sutter [technog]
+92947 · Brick 2 x 2 Round with Grille · Joerg Sommerer [Brickaneer]
+92950 · Arch 1 x 6 Raised · Alex Taylor [anathema]
+93273 · Slope Brick Curved 4 x 1 Double · Magnus Forsberg [MagFors]
+93606 · Slope Brick Curved 4 x 2 · Magnus Forsberg [MagFors]
+98100 · Cone 2 x 2 Truncated · Magnus Forsberg [MagFors]
+98283 · Brick 1 x 2 with Embossed Bricks · Philippe Hurbain [Philo]
+10197 · Technic Axle and Pin Connector Hub with 2 Axles at 90 Degrees · Rolf Osterthun [Rolf]
+10201 · =Bracket 1 x 2 - 1 x 4 with Rounded Corners · Chris Dee [cwdee]
+10288 · Technic Angle Connector (3 x 120 degree) · Rolf Osterthun [Rolf]
+10314 · Brick 1 x 4 x 1.333 with Curved Top without Understuds · Philippe Hurbain [Philo]
+10928 · Technic Gear 8 Tooth Reinforced · Daniele Benedettelli [benedettelli]
+11090 · Bar Tube with Clip · Philippe Hurbain [Philo]
+11153 · =Slope Brick Curved 4 x 1 · Rolf Osterthun [Rolf]
+11211 · Brick 1 x 2 with Two Studs on One Side · Magnus Forsberg [MagFors]
+11214 · Technic Axle Pin Long with Friction with 2L Pin · Philippe Hurbain [Philo]
+11215 · Bracket 5 x 2 x 1.333 with Understud in Centre · J.C. Tchang [tchang]
+11272 · Technic Axle Connector 2 x 3 Quadruple · Christophe Mitillo [Christophe_Mitillo]
+11458 · Plate 1 x 2 with Offset Peghole · Magnus Forsberg [MagFors]
+11476 · Plate 1 x 2 with Clip Horizontal on Side (Thick C-Clip) · Magnus Forsberg [MagFors]
+11478 · Technic Beam 5 x 0.5 Liftarm with Axle Holes at Both Ends · Max Martin Richter [MMR1988]
+13349 · Wedge 4 x 4 Triple Inverted with Ribs between Studs · Magnus Forsberg [MagFors]
+13547 · Slope Brick Curved 4 x 1 Inverted · Owen Burgoyne [C3POwen]
+13548 · Slope Brick 45 2 x 2 Double Convex with 45 Corner · Philippe Hurbain [Philo]
+13731 · =Slope Brick Curved 1 x 8 with Plate 1 x 2 · [PTadmin]
+14395 · Arch 1 x 5 x 4 with Thin Walls · Michael Heidemann [mikeheide]
+14417 · Plate 1 x 2 with Ball Joint-8 on Side · Owen Burgoyne [C3POwen]
+14419 · Plate 1 x 2 with Socket Joint-8 with Friction and Ball Joint-8 · Tim Gould [timgould]
+14704 · Plate 1 x 2 with Socket Joint-8 with Friction Centre · Tim Gould [timgould]
+14720 · Technic Beam 5 x 3 H-shaped · Philippe Hurbain [Philo]
+15070 · Plate 1 x 1 with Tooth Perpendicular · Magnus Forsberg [MagFors]
+15092 · Plate 2 x 2 with 2 Pins · Magnus Forsberg [MagFors]
+15100 · Technic Pin with Friction with Perpendicular Pin Hole Type 1 · Philippe Hurbain [Philo]
+15379 · =Technic Chain Tread 2.5 Wide · Michael Heidemann [mikeheide]
+15395 · Dome 2 x 2 Inverted with Stud and Tube · Philippe Hurbain [Philo]
+15460 · Technic Steering Arm with 3 Ball Joints with 1L Arm Side Connection · Philippe Hurbain [Philo]
+15461 · Technic Connector 3 x 1 x 2 with Peghole and Two Pins (Inline Slits) · Philippe Hurbain [Philo]
+15470 · Plate 1 x 1 Round with Swirled Top · Philippe Hurbain [Philo]
+15672 · Slope Plate 45 2 x 1 · Remco Canten [rempie]
+15706 · Plate 1 x 4 with Plate 1 x 4 at 45 Degrees · Owen Burgoyne [C3POwen]
+15712 · Tile 1 x 1 with Clip (Thick C-Clip) · Magnus Forsberg [MagFors]
+17114 · Brick 2 x 2 with Two Ball Joints and Axlehole · Rolf Osterthun [Rolf]
+17485 · Brick 2 x 2 Round with Pin Holes · Magnus Forsberg [MagFors]
+18649 · Plate 1 x 2 with Handles on Opposite Ends · Owen Burgoyne [C3POwen]
+18651 · Technic Axle Pin Long with Friction with 2L Axle · Owen Burgoyne [C3POwen]
+18653 · Arch 1 x 3 x 2 Inverted · Rolf Osterthun [Rolf]
+18677 · Plate 1 x 2 with Offset Peghole on Underside · Owen Burgoyne [C3POwen]
+18838 · Arch 1 x 12 x 3 Raised with 5 Internal Ribs · Philippe Hurbain [Philo]
+18969 · Panel 4 x 4 x 13 Curved Tapered with Clip at Each End · Philippe Hurbain [Philo]
+19159 · Technic Connector 3 x 1 x 3 with 2 Clips and 2 Pins with Squared Inside · Philippe Hurbain [Philo]
+20482 · Tile 1 x 1 Round with Pin and Pin Hole · Gerald Lasser [GeraldLasser]
+21229 · Fence Spindled 4 x 4 x 2 Quarter Round with 3 Studs · Damien Roux [Darats]
+22385 · Tile 3 x 2 with Angled End · Owen Burgoyne [C3POwen]
+22390 · Wedge 6 x 8 Double with Cutout · Philippe Hurbain [Philo]
+22391 · Wedge 4 x 4 Pointed · Gerald Lasser [GeraldLasser]
+22484 · Bar 2L with Ball Joint-8 · Magnus Forsberg [MagFors]
+22885 · Brick 1 x 2 x 1.667 with Studs on 1 Side · Owen Burgoyne [C3POwen]
+22889 · Slope Brick 45 6 x 2 Double Inverted with Open Centre · Owen Burgoyne [C3POwen]
+22890 · Plate 1 x 2 with Ball Joint-8 on End · Owen Burgoyne [C3POwen]
+22961 · Technic Axle with Perpendicular Pin Hole · Philippe Hurbain [Philo]
+23969 · Panel 1 x 2 x 1 Double Corner with Rounded Corners · Owen Burgoyne [C3POwen]
+24014 · Technic Gear 12 Tooth Double Bevel with Axle Extension · Magnus Forsberg [MagFors]
+24122 · Technic Axle Hole with 2 Perpendicular Bar Tubes · Philippe Hurbain [Philo]
+24299 · Wing 2 x 2 Left · Magnus Forsberg [MagFors]
+24316 · Technic Axle 3 with Stop · Owen Burgoyne [C3POwen]
+24375 · Technic Rubber Pin for Chain Tread 5 Wide · Philippe Hurbain [Philo]
+2441 · Car Base 7 x 4 x 0.667 · James Jessiman
+24505 · =Technic Gear 24 Tooth with Single Axle Hole · Philippe Hurbain [Philo]
+2454 · ~Brick 1 x 2 x 5 (Obsolete) · James Jessiman
+2458 · Brick 1 x 2 with Pin · James Jessiman
+2460 · Tile 2 x 2 with Pin · James Jessiman
+2476a · Plate 2 x 2 with Pin Type 1 · James Jessiman
+2486 · Bar 1 x 8 x 2 · James Jessiman
+2540 · Plate 1 x 2 with Handle · James Jessiman
+25893 · ~Plate 1 x 1 Round with Horizontal Handle Below (Obsolete) · Magnus Forsberg [MagFors]
+26047 · Plate 1 x 1 Round with Horizontal Handle on Side · Magnus Forsberg [MagFors]
+2654a · Dish 2 x 2 with Rim · Evert-Jan Boer [ejboer]
+26604 · Brick 1 x 1 with Studs on Two Adjacent Sides · Niklas Buchmann [NiklasB]
+27255 · Plate 6 x 6 Hexagonal with Pin Hole and Handles · Philippe Hurbain [Philo]
+27262 · Windscreen 6 x 4 x 1 Pentagonal with Handle · Gerald Lasser [GeraldLasser]
+27266 · Brick 2 x 2 Round with 8 Spikes · Gerald Lasser [GeraldLasser]
+2736 · Technic Axle Towball · James Jessiman
+27940 · Technic Axle 3L with Middle Perpendicular Pin Hole · Philippe Hurbain [Philo]
+2853a · Technic Engine Crankshaft with Slot · Magnus Forsberg [MagFors]
+2854 · Technic Engine Crankshaft Centre · Guy Vivan [guyvivan]
+2904 · Technic Brick 2 x 2 with Motorcycle Steering Head · Guy Vivan [guyvivan]
+2921 · Brick 1 x 1 with Handle · James Jessiman
+2926 · Plate 1 x 4 with 2 Wheel Pins · James Jessiman
+30000 · Brick 2 x 2 with Pins and Axlehole · James Jessiman
+30044 · Window 1 x 2 x 2.667 with Rounded Top · James Jessiman
+30046 · Window 1 x 2 x 2.667 Pane Lattice Diamond with Rounded Top · Adam Howard [Whist]
+30099 · Arch 1 x 5 x 4 Inverted · Thomas Burger [grapeape]
+30157a · Plate 2 x 4 with Rounded Pins · Paul Easter [pneaster]
+30237 · Brick 1 x 2 with Clip Vertical (Thick U-Clip) with Centre Notch · Franklin W. Cain [fwcain]
+30361d · Cylinder 2 x 2 x 2 Robot Body with Bottom Axle Holder · Joerg Sommerer [Brickaneer]
+30367c · Cylinder 2 x 2 with Dome Top with Axle Hole and Hollow Stud · Magnus Forsberg [MagFors]
+30387 · Hinge Brick 1 x 4 Locking Double, Two Finger End with 9 Teeth · John Van Zwieten [jvan]
+30414 · Brick 1 x 4 with Studs on Side · R. M. Rodinsky [dublar]
+30552 · Hinge Arm Locking with Single Finger and Axlehole · Franklin W. Cain [fwcain]
+30553 · Hinge Arm Locking with Dual Finger and Axlehole · Franklin W. Cain [fwcain]
+3068b · Tile 2 x 2 with Groove · Takeshi Takahashi [RainbowDolphin]
+32002 · Technic Pin 3/4 · James Jessiman
+32013 · Technic Angle Connector #1 · Lutz Uhlmann [El-Lutzo]
+32014 · Technic Angle Connector #6 (90 degree) · Lutz Uhlmann [El-Lutzo]
+32015 · Technic Angle Connector #5 (112.5 degree) · Lutz Uhlmann [El-Lutzo]
+32016 · Technic Angle Connector #3 (157.5 degree) · Lutz Uhlmann [El-Lutzo]
+32017 · Technic Beam 5 x 0.5 · Lutz Uhlmann [El-Lutzo]
+32028 · Plate 1 x 2 with Door Rail · Remco Braak [remco1974]
+32034 · Technic Angle Connector #2 (180 degree) · Lutz Uhlmann [El-Lutzo]
+32039 · Technic Connector (Axle/Bush) Type 1 · Guy Vivan [guyvivan]
+32054 · Technic Pin Long with Stop Bush · Guy Vivan [guyvivan]
+32056 · Technic Beam 3 x 3 x 0.5 Liftarm Bent 90 · Lutz Uhlmann [El-Lutzo]
+32123b · Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced · J.C. Tchang [tchang]
+32124 · Technic Rotor 2 Blade with 4 Studs · Rene Rechthaler [Blechtaler]
+32126 · Technic Connector Toggle Joint Smooth · Guy Vivan [guyvivan]
+32140 · Technic Beam 2 x 4 Liftarm Bent 90 · Guy Vivan [guyvivan]
+32184 · Technic Cross Block 1 x 3 (Axle/Pin/Axle) · Jeff Boen [onyx]
+32187 · Technic Transmission Driving Ring Extension · Marc Klein [marckl]
+32192 · Technic Angle Connector #4 (135 degree) · Lutz Uhlmann [El-Lutzo]
+32198a · Technic Gear 20 Tooth Bevel with Two Axlehole Slots · Marc Klein [marckl]
+32250 · Technic Beam 3 x 5 x 0.5 Liftarm Bent 90 Quarter Ellipse · Ishino Keiichiro
+32291 · Technic Cross Block 2 x 2 (Axle/Twin Pin) · Guy Vivan [guyvivan]
+32348 · Technic Beam 4 x 4 Liftarm Bent 53.13 · Ishino Keiichiro
+32449 · Technic Beam 4 x 0.5 Liftarm · Guy Vivan [guyvivan]
+3245c · Brick 1 x 2 x 2 without Understud · Stephan Meisinger [smr]
+32526 · Technic Beam 3 x 5 Bent 90 · Jonathan P. Brown
+32529 · Technic Pin Joiner Plate 1 x 2 x 1 & 1/2 · Guy Vivan [guyvivan]
+32530 · Technic Tile 1 x 2 with Two Holes · Michael Heidemann [mikeheide]
+32557 · Technic Cross Block 2 x 3 (Pin/Pin/Twin Pin) · Donald Sutter [technog]
+32828 · Plate 1 x 1 Round with Bar · Magnus Forsberg [MagFors]
+33291 · Plate 1 x 1 Round with Tabs · John Riley [jriley]
+33299b · Technic Beam 3 x 0.5 Liftarm with Boss and Pin with Open Central Axle Hole · Santeri Piippo [arezey]
+35044 · Plate 4 x 4 with 3 x 3 Quarter Circle Cutout · Gerald Lasser [GeraldLasser]
+3639 · Hinge Plate 2 x 4 with Articulated Joint - Male · James Jessiman
+3640 · Hinge Plate 2 x 4 with Articulated Joint - Female · James Jessiman
+3660a · ~Slope Brick 45 2 x 2 Inverted without Inner Stopper Ring (Obsolete) · James Jessiman
+3665a · Slope Brick 45 2 x 1 Inverted without Inner Stopper Ring · James Jessiman
+3676 · Slope Brick 45 2 x 2 Inverted Double Convex · James Jessiman
+3679 · Turntable 2 x 2 Plate Top · James Jessiman
+3680 · Turntable 2 x 2 Plate Base · James Jessiman
+36840 · Bracket 1 x 1 - 1 x 1 Up · Magnus Forsberg [MagFors]
+36841 · Bracket 1 x 1 - 1 x 1 Down · Magnus Forsberg [MagFors]
+3684c · Slope Brick 75 2 x 2 x 3 with Solid Studs · Tomas Kralicek [RabbiT_CZ]
+3713 · Technic Bush with Two Flanges · James Jessiman
+3747b · Slope Brick 33 3 x 2 Inverted with Ribs between Studs · Max Martin Richter [MMR1988]
+3749 · Technic Axle Pin · James Jessiman
+3957a · Antenna 4H with Rounded Top · James Jessiman
+3960 · Dish 4 x 4 Inverted · James Jessiman
+39739 · Tile 1 x 1 Heart Shape · Philippe Hurbain [Philo]
+4070 · Brick 1 x 1 with Headlight · James Jessiman
+4081b · Plate 1 x 1 with Clip Light Type 2 · James Jessiman
+4083 · Bar 1 x 4 x 2 with Studs · James Jessiman
+40902 · Hinge Brick 2 x 2 Locking with Reduced Axlehole and Dual Finger, 9 Teeth · Donald Sutter [technog]
+41530 · Propeller 8 Blade 5 Diameter · Philippe Hurbain [Philo]
+41532 · Hinge Arm Locking with Single Finger and Friction Pin · Franklin W. Cain [fwcain]
+41677 · Technic Beam 2 x 0.5 Liftarm · Orion Pobursky [OrionP]
+41678 · Technic Cross Block 2 x 2 Split (Axle/Twin Pin) · Orion Pobursky [OrionP]
+41682 · Bracket 2 x 2 - 1 x 2 Up Centred · Gerald Lasser [GeraldLasser]
+41747 · Wedge 2 x 6 Double Right · Franklin W. Cain [fwcain]
+41748 · Wedge 2 x 6 Double Left · Franklin W. Cain [fwcain]
+4176 · Windscreen 2 x 6 x 2 · James Jessiman
+41768 · Wedge 4 x 2 Left · Donald Sutter [technog]
+41769a · Wing 2 x 4 Right without Chamfer · Takeshi Takahashi [RainbowDolphin]
+41770a · Wing 2 x 4 Left without Chamfer · Takeshi Takahashi [RainbowDolphin]
+4185a · Technic Wedge Belt Wheel - Not Reinforced · James Jessiman
+42003 · Technic Cross Block 1 x 3 (Axle/Pin/Pin) · Donald Sutter [technog]
+42023 · Slope Brick Curved 6 x 1 Inverted · Donald Sutter [technog]
+4218b · Roller Door Normal · Jaco van der Molen [Jaco]
+42446 · Bracket 1 x 1 - 1 x 1 Thin with Stud Hole · Steve Bliss [sbliss]
+4274 · Technic Pin 1/2 · James Jessiman
+4287b · Slope Brick 33 3 x 1 Inverted with Notch, Stud Blocker and Thick Front · Massimo Maso [Sirio]
+43708 · Slope Brick 18 4 x 4 Corner · Guy Vivan [guyvivan]
+43712 · Wedge 6 x 4 Triple Curved · Guy Vivan [guyvivan]
+43713 · Wedge 6 x 4 Triple Curved Inverted · John Riley [jriley]
+43719 · Wing 4 x 4 with 2 x 2 Cutout · John Riley [jriley]
+43898 · Dish 3 x 3 Inverted · John Riley [jriley]
+44568 · Hinge Plate 1 x 4 Locking with Two Single Fingers on Side · Orion Pobursky [OrionP]
+44728 · Bracket 1 x 2 - 2 x 2 Down · Brent Jackson [bjackson]
+44809 · Technic Cross Block 2 x 2 Bent 90 (Pin/Pin/Pin) · Guy Vivan [guyvivan]
+44861 · Plate 1 x 2 with Single Clip on Top (Thick C-Clip) · Vincent Messenet [Cheenzo]
+4488 · Plate 2 x 2 with 1 Wheel Pin · James Jessiman
+4510 · Plate 1 x 8 with Door Rail · James Jessiman
+45590 · Technic Axle Joiner Double Flexible · Guy Vivan [guyvivan]
+45677 · Wedge 4 x 4 x 0.667 Curved · Guy Vivan [guyvivan]
+4600 · Plate 2 x 2 with 2 Wheel Pins · James Jessiman
+4727 · Plant Flower 2 x 2 Leaves · Tore Eriksson [Tore_Eriksson]
+4733 · Brick 1 x 1 with Studs on Four Sides · James Jessiman
+47397 · Wing 3 x 12 Left · Donald Sutter [technog]
+47398 · Wing 3 x 12 Right · Donald Sutter [technog]
+4740 · Dish 2 x 2 Inverted · James Jessiman
+4742 · Cone 4 x 4 x 2 Hollow Without Studs · Gerald Lasser [GeraldLasser]
+47456 · Slope Brick Curved 2 x 3 x 0.667 with Fin and 2 Top Studs · Jeff Jones [notmaster]
+47753 · Wedge 4 x 4 Triple Curved without Studs · Chris Böhnke [KnightOfTarenta]
+47755 · Wedge 4 x 3 Curved with 2 x 2 Cutout · Tim Gould [timgould]
+47905 · Brick 1 x 1 with Studs on Two Opposite Sides · Sven Moritz Hein [smhltec]
+48092 · Brick 4 x 4 Corner Round · Guy Vivan [guyvivan]
+48169 · Technic Brick 2 x 2 with Hole and Rotation Joint Socket · Guy Vivan [guyvivan]
+48171 · Technic Brick 2 x 2 with Hole, Half Rotation Joint Ball Vert · Guy Vivan [guyvivan]
+48336 · Plate 1 x 2 with Handle Type 2 · Guy Vivan [guyvivan]
+4871 · Slope Brick 45 4 x 2 Double Inverted with Open Centre · James Jessiman
+48723 · Bar 1L Quadruple with Axlehole Hub · Tim Gould [timgould]
+48729b · Bar 1.5L with Clip with Truncated Sides and Hole in Shaft · Willy Tschager [Holly-Wood]
+48933 · Wedge 4 x 4 Triple with Stud Notches · Willy Tschager [Holly-Wood]
+48989 · Technic Cross Block 1 x 3 (Pin/Pin/Pin) with 4 Pins · Guy Vivan [guyvivan]
+49668 · Plate 1 x 1 with Tooth In-line · Bernd Broich [bbroich]
+50304 · Wing 3 x 8 Pentagonal Right · Magnus Forsberg [MagFors]
+50305 · Wing 3 x 8 Pentagonal Left · Magnus Forsberg [MagFors]
+50373 · Wedge 3 x 4 with Stud Notches · Guy Vivan [guyvivan]
+51739 · Wing 2 x 4 · Chris Dee [cwdee]
+52031 · Slope Brick 45 4 x 6 x 0.667 Double Curved · Guy Vivan [guyvivan]
+52501 · Slope Brick 45 6 x 1 Double Inverted with Open Centre · Michael Heidemann [mikeheide]
+54383 · Wing 3 x 6 Right · Magnus Forsberg [MagFors]
+54384 · Wing 3 x 6 Left · Magnus Forsberg [MagFors]
+55013 · Technic Axle 8 with Stop · Philippe Hurbain [Philo]
+55981 · Wheel Rim 14 x 18 with Holes on Both Sides (Needs Work) · Michael Heidemann [mikeheide]
+57519 · Technic Sprocket Wheel 40.4 · Donald Sutter [technog]
+57520 · Technic Sprocket Wheel 25.4 · Donald Sutter [technog]
+57585 · Technic Bush with Three Axles · Philippe Hurbain [Philo]
+57895 · Glass for Window 1 x 4 x 6 · Michael Heidemann [mikeheide]
+57909 · Brick 2 x 2 with Ball Joint and Axlehole · Philippe Hurbain [Philo]
+58090 · Tyre 14/ 50 x 17 VR · Philippe Hurbain [Philo]
+58176 · Cylinder Domed 1 x 1 x 1.667 with Bar · Michael Heidemann [mikeheide]
+59426 · Technic Axle 5.5 with Stop Type 2 · Philippe Hurbain [Philo]
+59443 · Technic Axle Joiner Inline Smooth · Philippe Hurbain [Philo]
+60032 · Window 1 x 2 x 2 Plane with Single Hole Top and Bottom for Glass · Magnus Forsberg [MagFors]
+6005 · Arch 1 x 3 x 2 with Curved Top · James Jessiman
+6014a · Wheel Rim 12 x 11 with Round Hole · James Jessiman
+6020 · Bar 7 x 3 with Double Clips · James Jessiman
+60470b · Plate 1 x 2 with 2 Clips Horizontal (Thick C-Clips) · Max Martin Richter [MMR1988]
+60471 · Hinge Plate 1 x 2 Locking 9-Position with Dual Finger on Side · Michael Heidemann [mikeheide]
+60475b · Brick 1 x 1 with Clip Vertical (Thick C-Clip) and Hollow Stud · Owen Burgoyne [C3POwen]
+60476 · Brick 1 x 1 with Clip Horizontal (Thick C-Clip) · Magnus Forsberg [MagFors]
+60478 · Plate 1 x 2 with Handle on End · Michael Heidemann [mikeheide]
+60481a · Slope Brick 65 2 x 1 x 2 with Symmetric Stud Holder · J.C. Tchang [tchang]
+60483 · Technic Beam 2 Liftarm · Philippe Hurbain [Philo]
+60484 · Technic Beam 3 x 3 T-shaped · Philippe Hurbain [Philo]
+60596 · Door 1 x 4 x 6 Frame · J.C. Tchang [tchang]
+60598 · Window 2 x 4 x 3 with Square Holes · Magnus Forsberg [MagFors]
+60599 · Door 2 x 4 x 6 Frame · Owen Burgoyne [C3POwen]
+6060 · Arch 1 x 6 x 3.333 with Curved Top and Two Studs · James Jessiman
+60607 · Window 1 x 2 x 3 Pane Latticed with Reinforced Joints · Ulrich Röder [UR]
+60608 · Window 1 x 2 x 3 Pane with Thick Corner Tabs · Magnus Forsberg [MagFors]
+60616b · Door 1 x 4 x 6 Smooth with Chamfered Handle Plinth · Santeri Piippo [arezey]
+60621 · Door 1 x 4 x 6 Barred · Gerald Lasser [GeraldLasser]
+60623 · Door 1 x 4 x 6 with 4 Panes and Stud Handle · Alex Taylor [anathema]
+60897 · Plate 1 x 1 with Clip Vertical (Thick C-Clip) · Owen Burgoyne [C3POwen]
+61070 · Technic Beam 3 with Panel Fairing Right · Philippe Hurbain [Philo]
+61071 · Technic Beam 3 with Panel Fairing Left · Philippe Hurbain [Philo]
+61252 · Plate 1 x 1 with Clip Horizontal (Thick C-Clip) · Max Martin Richter [MMR1988]
+61409 · ~Slope Brick 18 2 x 1 x 0.667 Grille (Obsolete) · Tim Gould [timgould]
+61485 · Turntable Flat Base 4 x 4 · Santeri Piippo [arezey]
+6157 · Plate 2 x 2 with 2 Wheel Pins Extended without Wishbones · James Jessiman
+6222 · Brick 4 x 4 Round with Holes · Steve Bliss [sbliss]
+6232 · Brick 2 x 2 with Pin and Axlehole · James Jessiman
+62462 · Technic Pin Joiner Round with Slot · Philippe Hurbain [Philo]
+63868 · Plate 1 x 2 with Clip Horizontal on End (Thick C-Clip) · Alex Taylor [anathema]
+63869 · Technic Cross Block 3 x 2 (Axle/Triple Pin) · Santeri Piippo [arezey]
+64225 · Wedge 4 x 3 Triple Curved without Studs · Philippe Hurbain [Philo]
+64288 · =Cone 1 x 1 with Stop · [PTadmin]
+64391 · Technic Panel Fairing Smooth #4 (Medium) · Philippe Hurbain [Philo]
+64393 · Technic Panel Fairing Smooth #6 (Long) · Philippe Hurbain [Philo]
+64681 · Technic Panel Fairing Smooth #5 (Long) · Philippe Hurbain [Philo]
+64683 · Technic Panel Fairing Smooth #3 (Medium) · Philippe Hurbain [Philo]
+64712 · Wheel 32 x 64 Conical with Spikes and Inner 48 Tooth Gear · Philippe Hurbain [Philo]
+6536 · Technic Cross Block 1 x 2 (Axle/Pin) · James Jessiman
+6553 · Technic Connector (Axle) with Axle 1.5 · James Jessiman
+6558 · Technic Pin Long with Friction and Slot · James Jessiman
+6587 · Technic Axle 3 with Stud · James Jessiman
+6628 · Technic Pin Towball with Friction · William Howard [WilliamH]
+6632 · Technic Beam 3 x 0.5 Liftarm · Guy Vivan [guyvivan]
+72454 · Slope Brick 45 4 x 4 Double Inverted with Open Centre and 2 Holes · Owen Burgoyne [C3POwen]
+74261 · Constraction Limb 2 Extender with Rubber Black Inlay · Magnus Forsberg [MagFors]
+84954 · Windscreen 3 x 4 x 3 · Joerg Sommerer [Brickaneer]
+85080 · Brick 2 x 2 Corner Round with Stud Notch and Reinforced Underside · Max Martin Richter [MMR1988]
+85943 · Technic Brick 1 x 2 with Two Liftarms · Magnus Forsberg [MagFors]
+87081 · Brick 4 x 4 Round with Pinhole and Snapstud · Magnus Forsberg [MagFors]
+87082 · Technic Pin Long with Pin Hole Type 1 · Philippe Hurbain [Philo]
+87083 · Technic Axle 4 with Stop · Philippe Hurbain [Philo]
+87087 · Brick 1 x 1 with Stud on 1 Side · Magnus Forsberg [MagFors]
+87609 · Plate 2 x 6 x 0.667 with Four Studs On Side and Four Raised · Magnus Forsberg [MagFors]
+87620 · Brick 2 x 2 Facet · Ronald Vallenduuk [Duq]
+87697 · Tyre 12/ 40 x 11 Wide with Centre Band · Magnus Forsberg [MagFors]
+88292 · Arch 1 x 3 x 2 Ogee · Philippe Hurbain [Philo]
+88323 · Technic Chain Tread 5 Wide Reinforced · Philippe Hurbain [Philo]
+90202 · Technic Pin Connector Round with 4 Clips · Magnus Forsberg [MagFors]
+90609 · Constraction Limb 5 Straight with Middle Ball Joint · Magnus Forsberg [MagFors]
+90611 · Constraction Limb 4 Straight · Magnus Forsberg [MagFors]
+90630 · Technic Cross Block 1 x 3 (Pin/Dimple/Pin) with 2 Pins and 2 Ball Joints · Magnus Forsberg [MagFors]
+92013 · Brick 2 x 2 with Ball Socket Type 3 and Axlehole · Philippe Hurbain [Philo]
+92092 · Hinge Tile 2 x 4 with Ribs Locking without Rear Reinforcements, 9 Teeth · J.C. Tchang [tchang]
+92579 · Windscreen 4 x 8 x 2 with Handle · Jim DeVona [anoved]
+92582 · Hinge Plate 2 x 2 Locking with Single Finger On Top · Magnus Forsberg [MagFors]
+92583 · Windscreen 3 x 6 x 2 · Magnus Forsberg [MagFors]
+92589 · Door 1 x 4 x 6 Lattice · Magnus Forsberg [MagFors]
+92907 · Technic Cross Block 2 x 2 x 2 Bent 90 Split (Pin/Twin Axle) · Philippe Hurbain [Philo]
+93274 · Bracket 1 x 2 - 2 x 4 · Magnus Forsberg [MagFors]
+94161 · Window 1 x 2 x 2.667 Shutter with Rounded Top · Evert-Jan Boer [ejboer]
+98262 · Plant Flower 2 x 2 with Solid Stud · Sylvain Sauvage [SLS]
+99008 · Technic Axle 4 with Middle Cylindrical Stop · Philippe Hurbain [Philo]
+99021 · Technic Pneumatic Hose Connector with Bush · Philippe Hurbain [Philo]
+99206 · Plate 2 x 2 x 0.667 with Two Studs On Side and Two Raised with Closed Understud · J.C. Tchang [tchang]
+99207 · Bracket 1 x 2 - 2 x 2 Up · Magnus Forsberg [MagFors]
+99773 · Technic Beam 5 x 3 x 0.5 Liftarm Triangle Type 2 · Philippe Hurbain [Philo]
+99780 · Bracket 1 x 2 - 1 x 2 Up · Magnus Forsberg [MagFors]
+99781 · Bracket 1 x 2 - 1 x 2 Down · Tim Gould [timgould]
+14716 · Brick 1 x 1 x 3 · Owen Burgoyne [C3POwen]
+15207 · Panel 1 x 4 x 1 with Rounded Corners, Thin Wall · Gerald Lasser [GeraldLasser]
+2453b · Brick 1 x 1 x 5 with Solid Stud · Merlijn Wissink [legolijntje]
+3823 · Windscreen 2 x 4 x 2 · James Jessiman
+3942c · Cone 2 x 2 x 2 with Hollow Stud Open · Michael Heidemann [mikeheide]
+4865b · Panel 1 x 2 x 1 with Rounded Corners · Rolf Osterthun [Rolf]
+60581 · Panel 1 x 4 x 3 Reinforced · Rolf Osterthun [Rolf]
+60592 · Window 1 x 2 x 2 without Sill · Michael Heidemann [mikeheide]
+60593 · Window 1 x 2 x 3 without Sill · Alex Taylor [anathema]
+60594 · Window 1 x 4 x 3 without Shutter Tabs · J.C. Tchang [tchang]
+87544 · Panel 1 x 2 x 3 Reinforced · Rene Rechthaler [Blechtaler]
+87552 · Panel 1 x 2 x 2 Reinforced · J.C. Tchang [tchang]
+122c03 · Plate 2 x 2 with Red Wheels and Tyres 6/ 50 x 8 Offset Tread · Steffen [Steffen]
+14769 · Tile 2 x 2 Round with Round Underside Stud · Max Martin Richter [MMR1988]
+2412b · Tile 1 x 2 Grille with Groove · Guy Vivan [guyvivan]
+3037 · Slope Brick 45 2 x 4 · James Jessiman
+3038 · Slope Brick 45 2 x 3 · James Jessiman
+3039 · Slope Brick 45 2 x 2 · James Jessiman
+3040b · Slope Brick 45 2 x 1 · James Jessiman
+3062b · Brick 1 x 1 Round with Hollow Stud · James Jessiman
+3069b · Tile 1 x 2 with Groove · Santeri Piippo [arezey]
+3070b · Tile 1 x 1 with Groove · Chris Dee [cwdee]
+3941 · Brick 2 x 2 Round without Reinforcement · James Jessiman
+4032a · Plate 2 x 2 Round with Axlehole · James Jessiman
+6141 · Plate 1 x 1 Round · James Jessiman
+98138 · Tile 1 x 1 Round with Groove · Magnus Forsberg [MagFors]
+LDraw.org Parts Library, update 2026-11
+https://library.ldraw.org/updates
+https://creativecommons.org/licenses/by/4.0/
+Geometry was projected into grayscale training views and thumbnails. Names were normalized. Individual part authors appear in the catalog.
+Contributors including subparts and primitives
+Adam Howard [Whist]
+Adriano Aicardi
+Alex Forencich [aforencich]
+Alex Herrera [alanbrito98]
+Alex Seeley [alex]
+Alex Taylor [anathema]
+Alexandre Bourdais [x-or]
+Alfred Schmitz [AlfredS]
+Amnon Silverstein [Amnon]
+Andreas Laber [Tandini]
+Andreas Weissenburg [grubaluk]
+Andrew Ananjev [woozle]
+Andy Westrate [westrate]
+Antony Caparica [antonyc]
+Arne Hackstein
+Arthur Sigg [Pendulum]
+Attila Tamas Zimler [atzimler]
+Axel Poque
+Ben Lyttle [legotrek]
+Bernd Broich [bbroich]
+Bernd Munding
+Bert J. Giesen
+Bert Van Raemdonck [BEAVeR]
+Bertrand Lequy [Berth]
+Bjoern Sigve Storesund [Storesund]
+Bob LeVan [kyphurious]
+Bram Lambrecht
+Brent Jackson [bjackson]
+Bruno Altmann [Bruno_Altmann]
+C.L.Rasmussen [johnny-thunder]
+Carlos Arbesu [NXTbesu]
+Carsten Schmitz [Deckard]
+Chris Böhnke [KnightOfTarenta]
+Chris Dee [cwdee]
+Chris Moseley
+Christian M. Angele [cma_1971]
+Christian Neumann [Wesley]
+Christophe Mitillo [Christophe_Mitillo]
+Christopher Bulliner [CMB27]
+Christopher Pedersen [pedersen]
+Damien Duquennoy
+Damien Guichard [BrickCaster]
+Damien Roux [Darats]
+Daniel Goerner [TK-949]
+Daniele Benedettelli [benedettelli]
+Dave Schuler [Schuler]
+David Manley [djm]
+David Merryweather [hazydavy]
+Deanna Earley [DeannaEarley]
+Dennis Osborn [DennisOsborn]
+Derrick Chiu [LordAdmiral]
+Don Heyse [dheyse]
+Donald Sutter [technog]
+Douglas Taylor, Jr. [djcool905]
+Duane Hess
+Earnest J. Banbury [Banbury]
+Edwin Pilobello [g_fly]
+El'dar Ismagilov [Eldar]
+Enzo Silvestri [ienzisolves]
+Eugen [app4soft]
+Evert-Jan Boer [ejboer]
+Florent Faramond [Makou]
+Frank Engel [lostcontinent]
+Franklin W. Cain [fwcain]
+Fredrik Hareide [fhareide]
+Frits Blankenzee
+Gabriel Läufer [Dr.Bricktacular]
+Gene Welborn [dtaax]
+George Barnes [glbarnes]
+Gerald Lasser [GeraldLasser]
+Graham Wilkes [remorse]
+Greg Teft [gregteft]
+Guus-Jan Wijnhoven [guus]
+Guy Vivan [guyvivan]
+Heather Patey
+Heiko Jelnikar [KlotzKiste]
+Howard Lande [HowardLande]
+Ian Reid [Ian_Reid]
+Ignacio Fernandez Galvan [Jellby]
+Ildefonso Zanette [izanette]
+Imre Papp [ampi]
+Ingolf Weisheit [stahlwollschaf]
+Ishino Keiichiro
+J.C. Tchang [tchang]
+Jack Hawk [jhawk]
+Jaco van der Molen [Jaco]
+James Jessiman
+James Mastros [theorbtwo]
+Jan Folkersma [Stinky]
+Jason Mantor [Xanthra47]
+Jasper Speelman [JappaWakka]
+Javier Orquera [kuramapika1]
+Jeff Boen [onyx]
+Jeff Jones [notmaster]
+Jeff Stembel
+Jeffery MacEachern [legonerd]
+Jens Bauer [rockford]
+Jens Brühl [jb70]
+Jeremie Guillaume [JnO]
+Jeroen Ottens [JeroenOttens]
+Jim DeVona [anoved]
+Joachim Probst
+Joao Almeida [TullariS]
+Joel Barker [joel333]
+Joerg Sommerer [Brickaneer]
+Johann Eisner [technicbasics]
+John Boozer [jediknight219]
+John Jensen
+John Riley [jriley]
+John Troxler [Gargan]
+John Van Zwieten [jvan]
+Jonathan P. Brown
+Jonathan Wilson [jonwil]
+Joseph H. Cardana
+Joshua Delahunty [dulcaoin]
+Jude Parrill [theJudeAbides]
+Karim Nassar
+Kevin Clague [kclague]
+Kevin Roach [KROACH]
+Lance Hopenwasser [cavehop]
+Larry Pieniazek [lar]
+Lars C. Hassing [larschassing]
+Lee Gaiteri [LummoxJR]
+Leonardo Zide [leozide]
+Lisa Winter [LisaWinter]
+Ludo Soete [ludo]
+Luis E. Fernandez [lfernand]
+Lutz Uhlmann [El-Lutzo]
+Maciej Kowalik [Madmaks]
+Magnus Forsberg [MagFors]
+Manfred Moolhuysen
+Manfred Schaefer [Lego-Manfred]
+Marc Giraudet [Mad_Marc]
+Marc Klein [marckl]
+Marc Schickele [samrotule]
+Marek Idec [Maras]
+Mark Chittenden [mdublade]
+Mark Kennedy [mkennedy]
+Martin G Cormier
+Martyn Boogaarts
+Massimo Maso [Sirio]
+Matt Schild [mschild]
+Matthew J. Chiles [mchiles]
+Matthew Morrison [cuddlyogre]
+Max Martin Richter [MMR1988]
+Max Murtazin [SwampKryakwa]
+Max Seidenstücker [MaxSeidenstuecker]
+Merlijn Wissink [legolijntje]
+Michael Heidemann [mikeheide]
+Michal Moc [michalmoc]
+Miguel Agullo [MiguelAgullo]
+Mikkel Bech Jensen [gaia]
+Miklos Hosszu [hmick]
+N. W. Perry [Plastikean]
+Nathan Wright
+Niels Bugge [SirBugge]
+Niels Karsdorp [nielsk]
+Niklas Buchmann [NiklasB]
+Nils Schmidt [BlackBrick89]
+Orion Pobursky [OrionP]
+Owen Burgoyne [C3POwen]
+Paolo Campagnaro [pcampagn]
+Paul Easter [pneaster]
+Paul Izquierdo Rojas [pir]
+Paul Schelleman [schellie]
+Paweł Turalski [C3technic]
+Peter Blomberg [WUIt]
+Peter Grass [Evilspyre]
+Peter Lind [peterlinddk]
+Peter Watts [FrozenPea]
+Philip Peickert [mr51flip]
+Philip van Heemstra [BrickBaron]
+Philippe Hurbain [Philo]
+R. M. Rodinsky [dublar]
+Rafael Skibicki [Rola]
+Ralf Kochanowski [rkoch]
+Reinhard "Ben" Beneke [Ben_aus_BS]
+Remco Braak [remco1974]
+Remco Canten [rempie]
+Rene Rechthaler [Blechtaler]
+Reuben Pearse [ReubenPearse]
+Richard Baxter [rbaxter]
+Richard Finegold
+Robert Paciorek [bercik]
+Robert Sexton [rhsexton]
+Rolf Osterthun [Rolf]
+Ronald Scott Moody [rmoody]
+Ronald Vallenduuk [Duq]
+Ross Crawford [rosco]
+Ryan Dennett
+Sam Roberts [sroberts]
+Santeri Piippo [arezey]
+Sascha Broich [SaschaBroich]
+Shimpei Ohsumi [Shimpei-Ohsumi]
+Stan Isachenko [angmarec]
+Stefan Frenz [smf]
+Steffen [Steffen]
+Stephan Meisinger [smr]
+Steve Bliss [sbliss]
+Steve Chisnall [StevieC]
+Steve Demlow [demlow]
+Stig-Erik Blomqvist [stigge72]
+Sven Moritz Hein [smhltec]
+Svend Eisenhardt [eisenhardt]
+Sybrand Bonsma [Sybrand]
+Sylvain Sauvage [SLS]
+Takeshi Takahashi [RainbowDolphin]
+Taylor Bangs [DoomTay]
+Thomas Burger [grapeape]
+Tim Gould [timgould]
+Tim Lampmann [L4mpi]
+Tomas Kralicek [RabbiT_CZ]
+Tony Hafner [hafhead]
+Tore Eriksson [Tore_Eriksson]
+Travis Cobbs [tcobbs]
+Trevor Sandy [bootknuckle]
+Troy [peloquin]
+Ulrich Röder [UR]
+Victor Di Rienzo [tatubias]
+Vincent Messenet [Cheenzo]
+William Howard [WilliamH]
+Willy Tschager [Holly-Wood]
+Yann Bouzon [Zaghor]
+Yu Zhang [ishkafel]
+Zoltan Keri [kzoltan82]
+[PTadmin]
+
+LDRAW.ORG PARTS LIBRARY AGREEMENT: CAreadme.txt
+
+1. Introduction
+
+The following is the README text for the LDraw.org Parts Library
+licensed by the Creative Commons Attribution License 2.0 (CC BY 2.0) and
+Creative Commons Attribution License 4.0 International (CC BY 4.0)
+as specified by the LDraw Contributor Agreement (CA).
+
+However this document is not a license! It is simply a handy reference
+for understanding the Legal Code (the full license), which can be
+found in the CAlicense.txt file (CC BY 2.0) or CALicense4.txt (CC BY 4.0),
+it is a human-readable expression of some key terms. Think of it as the
+user-friendly interface to the Legal Code beneath. This text itself has no
+legal value and its contents do not appear in the actual license. For a deeper
+insight please visit:
+http://creativecommons.org/licenses/by/2.0/
+http://creativecommons.org/licenses/by/4.0/
+
+Parts which fall under this agreement will contain one of the following lines in
+the header:
+
+Parts submitted/edited before 2023-03-05 where some (but not all) authors or 
+editors have affirmed the new CA:
+0 !LICENSE Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt
+
+Modifications of dual licensed parts:
+All modifications to the original work will be listed in individual !HISTORY 
+lines. For all !HISTORY lines dated before 2023-03-05, the modification is 
+licensed under the CC BY 2.0 license. For all !HISTORY lines dated on or after 
+2023-03-05, the modification is licensed under the CC BY 4.0 license
+
+Parts submitted/edited on or after 2023-03-05 or
+Parts submitted/edited before 2023-03-05 where all authors and editors have 
+affirmed the new CA:
+0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+
+Note:
+The following line was originally used in the Parts Library and its use is
+considered to be depreciated. "CCAL version 2.0" should be
+read to mean CC BY 2.0.
+0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+
+
+2. Rights
+
+You are free:
+  * To distribute, remix, adapt, and build upon the material in any
+    medium or format, so long as attribution, as specified by the license,
+    is given to the creator.
+  * To make commercial use of the CA approved LDraw Parts Library
+
+Given the following attribution is provided:
+  1. Name the creator
+  2. Provide a URL for the work
+  3. Name the license
+  4. Provide a URL for the license
+  5. Note whether the work has been modified
+
+Items 1-4 are provided by either the file itself or this document. Item 5 is 
+your responsibility if you have modified the work.
+
+Please read the following best practices article regarding attribution:
+https://wiki.creativecommons.org/wiki/best_practices_for_attribution
+
+4. Enforcements
+
+The single copyright holders are the sole entity responsible for
+enforcements of their copyrights. For purposes of enforcement
+LDraw.org considers the following good rules of thumb to determine
+if a new file is not a Derivative Work. Anything else should be
+considered a Derivative work and an attribution would be required.
+If in doubt, contact the current LDraw SteerCo.
+
+What is not considered a Derivative work?
+
+  * Rendered images generated from the LDraw library. Rendering here
+    covers any conversion of a 3D model file into a 2D image.
+
+  * Model files containing references only (the source code for the
+    part may NOT be included in any form) to parts in the official
+    LDraw Parts Library at the time of their creation. Part files
+    which are marked as unofficial at the time of creation may be
+    included in full in the model file. If the sole or main purpose (as
+    determined by the LDraw SteerCo in consultation with the potentially
+    offending author and the LDraw community at large) of the model file
+    is to include large numbers of unofficial parts then it WILL be
+    considered a derivative work.
+
+  * Alternative libraries of parts which LDraw.org does not own or
+    enforce the copyright. If some or more of the parts in the library
+    are converted from the LDraw Parts Library then they must be
+    considered a Derivative Work.
+Set inventory index based on Rebrickable via Rachael Tatman, CC0. https://www.kaggle.com/datasets/rtatman/lego-database
+
+Real photographs for the overlapping-brick study
+================================================
+
+This offline package does not distribute the original photographs listed
+below. The credits identify the sources of the photographs and annotations.
+The team added its own labels to the Wikimedia photographs. No endorsement
+by photographers or dataset creators is implied.
+
+Research dataset
+----------------
+
+Tagged images with LEGO bricks
+Konrad Zawora, Sławomir Zaraziński, Bartosz Śledź and Bogusław Łobacz
+Project leader Tomasz Maria Boiński
+Gdańsk University of Technology, 2021, version 1.1 released 2023-09-14
+https://doi.org/10.34808/anq4-rn44
+https://mostwiedzy.pl/en/open-research-data/tagged-images-with-lego-bricks,202309140833448152311-0
+CC BY 4.0 International  https://creativecommons.org/licenses/by/4.0/
+
+The local study selected 105 photographs of multiple bricks and converted
+1,374 Pascal VOC bounding boxes to an indexed format for detection work.
+The supplied boxes use a single LEGO category. They do not identify part
+numbers or colors. The study excluded rendered images from this subset.
+
+Wikimedia Commons photographs selected for training
+--------------------------------------------------
+
+The project used 960-pixel Wikimedia thumbnails, cropped and resized regions
+for local training and added separate annotations. Photo numbers are local
+identifiers.
+
+[31] Lego (4289782818).jpg — C Slack (Slack pics)
+https://commons.wikimedia.org/wiki/File:Lego_(4289782818).jpg
+https://www.flickr.com/photos/slackpics/4289782818/
+CC BY 2.0 Generic  https://creativecommons.org/licenses/by/2.0/
+
+[57] Lego Mayhem (3299087578).jpg — frankieleon
+https://commons.wikimedia.org/wiki/File:Lego_Mayhem_(3299087578).jpg
+https://www.flickr.com/photos/armydre2008/3299087578/
+CC BY 2.0 Generic  https://creativecommons.org/licenses/by/2.0/
+
+[33] Lego 2014.JPG — Lesekreis
+https://commons.wikimedia.org/wiki/File:Lego_2014.JPG
+CC0 1.0 Universal  https://creativecommons.org/publicdomain/zero/1.0/
+
+[51] Lego klocki.jpg — Alina Zienowicz (Ala z)
+https://commons.wikimedia.org/wiki/File:Lego_klocki.jpg
+CC BY-SA 3.0 Unported  https://creativecommons.org/licenses/by-sa/3.0/
+
+[102] Washing LEGO Bricks - 3.jpg (Washing LEGO 3) — Bill Ward
+https://commons.wikimedia.org/wiki/File:Washing_LEGO_Bricks_-_3.jpg
+https://www.flickr.com/photos/billward/4441608951/
+CC BY 2.0 Generic  https://creativecommons.org/licenses/by/2.0/
+
+[36] LEGO Bits Box 2.jpg (Lego Bits Box #2) — Emily Walker (jemsweb)
+https://commons.wikimedia.org/wiki/File:LEGO_Bits_Box_2.jpg
+https://www.flickr.com/photos/jemsweb/4363548805/
+CC BY-SA 2.0 Generic  https://creativecommons.org/licenses/by-sa/2.0/
+
+[58] Lego messy desk.jpg (The Mess) — Pascal (pasukaru76)
+https://commons.wikimedia.org/wiki/File:Lego_messy_desk.jpg
+https://www.flickr.com/photos/pasukaru76/9824401426/
+CC BY 2.0 Generic  https://creativecommons.org/licenses/by/2.0/
+
+Wikimedia Commons photographs reserved for evaluation
+-----------------------------------------------------
+
+The project resized the images locally and added grids and numbered boxes
+for inspection. An AI assistant marked visible outlines and broad shape
+groups without seeing model predictions. These labels are estimates and
+have not been independently verified by a human.
+
+[0] Lego Color Bricks.jpg — Alan Chia
+https://commons.wikimedia.org/wiki/File:Lego_Color_Bricks.jpg
+https://www.flickr.com/photos/13403905@N03/2080281038/
+CC BY-SA 2.0 Generic  https://creativecommons.org/licenses/by-sa/2.0/
+
+[92] Pile of lego blocks.jpg — GTurnbull925
+https://commons.wikimedia.org/wiki/File:Pile_of_lego_blocks.jpg
+CC BY-SA 4.0 International  https://creativecommons.org/licenses/by-sa/4.0/
+
+[43] Lego bricks.jpg — Benjamin D. Esham / Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Lego_bricks.jpg
+https://www.flickr.com/photos/bdesham/2432400623/
+CC BY-SA 4.0 International  https://creativecommons.org/licenses/by-sa/4.0/
+The project used a 960-pixel thumbnail of the Commons revision uploaded
+by Biopics on 2013-11-28, described as "wb" in the file history.
+
+[142] LEGO bricks in Loviisa.jpg — JIP, via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:LEGO_bricks_in_Loviisa.jpg
+CC BY-SA 4.0 International  https://creativecommons.org/licenses/by-sa/4.0/
+
+Independent evaluation only. Photo 142 is a 500 by 340 pixel crop from
+the original 4608 by 3456 pixel photograph, starting at x=3120, y=1160
+from the upper left. The study saved a JPEG crop and added separate visual
+label annotations. The cropped photograph remains under CC BY-SA 4.0.
+The original photograph is not distributed in the app.
+
+The hardwood floor in this photo differs from the desk in 58 and the
+laundry basket in 102. The image mixes loose and connected parts, with
+some distant blurred edges. Model-blind AI visual labels are preliminary.
+The 81 estimated boxes include 51 uncertain or unsupported parts.
+This crop cannot independently establish exact part recognition rates.
+
+SHA-256, source photograph
+dc8b555b4c1702038d7fd1a6ab11a0e1da080b58433d7c6ea3d8a14727dd74b1
+SHA-256, local crop
+e1031941e72bc5485fffd4e4e9fcdce8e28a354db56556438de3d293d006608b
+
+LDraw parts, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Source: https://library.ldraw.org/ · Triangulated and quantized to 0.001 stud.
+32278 Technic Beam 15 Ishino Keiichiro
+32316 Technic Beam  5 Philippe Hurbain [Philo]
+32524 Technic Beam  7 Philippe Hurbain [Philo]
+2780 Technic Pin with Friction and Slots Guy Vivan [guyvivan]
+6558 Technic Pin Long with Friction and Slot James Jessiman
+6632 Technic Beam  3 x  0.5 Liftarm Guy Vivan [guyvivan]
+3706 Technic Axle  6 James Jessiman
+3707 Technic Axle  8 James Jessiman
+3737 Technic Axle 10 James Jessiman
+4519 Technic Axle  3 James Jessiman
+24505 =Technic Gear 24 Tooth with Single Axle Hole Philippe Hurbain [Philo]
+10928 Technic Gear  8 Tooth Reinforced Daniele Benedettelli [benedettelli]
+3713 Technic Bush with Two Flanges James Jessiman
+32123b Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced J.C. Tchang [tchang]
+56904 Wheel Rim 14 x 30 with 6 Spokes and No Pegholes Joerg Sommerer [Brickaneer]
+56898 Tyre 14/ 43 x 30 with Offset Tread Joerg Sommerer [Brickaneer]
+4032a Plate  2 x  2 Round with Axlehole James Jessiman
+11213 Plate  6 x  6 Round with Hole and Snapstud Magnus Forsberg [MagFors]
+35480 Plate  1 x  2 with Round Ends and 2 Open Studs Magnus Forsberg [MagFors]
+77850 Plate  1 x  3 with Round Ends and  3 Open Studs Gerald Lasser [GeraldLasser]
+77845 Plate  1 x  4 Round Ends with  2 Open Studs on Ends Gerald Lasser [GeraldLasser]
+30153 Rock  1 x  1 Gem Facetted Franklin W. Cain [fwcain]
+24866 Plate  1 x  1 with  5 Petals Philippe Hurbain [Philo]
+85861 Plate  1 x  1 Round with Open Stud Magnus Forsberg [MagFors]
+4740 Dish  2 x  2 Inverted James Jessiman
+3001 Brick  2 x  4 James Jessiman
+3003 Brick  2 x  2 James Jessiman
+2423 Plant Leaves  4 x  3 James Jessiman
+3020 Plate  2 x  4 James Jessiman
+59443 Technic Axle Joiner Inline Smooth Philippe Hurbain [Philo]
+32034 Technic Angle Connector #2 (180 degree) Lutz Uhlmann [El-Lutzo]
+32014 Technic Angle Connector #6 (90 degree) Lutz Uhlmann [El-Lutzo]
+32062 Technic Axle  2 Notched Steve Bliss [sbliss]
+3700 Technic Brick  1 x  2 with Hole James Jessiman
+3710 Plate  1 x  4 James Jessiman
+15535 Tile  2 x  2 Round with Hole Max Martin Richter [MMR1988]
+
+Additional photographs of real LEGO piles
+
+The publisher identifies the photos below as CC0 public domain (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/). Source name in structured data is CC0-Photographers on PxHere. Each file is an unchanged 1200 px JPEG from the source page, renamed locally. An AI assistant visually estimated the separate labels on a 1000 px grid without model predictions. Positions use the visible extents of exposed pieces and are approximate. Question marks retain uncertain instances for detection only. The labels have not been independently verified by a human. Files p1 through p5 are training inputs only. The independent q1 scene (hold.json) and q2 transparent scene (glass.json) are reserved for evaluation. Because clear pieces can reveal the studs of neighboring pieces, q2 is a separate exploratory stress test.
+
+p1 — https://pxhere.com/en/photo/1054948
+https://c.pxhere.com/photos/f4/7b/lego_multicolor_bricks_game_children_building-1054948.jpg!d
+SHA-256 bb79884589b16c48fb1f89ec3c6a4c0a90b490c88d1b72c463cadc88ff1e4753
+
+p2 — https://pxhere.com/en/photo/1054953
+https://c.pxhere.com/photos/7f/d9/lego_multicolor_bricks_game_children_building-1054953.jpg!d
+SHA-256 9758a8b87d4d80e8be1f0d2462107bcbc029b2cbb7f33085db3022bf229561b2
+
+p3 — https://pxhere.com/en/photo/1233575
+https://c.pxhere.com/photos/a7/ce/lego_children_toys_colorful_play_building_blocks-1233575.jpg!d
+SHA-256 29e7aaf93acd9a56ffc9a77df14f7fe4ac45c2fb9cb17f073021b8d99db5ac52
+
+q1 — https://pxhere.com/en/photo/1121211
+https://c.pxhere.com/photos/2e/a7/lego_toys_children_play_build_construction_toys_construction_assemble-1121211.jpg!d
+SHA-256 3ed98e28cd9401b1b8a46681251e20c7b6191d8a14375fb860b233f04bb1139a
+
+p4 — https://pxhere.com/en/photo/519521
+https://c.pxhere.com/photos/fe/e3/lego_play_build_module_colorful_number_many_toys-519521.jpg!d
+SHA-256 67022063fa685d39f57030ce222882cc211e4924bdf8a4677afbe309a6a43678
+
+p5 — https://pxhere.com/en/photo/667619
+https://c.pxhere.com/photos/bc/ae/lego_toys_build_building_blocks_play_children_colorful_lego_blocks-667619.jpg!d
+SHA-256 712029855b8c19de1195cf3d546920222afa53ab1fd8b9fd81c3bd36da51dd9b
+
+q2 — https://pxhere.com/en/photo/497950
+https://c.pxhere.com/photos/58/94/lego_blocks_assemble_construction_toys_build_toys_building_blocks_colorful_mess-497950.jpg!d
+SHA-256 efc04ab249556e7147383c1e509ce0b7ef9b2fc26f6742304f6c454a24ffc5b1
+
+
+Additional LDraw meshes, converted to compressed triangles by Brick Play Lab. https://www.ldraw.org/ CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+2855 - Remco Braak [remco1974]
+2856 - Remco Braak [remco1974]
+3647 - James Jessiman
+3648b - Remco Braak [remco1974]
+3649 - Adriano Aicardi
+3894 - James Jessiman
+4716 - Remco Braak [remco1974]
+58120 - Philippe Hurbain [Philo]
+94925 - J.C. Tchang [tchang]
+
+Spread-photo training used real photographs and normalized Pascal VOC locations. Additional shape and ID annotations are visual estimates. Training crops were resized and augmented. No source photos are bundled from this set.
+Additional spread-photo study
+
+Tagged images with LEGO bricks
+Konrad Zawora, Sławomir Zaraziński, Bartosz Śledź and Bogusław Łobacz
+Project leader Tomasz Maria Boiński
+Gdańsk University of Technology, 2021, version 1.1 released 2023-09-14
+https://doi.org/10.34808/anq4-rn44
+https://mostwiedzy.pl/en/open-research-data/tagged-images-with-lego-bricks,202309140833448152311-0
+CC BY 4.0 International https://creativecommons.org/licenses/by/4.0/
+The license is listed on the project page, preserved locally at
+../newdata/src.html along with ../newdata/meta.json. Rights remain with
+the respective authors. No endorsement by the depositors is implied.
+
+The 286 JPEGs in photos/ are unchanged originals. Published Pascal VOC
+annotations use one category, lego. The local conversion records normalized
+center x, center y, width and height in XML order. No images were rendered,
+cut from other frames or altered to enlarge the data set. Any family or
+part-ID labels added by the project are separate visual estimates, not
+author-provided labels. The source archive folders are photos/2, photos/3,
+and photos/4. The transfer log documents 656,848,813 requested bytes across
+90 ZIP ranges. No renders, singletons or synthetic scenes were selected.
+
+train.json is frozen at 234 scenes with 566 labeled objects. It includes
+165 pairs, 40 triples and 29 groups of four. Backgrounds vary from plain
+desks to household surfaces and a few partially clipped, blurry or
+shadowed shots. Selection excludes previously used filenames, exact hashes,
+known 447-class crop source matches, shots taken seconds apart and
+near-identical low-resolution previews. Some training photos repeat pieces,
+layouts, camera positions or lighting. Additional review identified 13
+similar arrangements within training, often shot from another angle.
+They are listed in additional-similar.json. The optional stricter split
+train-distinct.json omits those 13 for a total of 221 scenes and 528 boxes.
+Use one training manifest only. Do not combine the two.
+
+test-boxes.json is a fixed subset of 52 photographs, each showing a pair
+of bricks, for 104 published boxes. The subset was chosen visually before
+seeing model predictions. We selected different layouts across 92 source
+frames, generally from above on a light surface. Some objects are adjacent
+or touching. Some frames include a hand, a keyboard edge or a cable.
+All test frames come from the original-test series dated January 7, 2021
+by the source filename timestamp. That date occurs in neither the 234
+training photos, the prior 47 evaluation photos nor the prior 105 training
+photos. Some blocks recur across the different test layouts. Treat the
+test as one capture session. Its result cannot establish performance
+across camera types, across households or on dense piles.
+
+The training split includes 83 newly selected photographs from capture
+dates also represented in the previous set of 47. That prior set should
+be used as a regression check only. The date-disjoint 52 new test scenes
+are the independent benchmark for this study.
+
+audit.json lists each original archive member, SHA-256, pixel dimensions,
+source coordinates, split and nearest downscaled frame at selection.
+verify.py verifies JPEG and XML member CRC32 values, uniqueness of hashes,
+box count and geometry, and disjoint filenames and dates for the new test.
+checks.json records the results and the frozen manifest checksums. All
+286 selected source basenames were cross-checked against the catalog's
+52,597 photo crop source filenames (https://doi.org/10.34808/rcza-jy08).
+All 104 test objects were compared in the 48×48 grayscale classifier
+representation. The smallest root-mean-square pixel difference from
+classifier data was 14.82 and from the 566 training objects was 18.50
+on a 0–255 scale. For RGB frames sampled at 30×30 the lowest differences
+between the 52 tests and the prior sets of 47 and 105 frames were 19.55
+and 22.24 respectively, and 19.52 against the new training photos.
+The lowest difference within the 52 was 12.10. These checks cannot
+exclude every possible transformed duplicate.
+
+Temporary files in stage/ include unused candidates and test images.
+For all fitting and evaluation use the explicit split manifests only.
+
+
+
