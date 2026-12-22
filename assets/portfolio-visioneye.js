@@ -164,7 +164,7 @@
       id: project.id, title: project.title, summary, category: 'ai',
       status: L('AI · 모델 비교', 'AI · Model comparison'), period: project.period,
       image: image.src, imageAlt: image.alt, imageWidth: image.width, imageHeight: image.height, live: true, caseId: project.id,
-      caseLabel: L('보기', 'View'), stack: project.stack, links,
+      caseLabel: L('사례 보기', 'View case'), stack: project.stack, links,
       limitations: L('보강 63회 · 원본 1,083프레임 · TrackTrack 통과 1건 누락 · 현장 성능 미검증', '63 added runs · 1,083 source frames · one TrackTrack crossing missed · field performance unverified')
     }
   };

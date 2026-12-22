@@ -14,8 +14,8 @@
     history: typeof module === 'object' && module.exports ? require('./portfolio-history.js') : globalThis.HYUNAE_HISTORY || [],
     person: {
       name: 'Hyunae Park', email: 'hyunaeee@gmail.com', github: 'https://github.com/hyunaeee',
-      role: L('AI Builder', 'AI Builder'),
-      headline: L('Hyunae Park · AI Builder', 'Hyunae Park · AI Builder'),
+      role: L('Forward Deployed Engineer', 'Forward Deployed Engineer'), roleShort: 'FDE',
+      headline: L('Hyunae Park · Forward Deployed Engineer', 'Hyunae Park · Forward Deployed Engineer'),
       intro: L('RAG · AI 에이전트 · MLOps', 'RAG · AI agents · MLOps'),
       location: L('대한민국 · 한국어 / 영어', 'South Korea · Korean / English')
     },

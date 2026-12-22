@@ -86,7 +86,7 @@
     {
       "label": {
         "ko": "작업 기록 읽기 ↗",
-        "en": "READ THE WRITE-UP (KO) ↗"
+        "en": "Read the write-up (Korean) ↗"
       },
       "url": "https://aengdo-devlog.vercel.app/posts/comfyui-drama-pipeline/"
     }
@@ -172,7 +172,7 @@
     {
       "label": {
         "ko": "휴대폰으로 체험하기 ↗",
-        "en": "PLAY THE PHONE DEMO ↗"
+        "en": "Play the phone demo ↗"
       },
       "url": "work/fall-in-korea/index.html",
       "urlEn": "work/fall-in-korea/en.html",
@@ -181,7 +181,7 @@
     {
       "label": {
         "ko": "미니게임 20종 ↗",
-        "en": "PLAY 20 MINI GAMES ↗"
+        "en": "Play 20 mini games ↗"
       },
       "url": "work/fall-in-korea/game/index.html?lang=ko&arcade=1",
       "urlEn": "work/fall-in-korea/game/index.html?lang=en&arcade=1",
@@ -190,7 +190,7 @@
     {
       "label": {
         "ko": "테스트 실행 기록 ↗",
-        "en": "TEST RUN EVIDENCE ↗"
+        "en": "Test run evidence ↗"
       },
       "url": "work/fall-in-korea/evidence.json",
       "kind": "source"
@@ -252,7 +252,7 @@
     {
       "label": {
         "ko": "실험 결과 보기 ↗",
-        "en": "EXPLORE RESULTS ↗"
+        "en": "Explore the results ↗"
       },
       "url": "https://cvr-ctr.vercel.app/#real",
       "kind": "demo"
@@ -260,7 +260,7 @@
     {
       "label": {
         "ko": "공개 코드 ↗",
-        "en": "SOURCE CODE ↗"
+        "en": "Source code ↗"
       },
       "url": "https://github.com/hyunaeee/CVR-CTR",
       "kind": "code"
@@ -380,21 +380,21 @@
       {
         "label": {
           "ko": "체험·영상 보기 ↗",
-          "en": "OPEN THE EXPERIENCES ↗"
+          "en": "Open the experiences ↗"
         },
         "url": "https://vr360-space.vercel.app"
       },
       {
         "label": {
           "ko": "Blender 에셋 ↗",
-          "en": "BLENDER ASSETS ↗"
+          "en": "Blender assets ↗"
         },
         "url": "https://vr360-space.vercel.app/downloads.html"
       },
       {
         "label": {
           "ko": "보이저 360 영상 ↗",
-          "en": "VOYAGER 360 VIDEO ↗"
+          "en": "Voyager 360 video ↗"
         },
         "url": "https://vr360-space.vercel.app/watch.html?v=videos%2Fvoyager360_4k_xl.mp4&t=Voyager%201%20%C2%B7%204K%20360%20XL"
       }
@@ -562,14 +562,14 @@
       {
         "label": {
           "ko": "공연장 둘러보기 ↗",
-          "en": "EXPLORE THE VENUES ↗"
+          "en": "Explore the venues ↗"
         },
         "url": "https://venue-atlas.vercel.app"
       },
       {
         "label": {
           "ko": "국악원 실내 보기 ↗",
-          "en": "EXPLORE GUGAK INTERIORS ↗"
+          "en": "Explore the Gugak Center interiors ↗"
         },
         "url": "https://venue-atlas.vercel.app/#ngc/ngc-yeak"
       }
@@ -635,28 +635,28 @@
       {
         "label": {
           "ko": "산책하러 가기 ↗",
-          "en": "PLAY THE WALK ↗"
+          "en": "Play the walk ↗"
         },
         "url": "https://golden-drive-kappa.vercel.app/walk.html"
       },
       {
         "label": {
           "ko": "드라이브하기 ↗",
-          "en": "PLAY THE DRIVE ↗"
+          "en": "Play the drive ↗"
         },
         "url": "https://golden-drive-kappa.vercel.app/"
       },
       {
         "label": {
           "ko": "화면 이미지 출처 ↗",
-          "en": "IMAGE CREDITS ↗"
+          "en": "Image credits ↗"
         },
         "url": "https://github.com/hyunaeee/aengdo-portfolio#golden-drive"
       },
       {
         "label": {
           "ko": "산책 모드를 만든 과정 (Devlog) ↗",
-          "en": "HOW THE WALKING MODE WAS BUILT (DEVLOG, KOREAN) ↗"
+          "en": "How the walking mode was built (Devlog, Korean) ↗"
         },
         "url": "https://aengdo-devlog.vercel.app/posts/golden-drive-walk/"
       }
@@ -731,28 +731,28 @@
       {
         "label": {
           "ko": "객실 들어가 보기 ↗",
-          "en": "STEP INTO THE CABIN ↗"
+          "en": "Step into the cabin ↗"
         },
         "url": "https://airplane-sample.vercel.app/?view=cabin&shot=aft&v=f8da179"
       },
       {
         "label": {
           "ko": "분해도 열기 ↗",
-          "en": "OPEN THE EXPLODED VIEW ↗"
+          "en": "Open the exploded view ↗"
         },
         "url": "https://airplane-sample.vercel.app/?view=all&explode=100&v=f8da179"
       },
       {
         "label": {
           "ko": "조립 과정 보기 ↗",
-          "en": "WATCH IT ASSEMBLE ↗"
+          "en": "Watch it assemble ↗"
         },
         "url": "https://airplane-sample.vercel.app/?view=assembly&v=f8da179"
       },
       {
         "label": {
           "ko": "부품 움직여 보기 ↗",
-          "en": "TRY THE MECHANISMS ↗"
+          "en": "Try the mechanisms ↗"
         },
         "url": "https://airplane-sample.vercel.app/?view=details&v=f8da179"
       }
@@ -836,14 +836,14 @@
       {
         "label": {
           "ko": "직접 조작하기 ↗",
-          "en": "TRY THE DEMO ↗"
+          "en": "Try the demo ↗"
         },
         "url": "https://fine-tuning-visualization.vercel.app/"
       },
       {
         "label": {
           "ko": "공개 코드 ↗",
-          "en": "SOURCE CODE ↗"
+          "en": "Source code ↗"
         },
         "url": "https://github.com/hyunaeee/fine-tuning-visualization"
       }
@@ -1065,6 +1065,7 @@
     },
     "period": "2025.08 – 진행 중",
     "video": "assets/videos/smart-docent-ad.mp4",
+    "poster": "video/clips/smart-docent-ad.jpg",
     "videoLabel": {
       "ko": "스마트 도슨트 광고 영상",
       "en": "Smart Docent promotional video"

@@ -20,7 +20,7 @@
         terracotta: { ko: "도구 실행 승인, 실행 기록과 배포 가능한 프로토타입", en: "Tool approvals, execution traces, and a self-hosted prototype" }
       }
     },
-    general: { order: ["med-rag", "terracotta", "meeting", "serving-lab"], label: { ko: "AI Builder 포트폴리오", en: "AI Builder portfolio" } },
+    general: { order: ["med-rag", "terracotta", "meeting", "serving-lab"], label: { ko: "Forward Deployed Engineer 포트폴리오", en: "Forward Deployed Engineer portfolio" } },
     toss: {
       order: ["med-rag", "meeting", "terracotta", "serving-lab"],
       label: { ko: "토스 Brain · AIOC / 에이전트 · 평가 · 사용자 피드백", en: "Toss Brain · AIOC / Agents · Evaluation · User Feedback" },
