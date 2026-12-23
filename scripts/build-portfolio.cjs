@@ -105,6 +105,7 @@ function flowStep(p,lang,depth,posters) {
 // Home Projects: one small window per project. A recording of the demo plays inside; a click widens the window
 // into the details and, where a public demo exists, the live page itself (assets/portfolio-white.js).
 const REEL = {
+ 'voice-agent': {video:'assets/videos/demo-voice-agent.mp4', live:()=>'voice-agent/index.html'},
  'med-rag': {video:'assets/videos/demo-med-rag.mp4', live:()=>'med-rag/index.html'},
  terracotta: {video:'assets/videos/demo-terracotta.mp4'},
  meeting: {video:'assets/videos/demo-meeting.mp4', live:()=>'meeting/index.html'},

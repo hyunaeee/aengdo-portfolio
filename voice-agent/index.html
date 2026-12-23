@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f8f8">
+<meta name="description" content="여울의 한국어 예약 상담을 체험하세요. 음성 안내 끼어들기, API 장애 복구, 예약 변경과 취소 확인을 마이크 없이 재현합니다.">
+<meta property="og:title" content="여울 · AI Voice Agent">
+<meta property="og:description" content="잠깐만요, 네 시로 바꿀게요. 음성 안내 중 끼어들기부터 예약 변경 확인까지 직접 체험해 보세요.">
+<meta property="og:image" content="https://aengdo.vercel.app/voice-agent/preview.jpg">
+<title>여울 · AI Voice Agent</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#desk"><img src="mark.svg" alt="" width="34" height="34">여울 <span>Voice Agent</span></a>
+    <nav aria-label="메뉴">
+      <a href="#desk" data-tab="desk">상담실</a>
+      <a href="#ops" data-tab="ops">운영 대시보드</a>
+      <a href="#about" data-tab="about">설계와 검증</a>
+    </nav>
+    <a class="back" href="../portfolio.html#voice-agent" target="_top">포트폴리오 <i data-icon="external"></i></a>
+  </div>
+</header>
+<main class="wrap">
+  <section id="desk">
+    <div class="title">
+      <div><h1>예약 상담실</h1><p id="intro">마이크 없이 안내 도중 끼어들기와 API 오류 복구를 체험해 보세요.</p></div>
+      <div class="actions">
+        <label class="select"><i data-icon="layers"></i><select aria-label="실행 모드" id="mode">
+          <option value="replay">재현 모드</option><option value="live" disabled>로컬 AI</option>
+        </select><i data-icon="down"></i></label>
+        <button id="demo" class="solid"><i data-icon="play"></i><span>데모 재생</span></button>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="card conversation">
+        <div class="sound">
+          <canvas id="wave" aria-hidden="true"></canvas>
+          <div class="toolbar"><span class="state" id="state" role="status">입력 대기</span>
+            <div>
+              <button id="sound" class="tool" aria-label="음성 응답 끄기" title="음성 응답 끄기" aria-pressed="true"><i data-icon="volume"></i></button>
+              <button id="reset" class="tool" aria-label="샘플 초기화" title="샘플 초기화"><i data-icon="reset"></i></button>
+            </div>
+          </div>
+          <div class="wave-label" id="waveLabel">한국어 · 텍스트 입력</div>
+        </div>
+        <div id="messages" role="log" aria-label="현재 대화" tabindex="0"></div>
+        <div class="bottom">
+          <div id="confirm" hidden><strong id="question"></strong><button id="no">아니요</button><button class="solid" id="yes">확인</button></div>
+          <p id="notice" role="status" hidden></p>
+          <div class="chips" id="choices">
+            <button data-query="제 예약을 조회해 주세요"><i data-icon="search"></i>예약 조회</button>
+            <button data-query="오후 4시로 변경해 주세요"><i data-icon="edit"></i>오후 4시로 변경</button>
+            <button data-query="예약을 취소해 주세요"><i data-icon="x"></i>예약 취소</button>
+            <button data-query="취소 수수료가 있나요?">취소 수수료</button>
+          </div>
+          <form id="form">
+            <button id="mic" type="button" class="tool" title="마이크 켜기" aria-label="마이크 켜기" aria-pressed="false"><i data-icon="mic"></i></button>
+            <input id="input" maxlength="180" placeholder="질문을 입력하거나 마이크를 켜세요" autocomplete="off" aria-label="예약 요청">
+            <button id="send" class="solid" aria-label="전송"><i data-icon="send"></i></button>
+          </form>
+          <div class="foot"><span id="scope">규칙 기반 · 샘플 데이터</span><span id="privacy"><i data-icon="shield"></i>마이크 꺼짐</span></div>
+        </div>
+      </article>
+      <aside>
+        <section class="card ticket">
+          <div class="between"><h2><i data-icon="calendar"></i>예약 정보</h2><span id="badge">예약 확정</span></div>
+          <div class="room"><b>연남 스튜디오 A</b><span>YW-1024</span></div>
+          <div class="date"><span>12월 28일 (월)</span><b id="hour">14:00 – 15:00</b></div>
+          <div id="preview"><i data-icon="shield"></i><span>변경·취소는 확인 후 샘플에만 반영됩니다.</span></div>
+        </section>
+        <section class="card trace">
+          <div class="between"><h2><i data-icon="activity"></i>처리 과정</h2><a href="#ops">전체 기록 <i data-icon="right"></i></a></div>
+          <div class="latency"><span>응답 지연 <small id="measure">입력 → 첫 소리</small></span><strong><span id="latency">—</span> <small>ms</small></strong></div>
+          <ol id="steps"></ol>
+          <div id="evidence"></div>
+          <label class="fault"><input type="checkbox" id="fault"><span aria-hidden="true"></span>다음 예약 API에 503 오류 발생</label>
+        </section>
+      </aside>
+    </div>
+  </section>
+  <section id="ops" hidden>
+    <div class="title"><div><h1>운영 대시보드</h1><p>현재 탭의 상담만 집계합니다. 새로고침하면 내역과 샘플이 초기화됩니다.</p></div><a href="#desk" class="solid">상담실로 돌아가기</a></div>
+    <div id="stats"></div>
+    <div class="card history"><div class="between"><h2>상담 내역</h2><select id="filter" aria-label="상담 필터"><option value="all">전체 내역</option><option value="interrupt">끼어들기</option><option value="retry">재시도</option><option value="error">오류</option><option value="live">로컬 AI</option></select></div><div id="records"></div></div>
+  </section>
+  <section id="about" hidden>
+    <div class="title"><div><h1>설계와 검증</h1><p>연남 스튜디오라는 가상의 촬영 공간을 위해 만든 예약 상담 프로토타입입니다.</p></div><a href="#desk" class="solid">직접 체험하기</a></div>
+    <div class="card copy">
+      <h2>“잠깐만요, 네 시로 바꿀게요.”</h2>
+      <p>고객은 긴 안내를 끝까지 듣지 않고 시간을 정정하고 싶습니다. 운영자는 시스템이 재시도해도 같은 예약이 두 번 바뀌지 않았는지 확인해야 합니다.</p>
+      <h3>한 번에 확인하는 시나리오</h3>
+      <ol><li>데모를 재생하면 새 샘플에서 예약을 조회합니다. 안내가 시작되면 두 번째 입력으로 재생을 중단합니다.</li>
+      <li>오후 4시로 변경을 준비할 때 503 오류를 한 번 주입합니다. 250ms 후 한 번만 재시도합니다.</li>
+      <li>기존 오후 2시 예약과 변경안을 비교합니다. 2분 안에 직접 확인해야 적용되며 거절하거나 다른 요청을 하면 확인을 폐기합니다.</li></ol>
+      <h3>실행 환경</h3><p id="availability"></p>
+      <div class="modes"><div><b>재현 모드</b><p>입력은 텍스트, 의도 판정은 규칙 기반입니다. 문서 검색과 예약 처리를 실행합니다. 주요 응답은 미리 합성한 음성으로 재생합니다. 정적 호스팅에서는 예약 API를 메모리 함수로 대체하며, 준비된 음성이 없으면 텍스트로 답합니다.</p></div>
+      <div><b>로컬 AI</b><p>마이크를 눌렀을 때만 16kHz 오디오를 수집합니다. 발화 중간과 종료 시점에 로컬 Whisper로 전사합니다. 관련 문서 최대 2건과 질문을 Qwen에 전달해 의도를 분류한 뒤 확인 규칙과 샘플 API 결과로 응답을 구성합니다. Windows TTS가 한국어 음성을 합성합니다.</p></div></div>
+      <h3>측정 기준과 한계</h3>
+      <p>응답 지연은 텍스트 제출 또는 발화 종료 감지부터 오디오 재생 시작 이벤트까지입니다. 음소거·재생 불가 시 텍스트 준비 시간만 별도로 표시합니다. 끼어들기 시간은 새 입력 감지부터 브라우저의 재생 정지 호출까지이며 물리적 스피커 지연을 포함하지 않습니다.</p>
+      <p>조회·변경·취소 합성 파일 3건에서 전사, 의도 분류, 샘플 API와 응답 합성을 확인했습니다. 아래는 같은 변경 발화를 가상 입력으로 5번 재생한 기록입니다. 재현 모드의 시간은 포함하지 않았습니다.</p>
+      <div class="results">
+        <table>
+          <caption>로컬 AI · 합성 음성 끼어들기 5회 · 단위 ms</caption>
+          <thead><tr><th>회차</th><th>최종 STT</th><th>분류</th><th>예약 API</th><th>TTS</th><th>전체</th></tr></thead>
+          <tbody>
+            <tr><th>1</th><td>1,445</td><td>396</td><td>14</td><td>29</td><td>1,889</td></tr>
+            <tr><th>2</th><td>1,592</td><td>280</td><td>13</td><td>30</td><td>1,922</td></tr>
+            <tr><th>3</th><td>1,675</td><td>410</td><td>7</td><td>41</td><td>2,141</td></tr>
+            <tr><th>4</th><td>1,565</td><td>367</td><td>13</td><td>41</td><td>1,992</td></tr>
+            <tr><th>5</th><td>1,324</td><td>354</td><td>15</td><td>29</td><td>1,727</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>중앙값 1,922ms.</b> 전체 시간에는 검색과 화면 처리도 포함됩니다. Windows PC 한 대에서 Whisper small CPU int8, Qwen3.5 2B와 RTX 4090, 한국어 Windows TTS를 사용했습니다. 실제 고객 발화, 소음 환경의 오인식률, 실전화, 운영 성능은 검증하지 않았습니다. 개인정보를 입력하지 마세요.</p>
+      <h3>검색 대상 · 가상 운영 규정</h3><div id="policies"></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

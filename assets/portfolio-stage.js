@@ -167,7 +167,15 @@
  show(0);
  // A link straight to a project (#med-rag) starts on that step.
  const hashed = location.hash && layers.findIndex(el => el.id === location.hash.slice(1));
- if (hashed > 0) { history.scrollRestoration = 'manual'; requestAnimationFrame(() => go(hashed, false)); }
+ if (hashed > 0) {
+  history.scrollRestoration = 'manual';
+  // Wait for the browser's initial fragment scroll before choosing the stage step.
+  const openProject = () => requestAnimationFrame(() => {
+   if (location.hash.slice(1) === layers[hashed].id) go(hashed, false);
+  });
+  if (document.readyState === 'complete') openProject();
+  else addEventListener('load', openProject, { once: true });
+ }
  else onScroll();
 
  // Clicking a window swaps the recording for the live page, laid out at desktop width and scaled to fit.
