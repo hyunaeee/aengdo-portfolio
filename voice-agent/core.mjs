@@ -20,7 +20,7 @@ export function retrieve(text) {
 }
 
 export const decisions = ['lookup','change','cancel','policy','unknown']
-export const agreed = text => /^(네|예|응|그래|확인|확정|네확인|확인합니다|확정해주세요|진행해주세요|네진행해주세요|네맞아요|맞아요)$/.test(compact(text))
+export const agreed = text => /^(네|예|응|그래|확인|확정|네확인|네확인합니다|확인합니다|확정해주세요|진행해주세요|네진행해주세요|네맞아요|맞아요)$/.test(compact(text))
 const declined = text => /^(아니|아뇨|아니요|아니오|거절|그대로|하지마|보류|됐어|괜찮아|그만|안할래|취소할게아니야)/.test(compact(text))
 
 function parseTime(text) {
@@ -42,22 +42,33 @@ function parseTime(text) {
 export function plan(text, pending, model, waitingForTime = false) {
   const q = compact(text)
   if (agreed(text)) return pending ? { op:'confirm', token:pending.token, confirmation:text } : { say:'대기 중인 요청이 없습니다. 예약을 먼저 조회하거나 변경을 요청해 주세요.' }
+  if (/^(안녕|안녕하세요|반가워요|여보세요|뭘할수있어|누구세요)$/.test(q))
+    return {say:'안녕하세요. 저는 여울이에요. 예약 시간을 확인하거나 바꿔 드릴까요?'}
+  if (/^(고마워|감사합니다|고맙습니다|고마워요|수고하세요)$/.test(q))
+    return {say:'도움이 되어 기뻐요. 더 궁금한 게 있으면 말씀해 주세요.'}
   if ((declined(text) && !/로(바|옮|변)/.test(q)) || /하지마|안할|말아|하지않|하지말|안해|말고$|싫어|취소안|변경안|안취소|안바꿔|하지는마/.test(q))
     return { say:'요청을 진행하지 않았어요. 기존 예약을 유지합니다.' }
   if (/다른예약|새예약|신규|타인|예약번호|yw-?(?!1024)\d|내일|오늘|모레|다음주|이번주|\d+[월일]|요일|날짜|인원|분뒤/.test(q))
     return { say:'이 데모에서는 12월 28일 샘플 예약 한 건만 조회하고, 시간을 변경하거나 예약을 취소할 수 있어요.' }
-  const cancel = /취소|철회/.test(q) || (model==='cancel' && /예약|없애|지워/.test(q))
+  const cancel = /취소|철회/.test(q) || (model==='cancel' && /없애|지워|없던일/.test(q))
   const change = /변경|바꿔|바꾸|옮|미뤄|늦춰|조정|당겨|앞당|로해|로할|로부탁/.test(q)
   const time = parseTime(text)
   const policy = /환불|위약|수수료|주차|교통|가는길|위치|주소|입장|도착|규정|정책|어떻게|가능|비용|무료|어디|방법/.test(q)
   if (cancel && change) return { say:'변경과 취소 중 하나만 말씀해 주세요.' }
+  if (!policy && !change && !cancel && !/조회|확인|언제|몇시|예약시간/.test(q)) {
+    if (model==='fees') return {say:docs[2].body,doc:'R03'}
+    if (model==='visit') return {say:docs[3].body,doc:'R04'}
+    if (model==='hours') return {say:docs[1].body,doc:'R02'}
+    if (model==='hello') return plan('안녕하세요')
+    if (model==='thanks') return plan('감사합니다')
+  }
   if (policy || model === 'policy' && !change && !cancel) {
     const doc = retrieve(text)[0]
     if (doc && doc.score > 1 && doc.id !== 'R01') return { say:doc.body, doc:doc.id }
     if (policy && !/몇시/.test(q)) return {say:'해당 안내는 등록된 규정에서 찾지 못했어요. 스튜디오에 직접 확인해 주세요.'}
   }
   if (cancel) return { op:'prepare', action:'cancel' }
-  if (change || waitingForTime && /시|:\d/.test(q) || /시로$/.test(q) || model === 'change' && time !== null) {
+  if (change || (waitingForTime || pending?.action==='change') && /시|:\d/.test(q) || /시로$/.test(q) || model === 'change' && (time !== null || /늦|옮|미루|바꿀|당기/.test(q))) {
     if (!slots.includes(time)) return { say:'몇 시로 변경할까요? 오전 10시, 11시, 오후 2시, 4시, 5시 중 하나를 말씀해 주세요.', doc:'R02', askTime:true }
     return { op:'prepare', action:'change', hour:time }
   }

@@ -15,16 +15,65 @@ export async function post(route, body, signal) {
 }
 
 export function output() {
-  let current
+  let current, context, fallback
+  function unlock() {
+    if (!context || context.state==='closed') context=new AudioContext()
+    context.resume().catch(()=>{})
+    window.speechSynthesis?.getVoices()
+  }
   function stop() {
     if (!current) return false
     const {audio,url,playing} = current
+    const cancel=current.cancel
     current = null
+    if (cancel) {cancel();return playing}
     audio.pause()
     audio.removeAttribute('src')
     audio.load()
     if (url) URL.revokeObjectURL(url)
     return playing
+  }
+  async function device(text,signal,onstart,onend) {
+    const synth=window.speechSynthesis
+    const voice=synth?.getVoices().find(v=>v.localService && /^ko([-_]|$)/i.test(v.lang))
+    if(voice) {
+      const utterance=new SpeechSynthesisUtterance(text)
+      utterance.voice=voice
+      utterance.lang='ko-KR'
+      const started=await new Promise(resolve=>{
+        const item=current={playing:false,cancel:()=>{clearTimeout(timer);synth.cancel();resolve(true)}}
+        const timer=setTimeout(()=>{if(current===item && !item.playing){current=null;synth.cancel();resolve(false)}},3000)
+        utterance.onstart=()=>{
+          if(current!==item)return
+          clearTimeout(timer)
+          item.playing=true
+          onstart('기기 TTS')
+          resolve(true)
+        }
+        utterance.onend=utterance.onerror=()=>{
+          if(current!==item)return
+          clearTimeout(timer)
+          current=null
+          if(item.playing)onend()
+          resolve(item.playing)
+        }
+        synth.speak(utterance)
+      })
+      if(started)return
+    }
+    const key=Object.keys(phrases).find(k=>phrases[k]===text)
+    if(!key && !fallback) fallback=await (await fetch('fallback.json',{signal})).json()
+    const file=key?'clips/'+key+'.wav':fallback[text]
+    if(!file || !context || context.state!=='running')throw Error('음성 재생 불가')
+    const bytes=await (await fetch(file,{signal})).arrayBuffer()
+    const player=context.createBufferSource()
+    player.buffer=await context.decodeAudioData(bytes)
+    signal.throwIfAborted()
+    player.connect(context.destination)
+    const item=current={playing:true,cancel:()=>{player.stop();player.disconnect()}}
+    player.onended=()=>{if(current===item){current=null;player.disconnect();onend()}}
+    player.start()
+    onstart('저장 음성')
   }
   async function speak(text, dynamic, signal, onstart, onend) {
     const key = Object.keys(phrases).find(key => phrases[key] === text)
@@ -46,7 +95,7 @@ export function output() {
       if (current === item) { stop(); throw e }
     }
   }
-  return {stop,speak}
+  return {stop,speak,device,unlock}
 }
 
 // Detect speech on-device before waiting for a transcription. Keep 256 ms of pre-roll.
