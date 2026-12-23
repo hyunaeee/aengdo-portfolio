@@ -235,3 +235,24 @@ form{padding:6px;gap:6px}
 .durations>div{grid-template-columns:1fr auto;gap:4px}
 .durations>div>div{grid-row:2;grid-column:1/-1}
 }
+#talk:not([hidden])~#demo{color:var(--green);background:white;border-color:#b8d8d3}
+#talk:not([hidden])~#demo:hover{background:var(--sea)}
+#talk.recording{background:#ad3d35}
+#sampleVoice{color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#setup{color:var(--ink);border:none;border-radius:22px;width:min(440px,92vw);padding:25px;box-shadow:0 20px 80px #09292e30;word-break:keep-all}
+#setup::backdrop{background:#0c262e66;backdrop-filter:blur(4px)}
+#setup h2{font-size:20px}
+#setup p{color:var(--muted);font-size:14px;line-height:1.6;margin:15px 0}
+#setup fieldset{border:none;padding:0;margin:0;min-width:0}
+#setup legend{font-size:13px;font-weight:600;padding:0}
+#setup label{display:flex;padding:14px;border:1px solid var(--line);border-radius:14px;gap:10px;align-items:center;margin-top:9px;cursor:pointer}
+#setup label:has(:checked){background:#effaf7;border-color:#64b6aa}
+#setup strong{margin-left:auto;color:var(--green);font-size:13px}
+#setup input{margin:0}
+#setup input,#setup progress{accent-color:var(--green)}
+#setup progress{width:100%;height:10px;margin-bottom:17px}
+#setup small{display:block;color:var(--muted);font-size:12px}
+#startVoice,#testVoice{width:100%}
+#testVoice{margin-top:14px;color:var(--green);font-size:14px;font-weight:600}
+#dismiss{padding:6px}
+@media(max-width:480px){#setup{padding:18px}#setup label{padding:10px}#setup small{font-size:11px}#setup strong{font-size:12px}}

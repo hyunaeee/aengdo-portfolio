@@ -223,12 +223,12 @@
   }
   const voice = {
     id: 'voice-agent', number: '13', title: '여울 · AI Voice Agent', nextCase: 'meeting',
-    status: L('한국어 음성 상담 · 로컬 AI와 재현 데모', 'KOREAN VOICE ASSISTANT · LOCAL AI & REPLAY'),
+    status: L('한국어 음성 상담 · 브라우저 AI와 재현 데모', 'KOREAN VOICE ASSISTANT · IN-BROWSER AI & REPLAY'),
     period: '2026.12',
     role: L('개인 프로젝트 · 상담 흐름 설계, 음성·예약 API 연동, 예외 검증', 'Personal project · conversation design, voice and booking integration, failure testing'),
     summary: L('“잠깐만요, 네 시로 바꿀게요.” 예약 안내를 멈추고 새 요청을 받습니다. API가 실패하면 한 번 재시도하고, 고객이 확인해야만 예약을 바꿉니다.',
       '“Wait, make it four.” The assistant stops speaking, takes the new request and retries a failed API call once. The booking changes only after explicit confirmation.'),
-    stack: ['Whisper', 'Qwen3.5', 'RAG', 'Web Audio', 'Node.js', 'Windows TTS'],
+    stack: ['Whisper', 'E5', 'Qwen', 'RAG', 'Web Audio', 'Transformers.js'],
     image: { src:'voice-agent/preview.jpg', width:1280, height:800, alt:L('예약 변경 전의 상담 화면과 503 복구 기록', 'A pending time change and the recovered 503 request') },
     imageCaption: L('재현 모드 실제 화면 · 오후 4시 변경안을 제시한 상태로, 확정 전 예약은 오후 2시입니다.', 'Replay screenshot · the proposed 4 pm change leaves the original 2 pm booking intact until confirmed.'),
     links: [link('예약 상담 체험', 'Try the Korean demo', origin+'voice-agent/index.html', 'demo'),
@@ -240,14 +240,14 @@
     ],
     sections: [
       { id:'overview', eyebrow:L('01 / 고객 요구','01 / Customer need'), title:L('안내 중에도 예약을 정정할 수 있어야 합니다', 'Customers need to correct a booking mid-sentence'),
-        body:[L('가상의 촬영 스튜디오에서 고객은 긴 안내를 기다리지 않고 예약을 바꾸고 싶고, 운영자는 실패한 요청이 중복 처리되지 않았는지 알고 싶습니다. 데모 재생을 누르고, 복구된 변경안을 확인하거나 거절해 보세요. 키와 마이크 없이 실행됩니다.',
-          'A fictional studio needs faster corrections for callers and an audit trail for staff. Press 데모 재생 to interrupt a lookup, trigger a 503 and review the proposed change. Choose 변경 확정 to confirm or 아니요 to decline. No key or microphone is required.')] },
+        body:[L('가상의 촬영 스튜디오에서 고객은 긴 안내를 기다리지 않고 예약을 바꾸고 싶고, 운영자는 실패한 요청이 중복 처리되지 않았는지 알고 싶습니다. 음성 대화를 누르고 “내 예약 확인해 줘”라고 말한 뒤 안내 도중 “오후 네 시로 바꿔 줘”라고 정정해 보세요. 마이크 없이도 데모 재생으로 끼어들기와 503 복구를 체험할 수 있습니다.',
+          'A fictional studio needs faster corrections for callers and an audit trail for staff. Choose 음성 대화 to speak Korean with the agent, or 데모 재생 to interrupt a lookup and retry a 503 without a microphone. Confirm with 변경 확정 or decline with 아니요.')] },
       { id:'system', eyebrow:L('02 / 구현','02 / Implementation'), title:L('음성 인식과 예약 확정을 분리했습니다','Speech recognition and booking authorization'),
         diagram:[
           {label:L('발화 감지','Speech onset'),detail:L('브라우저가 발화를 감지하면 재생을 멈추고 이전 추론 응답을 무시합니다.','The browser stops playback and discards stale inference results.')},
           {label:L('전사와 검색','Transcribe and retrieve'),detail:L('Whisper가 중간·최종 자막을 만들고 가상 운영 문서 4건에서 관련 항목을 찾습니다.','Whisper transcribes partial and final audio. Keyword matching retrieves relevant policies from four documents.')},
-          {label:L('의도와 확인','Route and confirm'),detail:L('Qwen이 검색 근거와 요청을 읽어 분류합니다. 시간과 확인 문구는 별도로 검사합니다.','Qwen classifies the request using retrieved context. Separate rules validate times and consent.')},
-          {label:L('예약과 응답','Book and respond'),detail:L('샘플 API 결과를 한국어 문장으로 구성하고 Windows TTS로 읽습니다.','Templates turn the sample API result into Korean speech with Windows TTS.')}
+          {label:L('의도와 확인','Route and confirm'),detail:L('E5가 발화의 의미를 예시와 비교하거나 Qwen이 요청을 분류합니다. 시간과 확인 문구는 별도로 검사합니다.','E5 compares the utterance with example requests, or Qwen classifies it. Separate rules validate times and consent.')},
+          {label:L('예약과 응답','Book and respond'),detail:L('샘플 예약과 규정으로 답변을 구성하고 기기의 한국어 음성 또는 저장 음성으로 들려줍니다.','Responses use the sample booking and policies. The browser plays local Korean speech or prerecorded prompts.')}
         ] },
       { id:'evaluation', eyebrow:L('03 / 검증','03 / Evaluation'), title:L('운영자가 실패와 복구를 한 요청씩 확인합니다','Trace each failure and recovery'),
         body:[L('Chromium의 가상 입력 스트림에 같은 한국어 합성 음성을 5회 넣어 안내를 중단했습니다. 로컬 Whisper small, Qwen3.5 2B, HTTP 예약 API와 음성 합성을 거쳐 재생 시작까지 1,727~2,141ms가 걸렸습니다. 마이크와 스피커의 물리 지연은 제외했습니다.',
@@ -259,7 +259,7 @@
       {title:L('장애가 계속되면 멈추기','Bound the retry'),body:L('일시적 오류만 250ms 뒤 한 번 재시도합니다. 확정 응답을 받지 못하면 성공을 단정하지 않고 다시 조회하도록 안내합니다.','Transient errors get one retry after 250 ms. An uncertain write prompts a fresh lookup.')}
     ],
     limitations:[
-      L('정적 웹에서는 규칙 기반 분류, 저장 음성, 메모리 예약으로 재현합니다. 실제 모델과 HTTP API는 별도 로컬 서버에서 실행했습니다.', 'The static demo uses rules, saved speech and in-memory reservations. Actual models and the HTTP API ran on a separate local server.'),
+      L('공개 음성 대화는 첫 사용 때 Whisper base와 E5 또는 Qwen2.5 0.5B를 기기에 내려받습니다. 음성과 전사는 브라우저에서 처리합니다. 재현 모드는 모델을 받지 않습니다. 공개 예약은 메모리에만 저장하며 별도 PC 서버의 지연과 구분합니다.', 'Voice mode downloads Whisper base and either E5 or Qwen2.5 0.5B on first use. Audio and transcripts stay in the browser. Replay requires no model download. Public bookings use memory only. The latency benchmark covers the separate PC server.'),
       L('합성 음성 기능 검사와 한 PC의 측정 결과입니다. 소음 속 실제 대화, 실전화, 고객 데이터, 외부 예약 시스템과 운영 부하는 검증하지 않았습니다.','Functional checks used synthetic speech on one PC. Human conversations in noise, telephony, customer data, production traffic and external booking systems remain untested.')
     ]
   };

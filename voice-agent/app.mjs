@@ -30,6 +30,11 @@ const now=()=>performance.now()
 const ms=n=> n==null ? '—' : (n<1 ? '<1' : Math.round(n))+' ms'
 const history=[]
 const speaker=output()
+const onSite=!['127.0.0.1','localhost'].includes(location.hostname)
+let browserAI,engine,setupId=0,loading=false
+const modelName=()=>onSite ? (engine==='qwen'?'Qwen':'E5') : 'Qwen'
+const liveLabel=()=>onSite?'브라우저 AI':'로컬 AI'
+const inBrowser=()=>onSite && live
 let capabilities={}, session, booking, service, pending, pendingTimer, waitingForTime, active, controller
 let unmute=true, live=false, running=false, writing=false, speaking=false, mic, micId=0, demoTimer
 const scope=()=>capabilities.api?'로컬 HTTP':'메모리'
@@ -75,7 +80,7 @@ function ticket() {
 }
 const steps=[['mic','입력'],['book','문서 검색'],['ai','의도 분류'],['api','예약 API'],['volume','음성 응답']]
 function renderTrace(t) {
-  const defaults=['텍스트','RAG', live?'Qwen':'규칙 기반',scope(),unmute?(live?'TTS':'저장 음성'):'꺼짐']
+  const defaults=['텍스트','RAG', live?modelName():'규칙 기반',scope(),unmute?(live?'TTS':'저장 음성'):'꺼짐']
   $('steps').replaceChildren(...steps.map(([glyph,label],index)=>{
     const step=t?.steps[index]
     const line=element('li',null,step?'done':'')
@@ -103,7 +108,7 @@ function dashboard() {
   const filter=$('filter').value
   const median=useAI=>{
     const times=history.filter(t=>t.live===useAI).map(t=>t.soundMs).filter(Number.isFinite).sort((a,b)=>a-b)
-    return [(useAI?'로컬 AI':'재현')+' · 첫 소리 p50 ('+times.length+')',ms(times[Math.ceil(times.length*.5)-1]),'activity']
+    return [(useAI?liveLabel():'재현')+' · 첫 소리 p50 ('+times.length+')',ms(times[Math.ceil(times.length*.5)-1]),'activity']
   }
   const stats=[median(false),median(true),['끼어들기',history.filter(t=>t.interrupt).length+'건','audio'],
     ['복구 / 재시도',history.filter(t=>t.recovered).length+' / '+history.filter(t=>t.retry).length,'reset']]
@@ -116,7 +121,7 @@ function dashboard() {
   const rows=history.filter(t=>filter==='all'||t[filter]||(filter==='error' && t.audioError)).slice().reverse().map(t=>{
     const row=element('details')
     const head=element('summary')
-    head.append(element('time',t.at),element('b',t.query),element('span',t.live?'로컬 AI':'재현'))
+    head.append(element('time',t.at),element('b',t.query),element('span',t.live?t.model:'재현'))
     if(t.interrupt) head.append(element('span','끼어들기','tag'))
     if(t.recovered) head.append(element('span','복구 성공','tag'))
     if(t.error || t.audioError) head.append(element('span','오류','err'))
@@ -144,7 +149,7 @@ function dashboard() {
 }
 function demoButton(on) {
   running=on
-  $('demo').innerHTML=icon(on?'stop':'play')+(on?'데모 중지':live?'합성 음성 테스트':'데모 재생')
+  $('demo').innerHTML=inBrowser()?icon('layers')+'재현 모드':icon(on?'stop':'play')+(on?'데모 중지':live?'합성 음성 테스트':'데모 재생')
 }
 function stop(reason) {
   const start=now()
@@ -191,7 +196,7 @@ async function ask(query,{auto=false,stt,started=now(),signal:voiceSignal}={}) {
     controller=new AbortController()
   }
   const {signal}=controller
-  const t=active={query,at:new Date().toLocaleTimeString('ko-KR'),live,steps:[],events:[],documents:[],outcome:'처리 중'}
+  const t=active={query,at:new Date().toLocaleTimeString('ko-KR'),live,model:modelName(),steps:[],events:[],documents:[],outcome:'처리 중'}
   history.push(t)
   if (history.length>100) history.shift()
   const step=(i,label,elapsed)=>{t.steps[i]={label,elapsed};renderTrace(t)}
@@ -212,12 +217,18 @@ async function ask(query,{auto=false,stt,started=now(),signal:voiceSignal}={}) {
     const intentStart=now()
     let model
     if (live) {
-      model=(await post('llm',{text:query},signal)).value
+      if(inBrowser()) {
+        state(modelName()+' · 요청 분석 중')
+        const result=await browserAI.classify(query,t.documents,signal)
+        model=result.intent
+        if(result.similarity!=null)t.events.push('문장 유사도 · '+result.similarity.toFixed(3))
+      } else model=(await post('llm',{text:query},signal)).value
       signal.throwIfAborted()
-      t.events.push('Qwen 분류 · '+model)
+      t.events.push(modelName()+' 분류 · '+model)
     }
     const request=plan(query,prior,model,follow)
-    step(2,live?'Qwen · '+model:'규칙 기반',now()-intentStart)
+    const intentNames={change:'시간 변경',cancel:'취소',lookup:'조회',visit:'방문',fees:'비용',hours:'가능 시간',hello:'인사',thanks:'감사',unknown:'규칙 보완'}
+    step(2,live?modelName()+' · '+(intentNames[model]||'규정'):'규칙 기반',now()-intentStart)
     waitingForTime=!!request.askTime
     const action=request.op==='confirm'?prior.action:request.action
     const policyId=request.doc || ({change:'R02',cancel:'R03',read:'R01'})[action || request.op]
@@ -296,7 +307,8 @@ async function ask(query,{auto=false,stt,started=now(),signal:voiceSignal}={}) {
         after()
         return
       }
-      await speaker.speak(answer,live || !Object.values(phrases).includes(answer),signal,label=>{
+      const play=inBrowser()?speaker.device:((text,signal,start,end)=>speaker.speak(text,live || !Object.values(phrases).includes(text),signal,start,end))
+      await play(answer,signal,label=>{
         speaking=true
         t.soundMs=now()-started
         step(4,label,now()-synth)
@@ -326,13 +338,14 @@ function turnOffMic() {
   $('mic').setAttribute('aria-label',$('mic').title)
   $('privacy').lastChild.textContent='마이크 꺼짐'
   $('mic').innerHTML=icon('mic')
+  syncTalkButton()
   state()
 }
 
 async function recognize(audio,signal,start=now()) {
   state('음성 인식 중')
   try {
-    const {value}=await post('stt',{audio},signal)
+    const value=inBrowser()?await (audio==='sample'?browserAI.tryClip(signal):browserAI.transcript(audio,signal)):(await post('stt',{audio},signal)).value
     if (signal.aborted) return
     if (!value) throw Error()
     await ask(value,{stt:now()-start,started:start,signal})
@@ -345,7 +358,8 @@ async function recognize(audio,signal,start=now()) {
 
 async function toggleMic() {
   if (mic) { turnOffMic(); stop(); notice(); return }
-  if (!capabilities.stt || !capabilities.llm || !capabilities.tts) {
+  if (onSite && !live) return openSetup()
+  if (!onSite && (!capabilities.stt || !capabilities.llm || !capabilities.tts)) {
     notice('로컬 Whisper와 Qwen이 준비되어야 마이크를 쓸 수 있습니다. 텍스트 입력은 바로 가능합니다.')
     return
   }
@@ -364,11 +378,11 @@ async function toggleMic() {
     state('발화 감지')
     notice()
   },async parts=>{
-    if (busy || !signal || signal.aborted) return
+    if (busy || !signal || signal.aborted || (inBrowser() && parts.length%120!==0)) return
     const interim=signal
     busy=true
     try {
-      const {value}=await post('stt',{audio:encode(parts)},interim)
+      const value=inBrowser()?await browserAI.transcript(parts,interim):(await post('stt',{audio:encode(parts)},interim)).value
       if (value && interim===signal && !interim.aborted) notice('인식 중 · '+value)
     } catch { /* Final recognition is authoritative. */ }
     finally { busy=false }
@@ -376,9 +390,11 @@ async function toggleMic() {
     if (!signal || signal.aborted) return
     const finalSignal=signal
     signal=null
-    recognize(encode(parts),finalSignal)
+    recognize(inBrowser()?parts:encode(parts),finalSignal)
   })
   $('mic').disabled=true
+  $('talk').disabled=true
+  state('마이크 권한 확인 중')
   try {
     const close=await microphone(frame=>{if (id===micId) frames(frame)},turnOffMic)
     if (id!==micId) { close(); return }
@@ -388,13 +404,81 @@ async function toggleMic() {
     $('mic').setAttribute('aria-label',$('mic').title)
     $('privacy').lastChild.textContent='마이크 켜짐'
     $('mic').innerHTML=icon('stop')
+    syncTalkButton()
     notice('말씀해 주세요. 안내 중에도 끼어들 수 있어요. 이어폰 사용을 권장합니다.')
     state()
-  } catch {
-    notice('마이크를 열지 못했어요. 권한과 장치를 확인하거나 텍스트로 이용해 주세요.')
-  } finally { $('mic').disabled=false }
+  } catch (error) {
+    if(id!==micId)return
+    state()
+    notice(error.name==='NotAllowedError'?'마이크 권한이 꺼져 있어요. 사이트 설정에서 허용한 뒤 다시 눌러 주세요.':'마이크를 열지 못했어요. 장치를 확인하거나 텍스트로 이용해 주세요.')
+  } finally { $('mic').disabled=false; $('talk').disabled=false }
 }
 
+function syncTalkButton() {
+  if(!onSite)return
+  $('talk').classList.toggle('recording',!!mic)
+  $('talk').innerHTML=icon(mic?'stop':'mic')+(mic?'마이크 끄기':live?'마이크 켜기':'음성 대화')
+  $('sampleVoice').hidden=!live || !!mic
+}
+function openSetup() {
+  if(writing || loading)return
+  clearTimeout(demoTimer)
+  demoButton(false)
+  stop()
+  $('setup').showModal()
+}
+function dismissSetup() {
+  setupId++
+  if(loading) browserAI?.unload()
+  loading=false
+  $('setup').close()
+  $('engines').disabled=$('testVoice').disabled=$('startVoice').disabled=false
+  $('loadProgress').hidden=true
+  $('loadText').textContent='처음에는 Wi-Fi를 권장합니다. 마이크를 허용한 뒤 “내 예약 확인해 줘”라고 말씀해 보세요.'
+}
+async function setupVoice(useMic) {
+  if(loading)return
+  const id=++setupId
+  const type=document.querySelector('[name=engine]:checked').value
+  loading=true
+  $('engines').disabled=$('testVoice').disabled=$('startVoice').disabled=true
+  const bar=$('loadProgress')
+  bar.max=type==='e5'?230:630
+  bar.value=0
+  bar.hidden=false
+  $('loadText').textContent='이 기기에서 음성 인식과 언어 모델을 준비하고 있습니다…'
+  try {
+    speaker.unlock()
+    browserAI=await import('./browser-ai.mjs')
+    if(id!==setupId)return
+    await browserAI.prepare(type,mb=>{
+      if(id!==setupId)return
+      bar.value=mb
+      $('loadText').textContent=mb+' MB 불러옴 · '+(mb>=bar.max*.9?'모델을 시작하고 있습니다…':'처음 한 번은 시간이 걸릴 수 있어요.')
+    })
+    if(id!==setupId)return
+    loading=false
+    dismissSetup()
+    engine=type
+    $('mode').value='live'
+    changeMode()
+    if(useMic) await toggleMic()
+    else trySample()
+  } catch {
+    if(id!==setupId)return
+    loading=false
+    browserAI?.unload()
+    bar.hidden=true
+    $('engines').disabled=$('testVoice').disabled=$('startVoice').disabled=false
+    $('loadText').textContent='모델을 시작하지 못했습니다. 최신 Chrome이나 Edge에서 네트워크와 메모리를 확인하고 다시 시도해 주세요. 창을 닫으면 재현 모드를 사용할 수 있습니다.'
+  }
+}
+function trySample() {
+  if(!inBrowser()||mic||writing)return
+  stop('interrupt')
+  controller=new AbortController()
+  recognize('sample',controller.signal)
+}
 function changeMode() {
   if (writing) { $('mode').value=live?'live':'replay'; return }
   live=$('mode').value==='live'
@@ -403,6 +487,14 @@ function changeMode() {
   turnOffMic()
   demoButton(false)
   notice()
+  if (onSite) {
+    if(!live) browserAI?.unload()
+    $('intro').textContent=live?'예약을 말로 조회하고 변경해 보세요. 안내 도중에도 끼어들 수 있습니다.':'마이크로 AI와 대화하거나 데모 재생으로 예약 상담을 체험해 보세요.'
+    $('scope').textContent=live?'기기 내 처리 · Whisper + '+modelName():'재현 모드 · 저장 음성 · 샘플'
+    syncTalkButton()
+    renderTrace()
+    return
+  }
   $('intro').textContent=live?'마이크를 누르거나 합성 음성으로 로컬 Whisper와 Qwen을 시험해 보세요.':'마이크 없이 안내 도중 끼어들기와 API 오류 복구를 체험해 보세요.'
   $('scope').textContent=(live?'Whisper · Qwen':'규칙 기반')+' · '+scope()+' · 샘플'
   renderTrace()
@@ -416,22 +508,19 @@ async function availability() {
     } catch { /* Static server. */ }
   }
   const ready=capabilities.stt && capabilities.llm && capabilities.tts
-  $('mode').options[1].disabled=!ready
-  $('mode').options[1].textContent=ready?'로컬 AI':'AI 미연결'
+  $('mode').options[1].disabled=local && !ready
+  $('mode').options[1].textContent=local?(ready?'로컬 AI':'AI 미연결'):'브라우저 AI'
   if (!local) {
     $('mode').parentElement.hidden=true
-    $('mic').hidden=true
-    $('input').placeholder='예약 요청을 입력하세요'
-    $('privacy').lastChild.textContent='마이크 사용 안 함'
-    $('intro').textContent='안내 도중 끼어들기와 API 오류 복구를 마이크 없이 체험해 보세요.'
-    const info=element('a','재현 모드 안내','mode-info')
-    info.href='#about'
-    info.insertAdjacentHTML('afterbegin',icon('layers'))
-    $('demo').before(info)
+    $('talk').hidden=false
+    $('filter').querySelector('[value=live]').textContent=liveLabel()
+    $('availability').textContent='Vercel 공개 데모 · 기기 내 음성 인식과 의도 분류 · 브라우저 메모리의 샘플 예약 한 건'
+    changeMode()
+    return
   }
   $('availability').textContent='예약 처리 · '+scope()+' / '+['stt','llm','tts'].map(k=>k.toUpperCase()+(capabilities[k]?' 연결됨':' 미연결')).join(' / ')
   if (!active) renderTrace()
-  $('scope').textContent=local?(live?'Whisper · Qwen':'규칙 기반')+' · '+scope()+' · 샘플':'규칙 기반 · 저장 음성 · 샘플'
+  $('scope').textContent=(live?'Whisper · Qwen':'규칙 기반')+' · '+scope()+' · 샘플'
   if (capabilities.api && !ready) setTimeout(availability,10000)
 }
 
@@ -443,7 +532,10 @@ function navigate() {
     if (current) link.setAttribute('aria-current','page')
     else link.removeAttribute('aria-current')
   }
-  if (tab!=='desk') turnOffMic()
+  if (tab!=='desk') {
+    if($('setup').open)dismissSetup()
+    turnOffMic()
+  }
   if (tab==='ops') dashboard()
   window.scrollTo(0,0)
   wave()
@@ -488,6 +580,11 @@ function wave() {
 }
 $('demo').onclick=async()=>{
   if (writing) return
+  if(inBrowser()){
+    $('mode').value='replay'
+    changeMode()
+    return
+  }
   if (running) {
     clearTimeout(demoTimer)
     demoButton(false)
@@ -511,6 +608,12 @@ $('demo').onclick=async()=>{
 $('reset').onclick=reset
 $('mode').onchange=changeMode
 $('mic').onclick=toggleMic
+$('talk').onclick=toggleMic
+$('sampleVoice').onclick=trySample
+$('dismiss').onclick=dismissSetup
+$('setup').oncancel=e=>{e.preventDefault();dismissSetup()}
+$('startVoice').onclick=()=>setupVoice(true)
+$('testVoice').onclick=()=>setupVoice(false)
 $('filter').onchange=dashboard
 $('sound').onclick=()=>{
   unmute=!unmute
@@ -542,7 +645,10 @@ for(const d of docs) $('policies').append(element('b',d.id+' · '+d.title),eleme
 window.addEventListener('resize',()=>{wave();$('messages').scrollTop=$('messages').scrollHeight})
 window.addEventListener('hashchange',navigate)
 window.addEventListener('pagehide',()=>{turnOffMic(); stop()})
-document.addEventListener('visibilitychange',()=>{if(document.hidden) turnOffMic()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden) {
+  if($('setup').open && loading)dismissSetup()
+  turnOffMic()
+}})
 reset()
 navigate()
 availability()
