@@ -94,6 +94,8 @@
 },
 {
   "id": "namsan-locks",
+  "caseId": "namsan-locks",
+  "caseLabel": { "ko": "프로젝트 구조와 제작 과정", "en": "Architecture and making of Namsan Locks" },
   "title": "Namsan Locks · 남산 사랑의 자물쇠",
   "summary": {
     "ko": "남산 전망대에 자물쇠를 걸고, 풍경을 단서로 다시 찾는 3D 웹사이트.",
@@ -107,6 +109,7 @@
   },
   "period": "2026.12",
   "video": "assets/videos/namsan-locks.mp4",
+  "subtitlesEn": "assets/videos/namsan-locks.en.vtt",
   "poster": "assets/namsan-locks.jpg",
   "videoWidth": 1280,
   "videoHeight": 720,
@@ -115,6 +118,12 @@
     "en": "Practice mode demo. Fly up to the observation deck, inscribe a blue lock with “Our winter” in Korean, draw a heart, hang the lock and make a keepsake photo."
   },
   "links": [
+    {
+      "label": { "ko": "프로젝트 구조와 제작 과정", "en": "Architecture and making of Namsan Locks" },
+      "kind": "case",
+      "url": "https://aengdo.vercel.app/work/namsan-locks/index.html",
+      "urlEn": "https://aengdo.vercel.app/work/namsan-locks/en.html"
+    },
     {
       "label": { "ko": "전망대 둘러보기 ↗", "en": "Explore the deck ↗" },
       "url": "https://namsan-locks.app/"
@@ -130,29 +139,7 @@
     }
   ],
   "stack": ["Three.js", "Blender", "PostgreSQL", "WebGL", "Vercel"],
-  "keywords": ["남산타워", "서울타워", "손글씨", "편지", "야경", "N Seoul Tower", "Seoul", "love locks", "interactive 3D"],
-  "problem": {
-    "ko": "빼곡한 난간에서 내가 건 자물쇠를 다시 찾아가는 재미를 살리고 싶었습니다. 검색창과 목록을 빼고, 벤치나 전망경의 위치와 옆에 걸린 자물쇠를 기억해 두면 찾을 수 있게 만들었습니다.",
-    "en": "Part of the fun is finding your own lock on a crowded railing. I left out search and lists so visitors can retrace their steps using the bench, the viewing telescope and the locks nearby."
-  },
-  "build": [
-    {
-      "ko": "Blender로 만든 타워와 자물쇠를 Three.js로 렌더링합니다. 난간을 따라 움직이면 서울 풍경이 360°로 이어지고, 서울의 일출·일몰 시각에 맞춰 하늘이 바뀝니다.",
-      "en": "Three.js renders the tower and locks I modeled in Blender. Moving along the railing reveals a 360° view of Seoul. The sky changes with local sunrise and sunset."
-    },
-    {
-      "ko": "자물쇠 25종마다 글씨와 그림이 테두리나 번호판을 침범하지 않도록 새길 영역을 따로 잡았습니다. 손으로 고리를 거는 순간과 손을 뗀 뒤의 흔들림도 구현했습니다.",
-      "en": "I mapped the writable area on each of the 25 lock shapes to keep text and drawings clear of the rim and dials. I also animated the hand closing the shackle and the swing after release."
-    },
-    {
-      "ko": "자물쇠가 걸린 위치와 연결 관계는 PostgreSQL에 저장합니다. 기념사진은 브라우저에서 내 자물쇠 앞면만 따로 그려서 만듭니다. 사진을 공유해도 위치와 안쪽 편지는 보이지 않습니다.",
-      "en": "PostgreSQL stores each lock’s position and which lock it hangs from. The browser renders just the front of the visitor’s lock for the keepsake photo, leaving out its location and the letter inside."
-    }
-  ],
-  "limitations": {
-    "ko": "전망대와 서울 풍경은 현장 자료를 참고해 재구성했습니다. 영상은 연습 모드로 녹화했고, 연습한 자물쇠는 해당 탭에만 남습니다. 공개 난간에는 Google 계정당 한 개를 걸 수 있습니다. 앞뒷면은 공개되며 새 편지는 비밀번호로 엽니다.",
-    "en": "The deck and skyline are reconstructions based on reference material. The video uses practice mode, where locks stay in the current tab. Each Google account can place one lock on the public railing. Both faces are public. New letters require a password to open."
-  }
+  "keywords": ["남산타워", "서울타워", "손글씨", "편지", "야경", "N Seoul Tower", "Seoul", "love locks", "interactive 3D"]
 },
 {
   "id": "comfy-drama",

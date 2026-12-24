@@ -221,6 +221,146 @@
     data.projects.push(banjjak.project);
     data.archive.unshift(banjjak.archive);
   }
+  const namsan = data.archive.find(item => item.id === 'namsan-locks');
+  if (namsan) {
+    const media = 'work/namsan-locks/';
+    data.projects.push({
+      id: namsan.id, number: '14', title: namsan.title, featured: false, nextCase: 'anatomy',
+      status: namsan.status, period: namsan.period, updatedAt: '2026-12-24',
+      role: L('개인 프로젝트 · 기획, 3D 모델링과 인터랙션, API 설계, 배포', 'Personal project · product design, 3D modeling, interaction, APIs and deployment'),
+      stack: ['Blender', 'Python', 'Three.js', 'WebGL', 'Vercel', 'Neon PostgreSQL'],
+      summary: L(
+        '“전망경 왼쪽, 분홍 나비 옆.” 남산에 걸어 둔 자물쇠를 이런 단서로 다시 찾을 수 있을까요? 자물쇠를 꾸며 같은 난간에 걸고, 주변 풍경을 기억해 다시 찾아가는 3D 웹사이트를 만들었습니다.',
+        '“Left of the telescope, beside the pink butterfly.” Could you find your lock again with just those clues? I built a shared observation deck above Seoul where visitors decorate a lock, hang it and find their way back by remembering the view.'
+      ),
+      image: { src: namsan.poster, width: 1280, height: 720, alt: namsan.videoLabel },
+      demo: namsan,
+      imageCaption: L('30초 시연 · 연습 모드에서 ‘우리의 겨울’을 새기고 난간에 건 뒤 기념사진을 만들었습니다. 음악은 이 프로젝트를 위해 만든 〈남산의 작은 밤〉입니다.',
+        '30-second walkthrough in practice mode. A visitor inscribes “Our winter,” hangs the lock and makes a keepsake. The original score is A Little Night on Namsan.'),
+      links: [
+        link('남산 전망대 둘러보기', 'Explore the deck', 'https://namsan-locks.app/', 'demo'),
+        link('로그인 없이 걸어보기', 'Try without signing in', 'https://namsan-locks.app/practice?edit=1', 'demo'),
+        link('시연 영상 · 30초', 'Watch the 30-second demo', origin + namsan.video, 'video')
+      ],
+      metrics: [
+        { value: '25', label: L('자물쇠 모양', 'Lock shapes'), note: L('재질 12종과 고리 색을 조합', '12 finishes and a choice of shackle colors') },
+        { value: '54.2%', label: L('3D 파일 용량 절감', 'Smaller 3D files'), note: L('모델 4개 합계 · 6.43 → 2.94 MB', 'Four models combined · 6.43 → 2.94 MB') },
+        { value: '22 / 22', label: L('자동 테스트 통과', 'Automated tests passed'), note: L('배치, 모델 복원, 등록과 소유권 등', 'Includes placement, decoding, registration and ownership') }
+      ],
+      sections: [
+        {
+          id: 'architecture', eyebrow: L('01 / 프로젝트 구조', '01 / Architecture'),
+          title: L('하나의 자물쇠가 저장되고 다시 보이기까지', 'How a lock finds its way back onto the railing'),
+          body: [
+            L('모든 방문자가 같은 장소를 보려면 화면을 옮기거나 확대해도 자물쇠가 원래 자리에 남아야 합니다. 그래서 클릭한 지점을 난간의 좌표로 바꿔 저장합니다. 다른 사람이 그 구간에 오면 브라우저가 좌표와 각인 데이터를 받아 자물쇠를 다시 그립니다.',
+              'Everyone needs to see the same lock in the same place, regardless of screen size or zoom. I convert a tap to a position on the railing. When another visitor reaches that stretch, their browser rebuilds the lock from its coordinates and inscription.')
+          ],
+          diagram: [
+            { label: L('편집기', 'Editor'), detail: L('모양과 재질, 글씨, 손그림의 좌표를 한 묶음으로 만듭니다.', 'Collect the shape, finish, text and pen strokes.') },
+            { label: L('Three.js 장면', 'Three.js scene'), detail: L('누른 지점에서 난간의 좌표나 연결할 자물쇠를 찾습니다.', 'Resolve a tap to a rail position or a parent lock.') },
+            { label: L('Vercel 함수', 'Vercel Functions'), detail: L('로그인과 입력값을 확인하고 편지를 암호화합니다.', 'Check the session and input, then encrypt the letter.') },
+            { label: L('PostgreSQL', 'PostgreSQL'), detail: L('자물쇠를 기록하고 요청한 구간의 공개 정보를 돌려줍니다.', 'Store the lock and serve public details for each stretch.') }
+          ],
+          table: {
+            headers: [L('구성', 'Component'), L('주요 파일과 역할', 'Files and responsibilities')],
+            rows: [
+              [L('모델 제작', 'Models'), L('tower.py와 models.py가 Blender에서 타워와 자물쇠를 만들고 웹용 GLB로 내보냅니다.', 'tower.py and models.py build the tower and locks in Blender and export GLB files for the browser.')],
+              [L('화면과 입력', 'Interface'), L('public/app.js가 편집과 위치 선택을 담당하고 public/account.js가 로그인 후 작성 중인 내용을 복원합니다.', 'public/app.js handles editing and placement. public/account.js restores a draft after sign-in.')],
+              [L('장면과 배치', 'Scene'), L('flight.mjs가 타워에 접근하는 카메라를 제어합니다. deck.mjs와 hanging.mjs는 난간에 보일 모델과 앞뒤 간격을 정합니다.', 'flight.mjs controls the approach to the tower. deck.mjs and hanging.mjs choose which models to show and space them in depth.')],
+              [L('등록과 열람', 'Storage'), L('api/의 요청을 vercel-rail.mjs가 전달합니다. rail-api.mjs는 위치 조회, 등록, 편지 열람, 소유 확인을 처리합니다.', 'vercel-rail.mjs routes requests from api/ to rail-api.mjs for rail queries, registration, letter access and ownership checks.')]
+            ]
+          }
+        },
+        {
+          id: 'panorama', eyebrow: L('02 / 전망대', '02 / Panorama'),
+          title: L('한 바퀴 돌아도 이어지는 서울 풍경', 'A continuous view around the deck'),
+          body: [
+            L('서울 전경은 남쪽과 북쪽을 바라본 두 장의 이미지로 만들었습니다. city.mjs에서 양쪽 끝을 겹칠 때 하늘은 넓게 섞고, 건물 윤곽이 겹쳐 보이는 지평선 부근은 좁게 섞었습니다. 난간을 따라 움직이면 그 방향에 맞춰 풍경의 다른 구간이 보입니다.',
+              'I joined two views of Seoul, one facing south and one north. In city.mjs I blended the sky across a wide strip, then narrowed it near the horizon to avoid double edges on buildings. Moving along the railing reveals the corresponding part of the panorama.'),
+            L('서울의 일출·일몰 시각에 맞춰 배경을 바꿉니다. 아래에서 시간대를 바꿔 보면 벤치와 전망경, 자물쇠가 같은 자리에 남아 있는 걸 확인할 수 있습니다.',
+              'The scene follows sunrise and sunset in Seoul. Switch between the captures below and watch how the bench, telescope and locks stay in place as the light changes.')
+          ],
+          comparison: L('같은 자리에서 본 시간대별 화면', 'Compare the same spot at different times'),
+          figures: [
+            { src: media + 'day.jpg', width: 1280, height: 720, label: L('낮', 'Day'), alt: L('낮의 전망대에서 보이는 한강과 서울 시내', 'The Han River and Seoul skyline in daylight') },
+            { src: media + 'sunset.jpg', width: 1280, height: 720, label: L('노을', 'Sunset'), alt: L('분홍빛 노을이 비치는 한강과 자물쇠 난간', 'Sunset over the river and the railing') },
+            { src: media + 'night.jpg', width: 1280, height: 720, label: L('밤', 'Night'), alt: L('같은 위치에서 본 서울 야경과 다리의 조명', 'The same view with illuminated bridges at night') }
+          ]
+        },
+        {
+          id: 'modeling', eyebrow: L('03 / 3D 제작', '03 / 3D production'),
+          title: L('몸체와 고리를 따로 만든 이유', 'Why the shackle is a separate part'),
+          body: [
+            L('손이 자물쇠를 쥔 채 고리만 밀어 닫으려면 두 부품을 따로 움직일 수 있어야 합니다. Blender에서 몸체의 윤곽을 만들고 가장자리를 둥글게 깎은 뒤, 테두리와 고리를 나누어 내보냈습니다. 브라우저에서는 같은 형태에 도장과 금속 재질을 바꿔 입힙니다.',
+              'The hand holds the body still while the shackle slides shut. I beveled the body outline in Blender and exported the trim and shackle as separate parts. In the browser I can reuse that geometry with different enamel and metal finishes.'),
+            L('손그림은 편집 화면의 크기와 관계없이 400 × 400 좌표로 기록합니다. 모델의 안쪽 윤곽을 정면에 투영해 그릴 수 있는 영역을 정하고, 번호판과 다이얼은 비워 둡니다. 이 영역을 미리보기와 3D 표면에 함께 씁니다.',
+              'I record strokes on a 400 × 400 grid independent of screen size. Projecting the inner contour of each model gives the drawing area, with cutouts for number wheels and dials. The editor and the 3D surface share this boundary.')
+          ],
+          figures: [{ src: media + 'casting.jpg', width: 1620, height: 606,
+            alt: L('하트 자물쇠의 분리한 부품, 파란 몸체와 금색 고리를 조립한 모습, 글씨와 하트가 들어간 정면', 'Separated parts, assembled blue body with gold shackle, then the inscribed front face'),
+            caption: L('시연에 쓴 하트 모델 · 01 부품 분리 → 02 도장과 금속 재질 적용 → 03 글씨와 하트 새기기', 'The heart from the demo · 01 Separate parts → 02 Enamel and metal → 03 Text and drawing') }]
+        },
+        {
+          id: 'placement', eyebrow: L('04 / 공간과 움직임', '04 / Placement'),
+          title: L('두 사람이 같은 자리를 고르면', 'When two people pick the same spot'),
+          body: [
+            L('자물쇠를 옆으로 밀면 사용자가 기억해 둔 자리가 달라집니다. 걸린 지점은 고정하고, 몸체와 고리가 흔들릴 때 차지하는 범위를 각각 구했습니다. 먼저 걸린 자물쇠와 겹치는 경우 새 자물쇠를 방문자 쪽으로 조금씩 띄웁니다.',
+              'Moving a lock sideways would change the spot a visitor remembers. I keep the anchor fixed and calculate the space swept by the body and shackle separately. If those volumes overlap an earlier lock, the new one sits a little closer to the viewer.'),
+            L('자물쇠에 다른 자물쇠를 이어 걸 수도 있습니다. 이때는 위 자물쇠의 ID와 아래 칸의 좌표를 함께 기록합니다. 위 자물쇠의 주인이 고리를 잘라도 아래 자물쇠는 원래 좌표에 남습니다.',
+              'A visitor can also hang a lock from another lock. I store the parent ID and the coordinates of the row below it. If the original owner cuts their lock off, the lower lock stays where it was.')
+          ],
+          figures: [
+            { src: media + 'night.jpg', width: 1280, height: 720, alt: L('서울 야경과 벤치, 전망경, 자물쇠 난간이 보이는 전망대', 'The bench, telescope and railing overlooking Seoul at night'),
+              caption: L('멀리서 본 난간 · 같은 모양의 예시 자물쇠는 묶어서 그립니다.', 'Wide view · Repeated sample shapes are drawn in batches.') },
+            { src: namsan.poster, width: 1280, height: 720, alt: L('손이 파란 하트 자물쇠의 고리를 난간에 맞추는 장면', 'A hand aligns the open gold shackle with the railing'),
+              caption: L('걸기 직전 · 카메라가 선택 지점으로 다가가고 손을 놓으면 흔들림이 잦아듭니다.', 'Close-up · The camera approaches the chosen spot. The swing settles after release.') }
+          ]
+        },
+        {
+          id: 'records', eyebrow: L('05 / 저장과 공유', '05 / Storage & sharing'),
+          title: L('난간에 남길 것과 사진에 담을 것', 'What the railing and the photo reveal'),
+          body: [
+            L('공개 난간에서는 자물쇠 양면의 글씨와 그림을 누구나 볼 수 있습니다. 새 편지의 본문은 난간을 불러올 때 보내지 않습니다. 편지를 열 때마다 별도 요청으로 비밀번호를 확인합니다.',
+              'Anyone can inspect the public faces of a lock. Loading the railing leaves out the text of new letters. Each time a visitor opens a letter, a separate request checks its password.'),
+            L('화면을 그대로 캡처하면 다른 사람의 글씨까지 사진에 담깁니다. 그래서 public/keepsake.js에서 내 자물쇠 앞면만 다시 그린 뒤 낮·노을·밤 배경과 합성합니다. 공유 링크에는 자물쇠의 ID나 위치를 넣지 않고 첫 화면으로 연결했습니다.',
+              'A screenshot would include other visitors’ inscriptions. In public/keepsake.js the browser redraws only the front face against a daytime, sunset or night view. The shared link opens the entrance, leaving the exact spot for the couple to remember.')
+          ],
+          figures: [{ src: media + 'photo.jpg', width: 1280, height: 720, alt: L('남산 야경 위에 내 자물쇠 하나만 담은 기념사진 편집 화면', 'The keepsake editor with a single blue lock against the night skyline'),
+            caption: L('연습 모드의 기념사진 · 피드용 4:5와 스토리용 9:16을 브라우저에서 만듭니다.', 'Practice mode · The browser renders a 4:5 feed image or a 9:16 story.') }]
+        },
+        {
+          id: 'verification', eyebrow: L('06 / 검증', '06 / Verification'),
+          title: L('모델 용량과 동작을 확인한 방법', 'Measuring file size and testing behavior'),
+          body: [
+            L('타워, 자물쇠, 전망경, 손 모델을 그대로 gzip으로 압축한 뒤, 같은 네 파일의 정점 데이터를 재배열해 다시 압축했습니다. 합계가 6,428,339바이트에서 2,943,194바이트로 줄었습니다. 각 파일을 풀어 원본과 바이트 단위로 대조하고 Three.js에서 다시 열었습니다.',
+              'I compared gzip on four original models with gzip after rearranging their geometry data. The tower, locks, telescope and hand went from 6,428,339 to 2,943,194 bytes combined. I compared each decoded file byte for byte with its original and loaded it in Three.js.')
+          ],
+          table: {
+            headers: [L('시험 조건', 'Test'), L('확인한 결과', 'Result')],
+            rows: [
+              [L('같은 지점에 112개 배치', '112 locks on one pin'), L('각 모델의 크기와 회전을 달리했습니다. 서로의 경계가 겹치지 않았고, 좌우로 가장 많이 흔들릴 때도 몸체와 고리가 계산한 범위 안에 있었습니다.', 'With varied sizes and rotations, the bounds stayed separate. The body and shackle stayed inside their bounds at both ends of the swing.')],
+              [L('모델 로딩 순서 변경', 'Delayed models'), L('타워와 데크를 번갈아 늦게 불러와도 입장 후 확대가 됐습니다. 동작 줄이기를 켜면 비행 장면을 건너뛰었습니다.', 'Zoom worked after entry with either the tower or the deck delayed. Reduced motion skipped the flight.')],
+              [L('연습 후 새로고침', 'Practice and reload'), L('두 자물쇠의 위치와 연결 관계가 같은 탭에 남았습니다. 서버로 보낸 POST 요청은 0건이었습니다.', 'Two linked locks retained their coordinates and relationship in the tab. The browser sent zero POST requests.')],
+              [L('모바일 등록과 열람', 'Mobile flow'), L('가상 Google 계정과 임시 DB로 로그인, 각인 복원, 등록, 소유 확인, 편지 열기와 로그아웃을 확인했습니다.', 'A simulated Google account and a temporary database covered sign-in, draft recovery, registration, ownership, opening a letter and sign-out.')]
+            ]
+          }
+        }
+      ],
+      decisions: [
+        { title: L('검색창을 두지 않은 이유', 'Finding the way back without search'),
+          body: L('주변 풍경도 약속의 일부라고 생각했습니다. 난간을 따라가며 벤치와 전망경을 찾고, 근처 자물쇠의 색과 글씨를 살펴보도록 했습니다.', 'The view is part of the memory. Visitors retrace the railing by looking for the bench, the telescope and familiar colors or inscriptions.') },
+        { title: L('응답이 늦어도 한 번만 등록', 'One registration, even after a retry'),
+          body: L('같은 요청을 다시 보내면 작성자와 요청 토큰으로 기존 기록을 찾아 돌려줍니다. 같은 계정으로 다른 자물쇠를 동시에 보내도 DB의 고유 제약으로 한 개만 등록됩니다.', 'A retry returns the existing record for the same owner and request token. A database uniqueness constraint limits simultaneous submissions from one account to one lock.') },
+        { title: L('먼저 걸어 볼 수 있는 연습 공간', 'A practice railing before committing'),
+          body: L('공개 등록은 계정당 한 번이고 자물쇠를 내려도 기회가 돌아오지 않습니다. 연습 모드에서는 로그인 없이 같은 걸기 동작을 경험하고 현재 탭에만 결과를 보관할 수 있습니다.', 'A public registration uses the account’s one slot, even if the lock is later removed. Practice mode offers the same gesture without signing in and keeps the result in that tab.') }
+      ],
+      limitations: [
+        L('남산 전망대와 서울 풍경은 현장 자료를 참고해 3D 모델과 생성 이미지로 재구성했습니다. 실제 배치와 차이가 있습니다. 손은 CC0 모델을 가볍게 변환하고 손가락 자세를 조정해 사용했습니다.', 'The deck and skyline use 3D models and generated imagery based on reference material. Their layout differs from the site in Seoul. I simplified a CC0 hand model and adjusted the finger poses.'),
+        L('npm test로 자동 테스트 22개를 실행하고, Chrome에서 브라우저 시나리오를 별도로 확인했습니다. 용량은 3D 파일 네 개만 비교했습니다. 실제 이용자의 로딩 시간이나 동시 접속 성능은 측정하지 않았습니다.', 'The 22 tests ran under npm test. I checked the browser scenarios separately in Chrome. The size comparison covers four files. Visitor load times and production concurrency remain unmeasured.')
+      ]
+    });
+  }
+
   const voice = {
     id: 'voice-agent', number: '13', title: '여울 · AI Voice Agent', nextCase: 'meeting',
     status: L('한국어 음성 상담 · 브라우저 AI와 재현 데모', 'KOREAN VOICE ASSISTANT · IN-BROWSER AI & REPLAY'),

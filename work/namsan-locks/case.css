@@ -1,0 +1,67 @@
+/* The case uses the same shell both standalone and in the archive reader. */
+.case-hero h1, .case-section h2 { text-wrap: balance; word-break: keep-all; }
+.case-facts strong { word-break: keep-all; }
+.decisions-list article>span { white-space: nowrap; }
+.case-summary, .case-section, .metric-row { word-break: keep-all; overflow-wrap: anywhere; }
+.case-cover video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: #0d1126; }
+.case-cover.win figcaption, .case-shots figcaption {
+  padding: 12px 18px; font-size: 13px; line-height: 1.65; color: var(--muted);
+  background: var(--paper); border-top: 1px solid var(--line);
+}
+.case-shots { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 28px; }
+.case-shots.single { grid-template-columns: minmax(0,1fr); }
+.case-shots figure { margin: 0; border: 1px solid var(--line); border-radius: var(--rs); overflow: hidden; background: var(--paper); }
+.case-shots a, .case-shots img { display: block; width: 100%; height: auto; }
+.case-shots a { cursor: zoom-in; }
+.case-shots a:focus-visible { outline-offset: -4px; }
+.case-shots.compare { min-width: 0; margin-inline: 0; padding: 0; border: none; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.compare legend { padding: 0 0 10px; font-size: 13px; font-weight: 600; }
+.compare input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.compare label { grid-row: 1; padding: 10px 0; border: 1px solid var(--line); border-radius: 99px; font-size: 14px; text-align: center; cursor: pointer; }
+.compare input:focus-visible + label { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+.compare input:checked + label { background: var(--ink); color: var(--paper); }
+.compare figure { display: none; grid-column: 1 / -1; grid-row: 2; }
+.compare input:checked + label + figure { display: block; }
+.case-section table { table-layout: fixed; min-width: 0; }
+.case-section th:first-child { width: 24%; }
+.case-section td { vertical-align: top; }
+.case-section td:first-child { font-weight: 600; }
+.case-section td:last-child { color: var(--ink2); }
+.case-section .table-wrap { margin-bottom: 0; }
+.case-section .system-diagram { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.case-section .diagram-index { display: block; margin-bottom: 10px; }
+.case-section .system-diagram strong { overflow-wrap: normal; }
+@media screen and (max-width: 1050px) {
+  .case-grid { padding-top: 24px; gap: 20px; }
+  .case-side, .case-main, .case-hero { display: contents; }
+  .case-back { order: -7; }
+  .case-hero .status-tag { order: -6; justify-self: start; }
+  .case-hero h1 { order: -5; }
+  .case-summary { order: -4; }
+  .case-cover { order: -3; }
+  .case-facts { order: -2; padding-top: 0; border: 0; }
+  .case-resources { display: flex; flex-flow: row wrap; padding: 0; border: 0; gap: 12px 20px; }
+  .case-resources .cap, .case-resources a:last-child { display: none; }
+}
+@media (max-width: 760px) {
+  .case-cover .win-bar { padding: 0 10px; grid-template-columns: 48px minmax(0,1fr) 12px; }
+  .case-cover .win-addr { font-size: 12px; padding: 0 5px; }
+  .case-cover.win figcaption, .case-shots figcaption { word-break: keep-all; }
+  .case-hero h1 { font-size: clamp(28px,8.8vw,40px); line-height: 1.25; }
+  .case-shots, .case-section .system-diagram { grid-template-columns: minmax(0,1fr); }
+  .case-section .system-diagram li { display: grid; grid-template-columns: 30px 1fr; padding: 15px 18px; align-items: baseline; }
+  .case-section .system-diagram li::after { display: none; }
+  .case-section .diagram-index { margin: 0; }
+  .case-section .system-diagram p { grid-column: 2; margin-top: 4px; }
+  .case-section .table-wrap { border: 0; }
+  .case-section table, .case-section tbody, .case-section tr, .case-section td { display: block; }
+  .case-section thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .case-section td:first-child { padding: 14px 0 3px; border: 0; }
+  .case-section td:last-child { padding: 0 0 14px; }
+  .case-toc nav { gap: 6px; }
+  .case-toc nav a { font-size: 13px; padding: 6px 12px; }
+  .case-section { padding: 20px; }
+  .case-facts { grid-template-columns: minmax(0,1fr) auto; gap: 12px; }
+  .case-summary { font-size: 16px; line-height: 1.7; }
+  .case-cover.win figcaption, .case-shots figcaption { font-size: 12px; padding: 10px 14px; }
+}
